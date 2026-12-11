@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea to revenue dashboard</title>
+<meta name="claude:search" content="A clickable mockup of a leadership dashboard for a software company. It lists every product idea an AI loop proposed with its stage, effort, customers and revenue, compares two release orders against a quarterly target, and shows forecast against actual revenue. Clean white panels with blue and orange accents, like a board-pack pipeline report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14171F;--mut:#4E5666;--line:#E1E4EA;--blue:#1F4FD1;--org:#B4500F;--grn:#0F7A4F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F4F5F7;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:'Space Grotesk',sans-serif;margin:0}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}h2{font-size:24px}h3{font-size:22px}
+.wrap{max-width:1320px;margin:0 auto;padding:40px 24px 64px;display:flex;flex-direction:column;gap:28px}
+.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.row{display:flex;flex-wrap:wrap;gap:16px}.row>.card{flex:1 1 260px;display:flex;flex-direction:column;gap:6px}
+.lbl{font-size:13px;font-weight:600;color:var(--mut)}.big{font-size:34px;font-weight:700}.big small{font-size:18px;color:var(--mut)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.pill{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #C9CED8;background:#fff;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}.sq{border-radius:8px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{width:100%;min-width:1080px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:clip}
+th,td{border-bottom:1px solid #E9EBF0;padding:12px 14px;text-align:left;vertical-align:middle}
+thead th{background:#F8F9FB;font-size:12px;font-weight:600;color:var(--mut)}
+tbody tr:last-child>*{border-bottom:none}tbody tr:hover{background:#FAFBFD}
+.idea{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:40px;justify-content:center}
+.idea:focus-visible{outline:3px solid var(--blue)}
+.key{font:12px ui-monospace,monospace;color:var(--mut)}.t{font-size:15px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.segs{display:flex;gap:3px;margin-top:6px}.segs i{height:6px;flex:1;border-radius:2px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:5px}.bar i{display:block;height:6px;background:var(--ink);border-radius:3px}
+.info{width:26px;height:26px;border-radius:999px;border:1px solid #C9CED8;background:#fff;color:var(--blue);font:700 13px Inter,sans-serif;cursor:pointer;margin-left:6px}
+.gantt{display:grid;grid-template-columns:150px repeat(13,minmax(48px,1fr));gap:4px;min-width:900px;align-items:stretch}
+.gb{border-radius:8px;padding:8px 10px;min-height:44px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;grid-row:1}
+.gb b,.gb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.gb span{font-size:12px}
+.track{position:relative;height:18px;background:#EEF0F4;border-radius:4px}.track i{position:absolute;top:0;bottom:0;left:0;background:var(--blue);border-radius:4px}.track u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
+.ov{position:fixed;inset:0;background:rgba(20,23,31,.45);display:none;align-items:flex-start;justify-content:center;padding:64px 16px;overflow-y:auto;z-index:10}
+.ov.open{display:flex}.dlg{background:#fff;border-radius:14px;width:100%;max-width:640px;padding:28px;display:flex;flex-direction:column;gap:18px;box-shadow:0 20px 60px rgba(20,23,31,.25)}
+.x{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tiles div{background:#F4F5F7;border-radius:10px;padding:14px}
+.months{display:flex;align-items:flex-end;gap:12px;height:110px}.months div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:12px}.months i{width:100%;background:var(--blue);border-radius:4px 4px 0 0}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+@media(max-width:600px){h1{font-size:32px}.tiles{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head" style="align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="lbl">Kestrel Compliance · Sheetwise · Backloop</div>
+<h1>From idea to revenue</h1>
+<p class="mut" style="margin:0;max-width:720px">Every idea the loop proposed, where it stands, the order it should ship in to hit the quarter, and what shipped work actually earned.</p>
+</div>
+<div class="mut" style="font-size:13px;display:flex;gap:10px;align-items:center"><span style="border:1px solid #C9CED8;border-radius:999px;padding:6px 12px;font-weight:600">Synthetic data</span><span>As of Q1 2027, week 1</span></div>
+</header>
+
+<section class="row">
+<div class="card"><div class="lbl">Earning from shipped ideas</div><div class="big num">$213k</div><div class="mut" style="font-size:14px">89% of the $238k forecast at approval, from 3 ideas since Q2 2026</div></div>
+<div class="card"><div class="lbl">Q1 2027 target: new and saved ARR</div><div class="big num"><span id="ptot"></span> <small>of $250k</small></div><div id="pgap" style="font-size:14px;color:var(--org);font-weight:600"></div></div>
+<div class="card"><div class="lbl">Annual churn</div><div class="big num">7.4% <small>ceiling 6.0%</small></div><div class="mut" style="font-size:14px">Plan brings it to about 6.4% by quarter end</div></div>
+<div class="card"><div class="lbl">In flight</div><div class="big num">6 ideas</div><div class="mut" style="font-size:14px">33 engineer-weeks committed; 1 escalated to the CTO</div></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+<div class="head">
+<div><h2>Every idea the loop has proposed</h2><p class="mut" style="margin:4px 0 0;font-size:14px;max-width:760px">One row per idea, from proposal to revenue. Filter by the quarter an idea was first proposed. Select an idea to see its revenue by month, how it was measured and which customers are behind it.</p></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="lbl">Proposed in</span><span id="qs" style="display:contents"></span></div>
+</div>
+<div class="scroll"><table>
+<thead><tr>
+<th style="width:22%">Idea</th><th style="width:12%">Type</th><th style="width:12%">Proposed and shipped</th>
+<th style="width:15%"><span style="display:inline-flex;align-items:center">Stage, of 6<button class="info" id="si" aria-label="What the six stages mean">i</button></span></th>
+<th style="width:12%">Engineer-weeks, done of estimate</th><th style="width:11%">Customers behind it</th>
+<th style="width:8%;text-align:right">Forecast at approval</th><th style="width:8%;text-align:right">Realized to date</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+<div class="head">
+<div><h2>Q1 2027 release order</h2><p class="mut" style="margin:4px 0 0;font-size:14px">Revenue counts only after an idea ships, so order decides how much lands this quarter.</p></div>
+<div id="ps" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+</div>
+<div class="card scroll" style="display:flex;flex-direction:column;gap:10px">
+<div class="gantt lbl" id="wk"></div>
+<div id="tracks" style="display:flex;flex-direction:column;gap:10px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;padding-top:10px;border-top:1px solid #E9EBF0;font-size:14px">
+<div style="flex:1 1 360px"><strong>Why this order:</strong> <span id="why"></span></div>
+<div class="mut" style="flex:1 1 360px"><strong style="color:var(--ink)">Closing the gap:</strong> <span id="gapn"></span></div>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+<div><h2>Forecast at approval against what happened</h2><p class="mut" style="margin:4px 0 0;font-size:14px">Shipped ideas with a money case. Bars are realized; the dark tick is the forecast.</p></div>
+<div class="row">
+<div class="card" id="fva" style="flex:1 1 420px;gap:16px"></div>
+<div class="card" style="flex:1 1 420px;gap:12px;font-size:15px">
+<h3 style="font-size:18px">What the loop learned</h3>
+<p style="margin:0"><strong>Breadth beats deal size.</strong> CAS search had 4 accounts behind it and earned 2.4 times its forecast. Single large losses were the worst predictors.</p>
+<p style="margin:0"><strong>Metric-only ideas earn nothing.</strong> Widget reorder lifted dashboard sessions and moved no revenue. Its bucket is now discounted to zero.</p>
+<p style="margin:0"><strong>Churn fixes land slower than forecast.</strong> Bulk export saved 5 of 7 at-risk renewals; 2 also cited price. Churn forecasts now carry a 15% haircut.</p>
+<p class="mut" style="margin:0;font-size:14px">Attribution uses win notes, renewal timing and feature adoption. A deal rarely has one cause, so each idea shows a confidence level.</p>
+</div>
+</div>
+</section>
+</div>
+
+<div class="ov" id="ovS"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sT">
+<div class="head"><h3 id="sT">The six stages of an idea</h3><button class="x" data-close aria-label="Close">✕</button></div>
+<ol>
+<li><strong>Proposed.</strong> The loop found evidence, wrote the ticket and filed it in Jira.</li>
+<li><strong>Approved.</strong> The product or engineering lead said yes and it joined the build queue.</li>
+<li><strong>Building.</strong> Engineers are working on it.</li>
+<li><strong>In review.</strong> The code is written and being checked before release.</li>
+<li><strong>Shipped.</strong> Live for customers. Revenue is not counted yet.</li>
+<li><strong>Earning.</strong> Revenue, saved renewals or cost savings have been measured against the forecast.</li>
+</ol>
+<div class="mut" style="font-size:14px;border-top:1px solid #E9EBF0;padding-top:12px"><strong style="color:var(--ink)">Off the track:</strong> Parked means waiting for more evidence. Rejected means turned down; it returns only if the evidence grows. Escalated means too big for the team's budget and waiting on the CTO.</div>
+</div></div>
+
+<div class="ov" id="ovI"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mT" id="md"></div></div>
+
+<script>
+{
+const S = { q: 'All', plan: 'rec' };
+const $ = id => document.getElementById(id);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const k = n => n == null ? '—' : (n === 0 ? '$0' : '$' + Math.round(n / 1000) + 'k');
+    const NAMES = ['Arden Chemicals', 'Brightwater Coatings', 'Calder Polymers', 'Dunmore Labs', 'Elmfield Plastics', 'Fairhaven Paints', 'Greystone Adhesives', 'Harlow Industrial', 'Ironbridge Resins'];
+    const STAGES = ['Proposed', 'Approved', 'Building', 'In review', 'Shipped', 'Earning'];
+    const WHEN = { 'SW-197': 'Shipped Q2 26', 'SW-199': 'Shipped Q2 26', 'SW-201': 'Shipped Q3 26', 'SW-206': 'Shipped Q3 26', 'SW-207': 'Shipped Q4 26', 'SW-203': 'Rejected Q3 26', 'SW-204': 'Due Q1 27, week 2', 'SW-209': 'Due Q1 27, week 1', 'SW-208': 'Awaiting CTO', 'SW-205': 'Not scheduled', 'SW-212': 'Due Q1 27, week 3', 'SW-211': 'If approved: Q1 27, week 8' };
+    const WHY = { 'Product': { 'New revenue': 'lost deals or open opportunities', 'Reduced churn': 'renewals at risk', 'Metric only': 'no customer asked' }, 'Platform': 'platform work affects everyone' };
+    const CHIP = { Proposed: ['#EEF0F4', '#3A4150'], Approved: ['#E3EAFB', '#163A9C'], 'Building': ['#1F4FD1', '#fff'], 'In review': ['#1F4FD1', '#fff'], Shipped: ['#14171F', '#fff'], Earning: ['#0F7A4F', '#fff'], Parked: ['#FCEBDD', '#8A3B0A'], Rejected: ['#EEF0F4', '#5B6372'], Escalated: ['#B4500F', '#fff'] };
+    const I = [
+      { key: 'SW-197', title: 'Search by CAS number', lane: 'Product', bucket: 'New revenue', q: 'Q2 26', status: 'Earning', effort: '3 of 3 wks', accts: 4, fc: 30000, real: 71000, months: [12000, 24000, 35000], conf: 'High', method: '4 won deals cite CAS search in Salesforce win notes.', note: 'Beat forecast 2.4 times; two mid-market wins were not in the original evidence.' },
+      { key: 'SW-199', title: 'Dashboard widget reorder', lane: 'Product', bucket: 'Metric only', q: 'Q2 26', status: 'Shipped', effort: '2 of 2 wks', accts: 0, fc: 40000, real: 0, months: [0, 0, 0], conf: 'High', method: 'No wins or renewals cite it; 6% of active users tried it.', note: 'Shipped and moved nothing. Approved before the metric-only bucket existed.' },
+      { key: 'SW-201', title: 'Chunked bulk export', lane: 'Product', bucket: 'Reduced churn', q: 'Q3 26', status: 'Earning', effort: '6 of 6 wks', accts: 9, fc: 168000, real: 142000, months: [38000, 47000, 57000], conf: 'Medium', method: '5 of 7 at-risk Enterprise renewals signed after the fix; 2 also cited price.', note: '85% of forecast. Two renewals had other causes, so confidence is medium.' },
+      { key: 'SW-206', title: 'Replace SDS PDF parser', lane: 'Platform', bucket: 'Platform risk', q: 'Q3 26', status: 'Shipped', effort: '8 of 8 wks', accts: 140, fc: null, real: null, conf: 'High', method: 'Parser errors fell from 3.4% to 0.6%; 3 known CVEs closed; support tickets down 38%.', note: 'Risk work: judged on risk removed, not revenue.' },
+      { key: 'SW-207', title: 'Python 3.8 to 3.12 upgrade', lane: 'Platform', bucket: 'Platform risk', q: 'Q3 26', status: 'Earning', effort: '5 of 5 wks', accts: 140, fc: 15000, real: 19000, months: [6000, 6000, 7000], conf: 'High', method: 'Hosting cost per Enterprise tenant down 6% on the cloud bill.', note: 'Savings, not new revenue, and beat its forecast.' },
+      { key: 'SW-203', title: 'Theme switcher', lane: 'Product', bucket: 'Metric only', q: 'Q3 26', status: 'Rejected', effort: '0 of 2 wks', accts: 0, fc: null, real: null, conf: '—', method: 'Only evidence was a 4% rise in dashboard sessions.', note: 'Rejected once; the register has kept it from returning.' },
+      { key: 'SW-204', title: 'Automated supplier chase emails', lane: 'Product', bucket: 'New revenue', q: 'Q4 26', status: 'Building', effort: '2 of 4 wks', accts: 7, fc: 108000, real: null, conf: 'Medium', method: 'Forecast: 7 lost deals cited no supplier automation, at a 30% win-back rate.', note: 'Ships in week 2 if order holds. Needs a compliance reviewer about 4 hours a week.' },
+      { key: 'SW-209', title: 'Database read replicas, phase 1', lane: 'Platform', bucket: 'Platform risk', q: 'Q4 26', status: 'In review', effort: '4 of 4 wks', accts: 140, fc: null, real: null, conf: '—', method: '4 sev-2 outages on the primary database this year.', note: 'Interim step; the full partition is with the CTO.' },
+      { key: 'SW-208', title: 'Partition the database by tenant', lane: 'Platform', bucket: 'Platform risk', q: 'Q4 26', status: 'Escalated', effort: '0 of 16 wks', accts: 140, fc: null, real: null, conf: '—', method: 'Too large for the reserved platform budget this quarter.', note: 'Awaiting a CTO decision on extra capacity.' },
+      { key: 'SW-205', title: 'Change history for every sheet', lane: 'Product', bucket: 'New revenue', q: 'Q4 26', status: 'Parked', effort: '0 of 8 wks', accts: 2, fc: 9900, real: null, conf: 'Low', method: 'Forecast: 2 lost deals cited a missing audit trail.', note: 'Parked until more accounts ask. 43-month payback today.' },
+      { key: 'SW-212', title: 'Expiry alert digest by site', lane: 'Product', bucket: 'Reduced churn', q: 'Q1 27', status: 'Approved', effort: '0 of 3 wks', accts: 5, fc: 64000, real: null, conf: 'Medium', method: 'Forecast: 5 renewal-risk accounts flag alert overload in support tickets.', note: 'Starts week 1 on product crew B.' },
+      { key: 'SW-211', title: 'Bulk SDS import from supplier portals', lane: 'Product', bucket: 'New revenue', q: 'Q1 27', status: 'Proposed', effort: '0 of 6 wks', accts: 6, fc: 140000, real: null, conf: 'Medium', method: 'Forecast: 6 open opportunities name supplier portal import.', note: 'Awaiting approval; planned for weeks 3 to 8.' }
+    ];
+    const decorate = (x, i) => {
+      const si = STAGES.indexOf(x.status); const reach = si >= 0 ? si : (x.status === 'Escalated' || x.status === 'Parked' ? 0 : -1);
+      const c = CHIP[x.status];
+      const [dn, es] = x.effort.match(/\d+/g).map(Number);
+      const acctTxt = x.accts === 140 ? 'All 140 accounts' : (x.accts === 0 ? 'None' : x.accts + (x.accts === 1 ? ' account' : ' accounts'));
+      const acctWhy = x.lane === 'Platform' ? WHY.Platform : (x.accts === 0 ? WHY.Product['Metric only'] : (x.status === 'Earning' || x.status === 'Shipped' ? 'won or renewed citing it' : WHY.Product[x.bucket]));
+      return { ...x, chipBg: c[0], chipFg: c[1], when: WHEN[x.key], whenFg: WHEN[x.key].startsWith('Shipped') ? '#0F7A4F' : (WHEN[x.key].startsWith('Due') ? '#14171F' : '#4E5666'),
+        stepTxt: si >= 0 ? si + 1 + ' · ' + x.status : x.status, effort: dn + ' of ' + es + ' weeks', workW: Math.round(dn / es * 100) + '%', acctTxt, acctWhy, forecastTxt: k(x.fc), realTxt: k(x.real), realFg: x.real == null ? '#4E5666' : (x.fc && x.real < x.fc * 0.5 ? '#B4500F' : '#0F7A4F'),
+        accts: x.accts === 140 ? 'All' : String(x.accts),
+        segs: STAGES.map((s, j) => ({ bg: x.status === 'Rejected' ? '#E1E4EA' : (j <= reach ? (j >= 4 ? '#0F7A4F' : '#1F4FD1') : '#E1E4EA') })),
+        names: x.accts === 140 ? 'Every account' : (x.accts === 0 ? 'None' : NAMES.slice(i % 3, i % 3 + x.accts).join(', ') + (x.accts > 7 ? ' and others' : '')),
+        hasMonths: !!x.months, months: (x.months || []).map((v, j) => ({ v: k(v), label: 'Month ' + (j + 1), h: Math.max(2, Math.round(v / Math.max(...x.months, 1) * 80)) + 'px' })),
+        };
+    };
+    
+const bar = (label, a, b, sub, kind) => ({ label, span: (a + 1) + ' / ' + (b + 2), sub, bg: kind === 'p' ? '#FCEBDD' : (kind === 'x' ? '#EEF0F4' : '#1F4FD1'), fg: kind === 'p' ? '#8A3B0A' : (kind === 'x' ? '#3A4150' : '#fff') });
+    const P = {
+      rec: { name: 'recommended', total: 196000, why: 'Ship supplier emails first: they are 2 weeks from done and carry the most revenue per week of work. Expiry digest runs in parallel because 5 renewals are at risk this quarter.',
+        gapNote: 'No order closes the last $54k within capacity. A contractor for 6 weeks ($24k) would ship bulk import 2 weeks sooner, worth about $21k this quarter, so it does not pay. Adjust the target or accept the gap.',
+        tracks: [{ name: 'Product crew A', bars: [bar('SW-204 Supplier emails', 1, 2, '$91k this qtr', 'b'), bar('SW-211 Bulk import', 3, 8, '$54k this qtr', 'b')] },
+                 { name: 'Product crew B', bars: [bar('SW-212 Expiry digest', 1, 3, '$49k', 'b'), bar('SW-205 Change history', 4, 11, '$2k', 'x')] },
+                 { name: 'Platform', bars: [bar('SW-209', 1, 1, 'Replicas', 'p'), bar('SW-208 Partition, if CTO approves', 2, 13, 'Risk: 4 sev-2s', 'p')] }] },
+      fifo: { name: 'first-approved', total: 121000, why: 'Work starts in the order it was approved. Supplier emails, the biggest earner, waits behind change history and ships in week 10.',
+        gapNote: 'Switching to the recommended order adds $75k this quarter with the same people and the same work.',
+        tracks: [{ name: 'Product crew A', bars: [bar('SW-212 Expiry digest', 1, 3, '$49k', 'b'), bar('SW-211 Bulk import', 4, 9, '$43k this qtr', 'b')] },
+                 { name: 'Product crew B', bars: [bar('SW-205 Change history', 1, 8, '$4k', 'x'), bar('SW-204 Supplier emails', 9, 10, '$25k', 'b')] },
+                 { name: 'Platform', bars: [bar('SW-209', 1, 1, 'Replicas', 'p'), bar('SW-208 Partition, if CTO approves', 2, 13, 'Risk: 4 sev-2s', 'p')] }] }
+    };
+    const F = [['SW-197 CAS search', 30000, 71000], ['SW-199 Widget reorder', 40000, 0], ['SW-201 Bulk export', 168000, 142000], ['SW-207 Python upgrade (savings)', 15000, 19000]];
+const all = I.map(decorate);
+function draw() {
+  $('qs').innerHTML = ['All', 'Q2 26', 'Q3 26', 'Q4 26', 'Q1 27'].map(q => {
+    const n = q === 'All' ? all.length : all.filter(r => r.q === q).length;
+    return `<button class="pill${S.q === q ? ' on' : ''}" data-q="${q}">${q} · ${n}</button>`; }).join('');
+  const rows = S.q === 'All' ? all : all.filter(r => r.q === S.q);
+  $('rows').innerHTML = rows.map(r => `<tr>
+    <th scope="row" style="font-weight:400"><button class="idea" data-k="${r.key}"><span class="key">${r.key}</span><span class="t">${esc(r.title)}</span></button></th>
+    <td><div style="font-size:14px;font-weight:600">${r.lane}</div><div class="mut" style="font-size:13px">${r.bucket}</div></td>
+    <td style="font-size:13px"><div>Proposed ${r.q}</div><div style="color:${r.whenFg};font-weight:600">${r.when}</div></td>
+    <td><span class="chip" style="background:${r.chipBg};color:${r.chipFg}">${r.stepTxt}</span><div class="segs">${r.segs.map(s => `<i style="background:${s.bg}"></i>`).join('')}</div></td>
+    <td><span class="num" style="font-size:14px">${r.effort}</span><div class="bar"><i style="width:${r.workW}"></i></div></td>
+    <td><div class="num" style="font-size:14px;font-weight:600">${r.acctTxt}</div><div class="mut" style="font-size:12px">${r.acctWhy}</div></td>
+    <td class="num" style="font-size:14px;text-align:right">${r.forecastTxt}</td>
+    <td class="num" style="font-size:14px;text-align:right;font-weight:700;color:${r.realFg}">${r.realTxt}</td></tr>`).join('');
+  const p = P[S.plan];
+  $('ps').innerHTML = [['rec', 'Recommended order'], ['fifo', 'First approved, first built']].map(([id, l]) => `<button class="pill sq${S.plan === id ? ' on' : ''}" data-p="${id}">${l}</button>`).join('');
+  $('ptot').textContent = k(p.total); $('pgap').textContent = k(250000 - p.total) + ' short with the ' + p.name + ' order';
+  $('why').textContent = p.why; $('gapn').textContent = p.gapNote;
+  $('tracks').innerHTML = p.tracks.map(t => `<div class="gantt"><span style="grid-column:1;grid-row:1;font-size:13px;font-weight:600;align-self:center">${t.name}</span>${t.bars.map(b => `<div class="gb" style="grid-column:${b.span};background:${b.bg};color:${b.fg}"><b>${esc(b.label)}</b><span class="num">${b.sub}</span></div>`).join('')}</div>`).join('');
+}
+$('wk').innerHTML = '<span></span>' + Array.from({ length: 13 }, (_, i) => `<span style="text-align:center">W${i + 1}</span>`).join('');
+$('fva').innerHTML = F.map(([t, fc, real]) => { const d = Math.round((real - fc) / fc * 100), fg = d < -50 ? 'var(--org)' : (d >= 0 ? 'var(--grn)' : 'var(--ink)');
+  return `<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span style="font-weight:600">${t}</span><span class="num" style="color:${fg};font-weight:700">${d > 0 ? '+' : ''}${d}%</span></div>
+  <div class="track"><i style="width:${Math.max(.5, real / 1700)}%"></i><u style="left:${fc / 1700}%"></u></div><div class="num mut" style="font-size:13px">Forecast ${k(fc)} · realized ${k(real)}</div></div>`; }).join('');
+let last = null;
+function open(id) { last = document.activeElement; $(id).classList.add('open'); $(id).querySelector('[data-close]').focus(); }
+function shut() { document.querySelectorAll('.ov.open').forEach(o => o.classList.remove('open')); if (last) last.focus(); }
+function idea(key) {
+  const m = all.find(r => r.key === key);
+  $('md').innerHTML = `<div class="head" style="align-items:flex-start"><div style="display:flex;flex-direction:column;gap:4px"><span class="key">${m.key} · ${m.lane} · ${m.bucket}</span><h3 id="mT" style="font-size:24px">${esc(m.title)}</h3><span class="chip" style="align-self:flex-start;background:${m.chipBg};color:${m.chipFg}">${m.stepTxt}</span></div><button class="x" data-close aria-label="Close">✕</button></div>
+  <div class="tiles"><div><div class="lbl" style="font-size:12px">Forecast at approval</div><div class="num" style="font-size:22px;font-weight:700">${m.forecastTxt}</div></div><div><div class="lbl" style="font-size:12px">Realized to date</div><div class="num" style="font-size:22px;font-weight:700;color:${m.realFg}">${m.realTxt}</div></div><div><div class="lbl" style="font-size:12px">Confidence</div><div style="font-size:22px;font-weight:700">${m.conf}</div></div></div>
+  ${m.hasMonths ? `<div><div class="lbl" style="margin-bottom:8px">Realized by month after release</div><div class="months">${m.months.map(x => `<div><b class="num">${x.v}</b><i style="height:${x.h}"></i><span class="mut">${x.label}</span></div>`).join('')}</div></div>` : ''}
+  <div style="display:flex;flex-direction:column;gap:6px;font-size:15px"><div><strong>How it was measured:</strong> ${esc(m.method)}</div><div><strong>What it means:</strong> ${esc(m.note)}</div><div><strong>Customers behind it:</strong> ${esc(m.names)}</div><div class="mut" style="font-size:14px"><strong style="color:var(--ink)">Timeline:</strong> proposed ${m.q}; ${m.when.toLowerCase()} · ${m.effort} of engineering</div></div>`;
+  open('ovI');
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (e.target.classList.contains('ov')) return shut();
+  if (!t) return;
+  if (t.dataset.q) { S.q = t.dataset.q; draw(); }
+  else if (t.dataset.p) { S.plan = t.dataset.p; draw(); }
+  else if (t.dataset.k) idea(t.dataset.k);
+  else if (t.id === 'si') open('ovS');
+  else if (t.hasAttribute('data-close')) shut();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+draw();
+}
+</script>
+</body>
+</html>
