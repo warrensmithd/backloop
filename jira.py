@@ -30,7 +30,7 @@ class MockJira:
 class RealJira:
     """Same interface as MockJira, over Jira Cloud REST v3. Point it at a sandbox project.
     Env: JIRA_URL (https://you.atlassian.net), JIRA_EMAIL, JIRA_TOKEN, JIRA_PROJECT.
-    Structured fields (code path, money at decision, costs) live in an issue property, 'roadmap-loop',
+    Structured fields (code path, money at decision, costs) live in an issue property, 'backloop',
     so no custom fields or admin setup are needed. Workflow status names must match FLOW, or edit MAP."""
     MAP = {}  # e.g. {"Proposed": "To Do", "Approved": "Selected for Development"}
     def __init__(self, url=None, email=None, token=None, project=None):
@@ -47,7 +47,7 @@ class RealJira:
     def create(self, summary, description, labels, fields, week):
         key = self._r("POST", "issue", json={"fields": {"project": {"key": self.project}, "issuetype": {"name": "Story"},
               "summary": summary, "description": self._adf(description), "labels": labels}})["key"]
-        self._r("PUT", f"issue/{key}/properties/roadmap-loop", json={**fields, "created_week": week})
+        self._r("PUT", f"issue/{key}/properties/backloop", json={**fields, "created_week": week})
         return key
     def transition(self, key, to, week, by="roadmap-bot", note=""):
         name = self.MAP.get(to, to)
@@ -59,15 +59,15 @@ class RealJira:
         self._r("POST", f"issue/{key}/comment", json={"body": self._adf(f"[week {week}] {text}")})
     def status(self, key): return self._r("GET", f"issue/{key}?fields=status")["fields"]["status"]["name"]
     def set_fields(self, key, **fields):
-        cur = self._r("GET", f"issue/{key}/properties/roadmap-loop")["value"]; cur.update(fields)
-        self._r("PUT", f"issue/{key}/properties/roadmap-loop", json=cur)
+        cur = self._r("GET", f"issue/{key}/properties/backloop")["value"]; cur.update(fields)
+        self._r("PUT", f"issue/{key}/properties/backloop", json=cur)
     def search(self, label="ai-proposed"):
         out, start = [], 0
         while True:
             r = self._r("POST", "search/jql", json={"jql": f'project = "{self.project}" AND labels = "{label}" ORDER BY created',
                         "fields": ["summary", "status", "labels"], "maxResults": 100, **({"nextPageToken": start} if start else {})})
             for i in r["issues"]:
-                p = self._r("GET", f"issue/{i['key']}/properties/roadmap-loop")["value"]
+                p = self._r("GET", f"issue/{i['key']}/properties/backloop")["value"]
                 inv = {v: k for k, v in self.MAP.items()}
                 out.append(dict(key=i["key"], summary=i["fields"]["summary"], labels=i["fields"]["labels"],
                                 status=inv.get(i["fields"]["status"]["name"], i["fields"]["status"]["name"]), fields=p))

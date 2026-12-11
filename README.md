@@ -1,4 +1,4 @@
-# roadmap-loop
+# backloop
 
 A working slice of self-improving software. Each week it reads product usage, the backlog, the sales pipeline and engineering health, proposes work in two lanes, files it in Jira the way a product manager or architect would, drafts the change, costs it, and stops for a person to approve, reject or park it.
 
