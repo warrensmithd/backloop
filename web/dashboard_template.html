@@ -186,7 +186,7 @@ function kpis() {
 }
 
 function table() {
-  const qs = ['All', ...[...new Set(T.map(t => qtr(t.first)))]];
+  const qs = ['All', ...[...new Set(T.slice().sort((x, y) => x.first - y.first).map(t => qtr(t.first)))]];
   $('qs').innerHTML = qs.map(q => `<button class="pill${S.q === q ? ' on' : ''}" data-q="${q}">${q} · ${q === 'All' ? T.length : T.filter(t => qtr(t.first) === q).length}</button>`).join('');
   const rows = (S.q === 'All' ? T : T.filter(t => qtr(t.first) === S.q)).slice().sort((a, b) => a.first - b.first);
   $('rows').innerHTML = rows.map(t => {

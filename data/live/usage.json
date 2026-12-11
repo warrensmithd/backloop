@@ -1,0 +1,52 @@
+{
+ "calls": [
+  {
+   "path": "src/export/bulk.py",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 409,
+   "output_tokens": 2021
+  },
+  {
+   "path": "src/export/queue.py",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 309,
+   "output_tokens": 1238
+  },
+  {
+   "path": "src/ui/theme.ts",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 310,
+   "output_tokens": 1078
+  },
+  {
+   "path": "src/export/bulk.py",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 475,
+   "output_tokens": 2035
+  },
+  {
+   "path": "src/export/bulk.py",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 595,
+   "output_tokens": 2183
+  },
+  {
+   "path": "src/suppliers/requests.py",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 503,
+   "output_tokens": 2374
+  },
+  {
+   "path": "src/export/bulk.py",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 668,
+   "output_tokens": 2082
+  },
+  {
+   "path": "src/suppliers/requests.py",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 615,
+   "output_tokens": 1731
+  }
+ ]
+}
