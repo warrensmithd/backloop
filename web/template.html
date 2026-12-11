@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Sheetwise weekly roadmap loop</title>
+<style>body{font:15px system-ui;max-width:1000px;margin:24px auto;color:#222;padding:0 12px}h1{font-size:22px}
+.c{border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0}.b{padding:2px 8px;border-radius:10px;font-size:12px}
+.Reduced{background:#e6f4e6}.New{background:#e6ecfa}.Tech{background:#eee}.Metric{background:#fde8e8}
+.k{font:12px monospace;color:#555}pre{background:#f6f6f6;padding:8px;font-size:12px;overflow:auto}.f{color:#666;font-size:13px}
+.d{font-weight:600}.approved{color:#1a7f37}.rejected{color:#b42318}.parked{color:#9a6700}table{border-collapse:collapse;font-size:13px}td{padding:3px 8px;border-bottom:1px solid #eee}</style></head><body>
+<h1>Kestrel Compliance · Sheetwise · weekly roadmap loop</h1>
+<p>Each week the system reads usage, backlog and sales data, files proposals in Jira, and stops for a person. Synthetic data; decisions in this replay are simulated by fixed rules.</p>
+<label>Week <input type=range id=w min=1 max=12 value=1> <b id=wn>1</b></label>
+<label style="margin-left:20px"><input type=checkbox id=reg checked> Register on</label>
+<p id=sum class=f></p><div id=out></div>
+<h3>Filtered by the register</h3><div id=filt class=f></div>
+<h3>Jira tickets at end of run</h3><table id=jt></table>
+<script>
+const RUN=__RUN__,$=i=>document.getElementById(i),fmt=n=>'$'+Math.round(n).toLocaleString();
+function draw(){const w=+$('w').value,r=RUN[$('reg').checked?'with':'without'],L=r.log[w-1];$('wn').textContent=w;
+ $('sum').textContent=`12 weeks: ${r.shown} proposals reached the approver, ${r.repeats} repeats (${Math.round(r.repeats/r.shown*100)}%), ${r.tickets.length} Jira tickets.`;
+ $('out').innerHTML=L.shown.map(p=>`<div class=c><span class=k>${p.key}</span> <b>${p.title}</b> <span class="b ${p.bucket.split(' ')[0]}">${p.bucket}</span> <span class=f>${p.verdict}</span>
+ <p>${p.spec}</p><ul>${p.evidence.map(e=>`<li>${e}</li>`).join('')}</ul>
+ <div class=f>Build ${fmt(p.build)} · Upkeep ${fmt(p.upkeep)}/yr · Human role: ${p.human} · At stake ${fmt(p.usd)}, win-back ${fmt(p.value)} · Payback ${p.payback_months?p.payback_months+' months':'no revenue case'}</div>
+ <pre>${p.path}\n${p.diff}</pre><div class="d ${p.decision}">Decision: ${p.decision}</div></div>`).join('')||'<p>Nothing new reached the approver this week.</p>';
+ $('filt').innerHTML=L.filtered.map(f=>`<div>${f.title}: ${f.why}</div>`).join('')+L.blocked.map(b=>`<div>Blocked ${b.path}: ${b.why}</div>`).join('')||'None';
+ $('jt').innerHTML=r.tickets.slice(0,15).map(t=>`<tr><td class=k>${t.key}</td><td>${t.summary}</td><td>${t.status}</td><td class=f>${t.history.map(h=>'w'+h[0]+' '+h[2]).join(' › ')}</td></tr>`).join('')+(r.tickets.length>15?`<tr><td colspan=4 class=f>…and ${r.tickets.length-15} more</td></tr>`:'')}
+$('w').oninput=draw;$('reg').onchange=draw;draw();
+</script></body></html>
