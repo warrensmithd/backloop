@@ -1,0 +1,75 @@
+"""Jira adapter. MockJira writes to data/jira_live.json and behaves like Jira's REST API
+(create issue, transition, comment, search). A RealJira class would make the same calls over HTTP."""
+import json, datetime as dt
+from pathlib import Path
+FLOW = {"Proposed": ["Approved", "Rejected", "Parked"], "Parked": ["Approved", "Rejected", "Proposed"],
+        "Rejected": ["Proposed"], "Approved": ["In Progress"], "In Progress": ["In Review"], "In Review": ["Done", "In Progress"], "Done": []}
+
+class MockJira:
+    def __init__(self, path, project="SW", start=200, reset=True):
+        self.path, self.project, self.n = Path(path), project, start
+        self.issues = {} if reset or not self.path.exists() else json.loads(self.path.read_text())
+    def _save(self): self.path.write_text(json.dumps(self.issues, indent=1))
+    def create(self, summary, description, labels, fields, week):
+        self.n += 1; key = f"{self.project}-{self.n}"
+        self.issues[key] = dict(key=key, summary=summary, description=description, labels=labels, fields=fields,
+                                status="Proposed", reporter="roadmap-bot", history=[(week, "created", "Proposed")], comments=[])
+        self._save(); return key
+    def transition(self, key, to, week, by="roadmap-bot", note=""):
+        i = self.issues[key]
+        if to not in FLOW[i["status"]]: raise ValueError(f"{key}: {i['status']} -> {to} not allowed")
+        i["history"].append((week, by, to)); i["status"] = to
+        if note: i["comments"].append(f"week {week}, {by}: {note}")
+        self._save()
+    def set_fields(self, key, **f): self.issues[key]["fields"].update(f); self._save()
+    def comment(self, key, text, week): self.issues[key]["comments"].append(f"week {week}: {text}"); self._save()
+    def status(self, key): return self.issues[key]["status"]
+    def search(self, label="ai-proposed"): return [i for i in self.issues.values() if label in i["labels"]]
+
+
+class RealJira:
+    """Same interface as MockJira, over Jira Cloud REST v3. Point it at a sandbox project.
+    Env: JIRA_URL (https://you.atlassian.net), JIRA_EMAIL, JIRA_TOKEN, JIRA_PROJECT.
+    Structured fields (code path, money at decision, costs) live in an issue property, 'roadmap-loop',
+    so no custom fields or admin setup are needed. Workflow status names must match FLOW, or edit MAP."""
+    MAP = {}  # e.g. {"Proposed": "To Do", "Approved": "Selected for Development"}
+    def __init__(self, url=None, email=None, token=None, project=None):
+        import os, requests
+        self.url = (url or os.environ["JIRA_URL"]).rstrip("/"); self.project = project or os.environ["JIRA_PROJECT"]
+        self.s = requests.Session(); self.s.auth = (email or os.environ["JIRA_EMAIL"], token or os.environ["JIRA_TOKEN"])
+        self.s.headers.update({"Accept": "application/json", "Content-Type": "application/json"})
+    def _r(self, m, path, **k):
+        r = self.s.request(m, f"{self.url}/rest/api/3/{path}", **k); r.raise_for_status()
+        return r.json() if r.content else None
+    @staticmethod
+    def _adf(text):
+        return {"type": "doc", "version": 1, "content": [{"type": "paragraph", "content": [{"type": "text", "text": l or " "}]} for l in text.split("\n")]}
+    def create(self, summary, description, labels, fields, week):
+        key = self._r("POST", "issue", json={"fields": {"project": {"key": self.project}, "issuetype": {"name": "Story"},
+              "summary": summary, "description": self._adf(description), "labels": labels}})["key"]
+        self._r("PUT", f"issue/{key}/properties/roadmap-loop", json={**fields, "created_week": week})
+        return key
+    def transition(self, key, to, week, by="roadmap-bot", note=""):
+        name = self.MAP.get(to, to)
+        t = [x for x in self._r("GET", f"issue/{key}/transitions")["transitions"] if x["to"]["name"].lower() == name.lower()]
+        if not t: raise ValueError(f"{key}: no transition to {name}; set RealJira.MAP to your workflow's names")
+        self._r("POST", f"issue/{key}/transitions", json={"transition": {"id": t[0]["id"]}})
+        if note: self.comment(key, f"{by}: {note}", week)
+    def comment(self, key, text, week):
+        self._r("POST", f"issue/{key}/comment", json={"body": self._adf(f"[week {week}] {text}")})
+    def status(self, key): return self._r("GET", f"issue/{key}?fields=status")["fields"]["status"]["name"]
+    def set_fields(self, key, **fields):
+        cur = self._r("GET", f"issue/{key}/properties/roadmap-loop")["value"]; cur.update(fields)
+        self._r("PUT", f"issue/{key}/properties/roadmap-loop", json=cur)
+    def search(self, label="ai-proposed"):
+        out, start = [], 0
+        while True:
+            r = self._r("POST", "search/jql", json={"jql": f'project = "{self.project}" AND labels = "{label}" ORDER BY created',
+                        "fields": ["summary", "status", "labels"], "maxResults": 100, **({"nextPageToken": start} if start else {})})
+            for i in r["issues"]:
+                p = self._r("GET", f"issue/{i['key']}/properties/roadmap-loop")["value"]
+                inv = {v: k for k, v in self.MAP.items()}
+                out.append(dict(key=i["key"], summary=i["fields"]["summary"], labels=i["fields"]["labels"],
+                                status=inv.get(i["fields"]["status"]["name"], i["fields"]["status"]["name"]), fields=p))
+            start = r.get("nextPageToken")
+            if not start: return out
