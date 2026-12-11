@@ -21,6 +21,8 @@ class FakeJira:
             return {"fields": {"status": {"name": self.issues[mt[1]]["status"]}}}
         if mt := re.fullmatch(r"issue/(SW-\d+)/comment", path):
             self.comments.setdefault(mt[1], []).append(json); return None
+        if (mt := re.fullmatch(r"issue/(SW-\d+)", path)) and m == "PUT":
+            self.issues[mt[1]]["description"] = json["fields"]["description"]; self.desc_updates = getattr(self, "desc_updates", 0) + 1; return None
         if path == "search/jql":
             lab = re.search(r'labels = "([^"]+)"', json["jql"])[1]
             return {"issues": [{"key": k, "fields": {"summary": v["summary"], "labels": v["labels"], "status": {"name": v["status"]}}}
@@ -34,4 +36,4 @@ def test_engine_runs_through_real_adapter():
     real = sorted((v["summary"], v["status"]) for v in fake.issues.values())
     s2, r2, M, log2 = engine.run(True); engine.run_platform(M, log2, True)
     mock = sorted((i["summary"], i["status"]) for i in M.issues.values())
-    assert real == mock and fake.comments
+    assert real == mock and fake.comments and getattr(fake, 'desc_updates', 0) > 0

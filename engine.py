@@ -129,7 +129,7 @@ def run(use_register, seed=7, jira=None):
         R = register(J); wl = {"week": wk, "shown": [], "filtered": [], "blocked": []}; log.append(wl)
         for p in proposals(w, rnd):
             p.update(cost(p))
-            d = M.draft(p["path"], list(dict.fromkeys(p["evidence"])))
+            d = M.draft(p["path"], list(dict.fromkeys(p["evidence"])), bucket=p["bucket"])
             g = guard(p["path"], d)
             if g != "ok": blocked += 1; wl["blocked"].append({"path": p["path"], "why": g}); continue
             p["title"], p["spec"], p["diff"] = d["title"], d["spec"], d["diff"]
@@ -143,6 +143,7 @@ def run(use_register, seed=7, jira=None):
             if prior and v in ("merged", "resurfaced"):   # reopen the same ticket, don't file a duplicate
                 key = prior[-1]["key"]; J.set_fields(key, usd_at_decision=p["usd"], accounts_at_decision=p.get("n_accounts", 0))
                 J.comment(key, f"{v}: evidence now ${p['usd']:,}\n" + describe(p), wk)
+                J.update_description(key, describe(p))   # the ticket always shows the latest case
                 if J.status(key) != "Proposed": J.transition(key, "Proposed", wk, note=v)
             else:
                 key = J.create(p["title"], describe(p), ["ai-proposed", p["bucket"].lower().replace(" ", "-")],
@@ -186,6 +187,7 @@ def run_platform(J, log, use_register=True):
                 if last["lane"] == "Platform" and p["risk"] <= J.get_fields(key).get("risk", 0):
                     wl["filtered"].append({"title": p["title"], "why": f"parked as {key}; risk unchanged"}); continue
                 J.comment(key, f"Platform lane, risk score {p['risk']}. Design proposal:\n" + design_doc(p), wk)
+                J.update_description(key, design_doc(p))
                 J.set_fields(key, lane="Platform", weeks=p["weeks"], risk=p["risk"])
                 verdict = f"upgraded {key}" if last["lane"] != "Platform" else "risk grew"
                 J.transition(key, "Proposed", wk, note=verdict)

@@ -1,6 +1,6 @@
 """Jira adapter. MockJira writes to data/jira_live.json and behaves like Jira's REST API
 (create issue, transition, comment, search). A RealJira class would make the same calls over HTTP."""
-import json, datetime as dt
+import json, re, datetime as dt
 from pathlib import Path
 FLOW = {"Proposed": ["Approved", "Rejected", "Parked"], "Parked": ["Approved", "Rejected", "Proposed"],
         "Rejected": ["Proposed"], "Approved": ["In Progress", "Parked"], "In Progress": ["In Review"], "In Review": ["Done", "In Progress"], "Done": []}
@@ -22,6 +22,7 @@ class MockJira:
         if note: i["comments"].append(f"week {week}, {by}: {note}")
         self._save()
     def set_fields(self, key, **f): self.issues[key]["fields"].update(f); self._save()
+    def update_description(self, key, text): self.issues[key]["description"] = text; self._save()
     def comment(self, key, text, week): self.issues[key]["comments"].append(f"week {week}: {text}"); self._save()
     def status(self, key): return self.issues[key]["status"]
     def get_fields(self, key): return self.issues[key]["fields"]
@@ -43,8 +44,39 @@ class RealJira:
         r = self.s.request(m, f"{self.url}/rest/api/3/{path}", **k); r.raise_for_status()
         return r.json() if r.content else None
     @staticmethod
-    def _adf(text):
-        return {"type": "doc", "version": 1, "content": [{"type": "paragraph", "content": [{"type": "text", "text": l or " "}]} for l in text.split("\n")]}
+    def _inline(line):
+        """'*Label*: value  *Other*: value' -> bold labels with plain values, in Atlassian document format."""
+        out, pos = [], 0
+        for m in re.finditer(r"\*([^*]+)\*", line):
+            if m.start() > pos: out.append({"type": "text", "text": line[pos:m.start()]})
+            out.append({"type": "text", "text": m.group(1), "marks": [{"type": "strong"}]}); pos = m.end()
+        if pos < len(line): out.append({"type": "text", "text": line[pos:]})
+        return out or [{"type": "text", "text": " "}]
+    @classmethod
+    def _adf(cls, text):
+        """Plain text with *Heading* lines, '- ' bullets and {code} blocks -> real Jira formatting."""
+        content, bullets, code, in_code = [], [], [], False
+        def flush():
+            if bullets:
+                content.append({"type": "bulletList", "content": [{"type": "listItem", "content": [
+                    {"type": "paragraph", "content": cls._inline(b)}]} for b in bullets]}); bullets.clear()
+        for line in text.split("\n"):
+            if line.strip() == "{code}":
+                if in_code:
+                    content.append({"type": "codeBlock", "attrs": {"language": "diff"}, "content": [{"type": "text", "text": "\n".join(code) or " "}]}); code.clear()
+                else: flush()
+                in_code = not in_code; continue
+            if in_code: code.append(line); continue
+            if line.startswith("- "): bullets.append(line[2:]); continue
+            flush()
+            if not line.strip(): continue
+            if re.fullmatch(r"\*[^*]+\*", line.strip()):
+                content.append({"type": "heading", "attrs": {"level": 3}, "content": [{"type": "text", "text": line.strip()[1:-1]}]})
+            else: content.append({"type": "paragraph", "content": cls._inline(line)})
+        flush()
+        return {"type": "doc", "version": 1, "content": content or [{"type": "paragraph", "content": [{"type": "text", "text": " "}]}]}
+    def update_description(self, key, text):
+        self._r("PUT", f"issue/{key}", json={"fields": {"description": self._adf(text)}})
     def create(self, summary, description, labels, fields, week):
         key = self._r("POST", "issue", json={"fields": {"project": {"key": self.project}, "issuetype": {"name": "Story"},
               "summary": summary, "description": self._adf(description), "labels": labels}})["key"]

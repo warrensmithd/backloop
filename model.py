@@ -20,7 +20,7 @@ SCRIPTED = {
 
 class MockModel:
     name = "offline mock"
-    def draft(self, path, evidence, context=""):
+    def draft(self, path, evidence, context="", bucket=""):
         if path in SCRIPTED: return dict(zip(("title", "spec", "diff"), SCRIPTED[path]))
         area = path.strip("/").split("/")[-1].replace("_", " ")
         return dict(title=f"Investigate {area}", spec=f"Evidence points at {area}; scope a fix.", diff="")
@@ -29,14 +29,18 @@ class ClaudeModel:
     name = "Claude"
     def __init__(self, model=None):
         import anthropic; self.c = anthropic.Anthropic(); self.m = model or os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5"); self.cache = {}
-    def draft(self, path, evidence, context=""):
+    def draft(self, path, evidence, context="", bucket=""):
         if path in self.cache: return self.cache[path]          # one draft per idea, not one per week
-        self.cache[path] = d = self._draft(path, evidence, context)
+        self.cache[path] = d = self._draft(path, evidence, context, bucket)
         return d
 
-    def _draft(self, path, evidence, context=""):
+    def _draft(self, path, evidence, context="", bucket=""):
+        kind = (f"\nWork type, set by the roadmap rules and not yours to change: {bucket}. Title it as that kind of work: "
+                "tech debt reads as internal engineering, metric only reads as a cosmetic tweak. "
+                "Do not make it sound bigger than the evidence.") if bucket else ""
         prompt = (f"You are drafting a Jira story for Sheetwise, a safety data sheet library.\n"
-                  f"Code area: {path}\nCurrent code:\n{context or '(not provided)'}\nEvidence:\n" + "\n".join(f"- {e}" for e in evidence) +
+                  f"Code area: {path}\nCurrent code:\n{context or '(not provided)'}\nEvidence:\n"
+                  + "\n".join(f"- {e}" for e in evidence) + kind +
                   "\n\nReturn JSON only: {\"title\": short feature name as a PM would write it, "
                   "\"spec\": two sentences, \"diff\": a minimal unified diff for that file, under 40 lines}. "
                   "Do not estimate cost, value or priority.")
