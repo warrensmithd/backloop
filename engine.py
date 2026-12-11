@@ -32,8 +32,11 @@ def generic(signal):
 def proposals(w, rnd):
     """The model's job (mocked offline): turn signals into proposals with evidence and revenue at stake."""
     P = {}
-    def add(t, ev, usd=0):
+    def add(t, ev, usd=0, acct=None):
         p = P.setdefault(t, {"title": t, "evidence": [], "usd": 0}); p["evidence"].append(ev); p["usd"] += usd
+        p.setdefault("accts", set())
+        if acct: p["accts"].add(acct)
+        p["n_accounts"] = len(p["accts"])
     for f in sorted({p["feature"] for p in pendo}):
         r = [p for p in pendo if p["week"] == weeks[w] and p["feature"] == f and tier[p["account_id"]] == "Enterprise"]
         s = sum(int(x["events_started"]) for x in r); c = sum(int(x["events_completed"]) for x in r)
@@ -48,8 +51,11 @@ def proposals(w, rnd):
         if len(breadth.get(o["loss_reason"], ())) < MIN_ACCOUNTS: continue
         if o["week"] <= w and o["stage"] == "Closed Lost" and o["loss_reason"] not in ("Price", "Budget freeze", "Chose competitor"):
             SRC.setdefault(o["loss_reason"], generic(o["loss_reason"]))
-            add(SRC[o["loss_reason"]], f"Salesforce: lost {o['opp_id']} ({o['loss_reason']})", int(o["amount"]))
+            add(SRC[o["loss_reason"]], f"Salesforce: lost {o['opp_id']} ({o['loss_reason']})", int(o["amount"]), o["account_id"])
     if "Chunked bulk export for large libraries" in P:
+        for o in sf:
+            if o["week"] <= w and o["renewal_risk"] == "True" and o["tier"] == "Enterprise": P["Chunked bulk export for large libraries"]["accts"].add(o["account_id"])
+        P["Chunked bulk export for large libraries"]["n_accounts"] = len(P["Chunked bulk export for large libraries"]["accts"])
         P["Chunked bulk export for large libraries"]["usd"] += sum(int(o["amount"]) for o in sf
             if o["week"] <= w and o["renewal_risk"] == "True" and o["tier"] == "Enterprise")
     if rnd[w][0] < .5: add("Refactor export job queue", "Jira: export times out over 2,000 sheets")
@@ -79,13 +85,16 @@ def check(p, R):
     if not hits: return "new"
     last = hits[-1]
     if last["status"] in ("approved", "shipped"): return "suppressed"
-    if last["status"] == "rejected": return "resurfaced" if p["usd"] >= 1.5 * last["usd"] + 50000 else "suppressed"
-    return "merged" if p["usd"] > last["usd"] * 1.2 else "suppressed"
+    grew = p.get("n_accounts", 0) >= last.get("accts", 0) + 2     # two or more new customers behind it
+    if last["status"] == "rejected": return "resurfaced" if p["usd"] >= 1.5 * last["usd"] + 50000 or grew else "suppressed"
+    return "merged" if p["usd"] > last["usd"] * 1.2 or grew else "suppressed"
 
 def simulated_approver(p):
     """Stands in for a person in the benchmark only."""
     if p["bucket"] == "Metric only": return "rejected"
-    if p["usd"] >= 250000: return "approved"
+    n = p.get("n_accounts", 0)
+    if p["usd"] >= 250000 or (n >= 4 and p["usd"] >= 100000): return "approved"
+    if n >= 3 and p["bucket"] != "Tech debt": return "parked"   # broad support is never rejected outright
     if p["bucket"] == "Tech debt": return "parked"
     return "rejected" if p["usd"] < 100000 else "parked"
 
@@ -98,11 +107,11 @@ def describe(p):
     pb = f"{p['payback_months']} months" if p["payback_months"] else "no revenue case"
     return (f"{p.get('spec', '')}\n\n*Why*\n{ev}\n\n*Bucket*: {p['bucket']}\n*Code*: {p['path']}\n"
             f"*Build*: ${p['build']:,}  *Upkeep*: ${p['upkeep']:,}/yr  *Human role*: {p['human']}\n"
-            f"*At stake*: ${p['usd']:,}  *Win-back*: ${p['value']:,.0f}  *Payback*: {pb}\n\n*Draft change*\n{{code}}\n{p.get('diff', '')}\n{{code}}")
+            f"*Customers behind it*: {p.get('n_accounts', 0)} accounts  *At stake*: ${p['usd']:,}  *Win-back*: ${p['value']:,.0f}  *Payback*: {pb}\n\n*Draft change*\n{{code}}\n{p.get('diff', '')}\n{{code}}")
 
 def register(J):
     """The register is Jira: every ai-proposed ticket, its last decision and the money at that decision."""
-    return [dict(title=i["summary"], path=i["fields"]["code_path"], usd=i["fields"]["usd_at_decision"], lane=i["fields"].get("lane", "Product"),
+    return [dict(title=i["summary"], path=i["fields"]["code_path"], usd=i["fields"]["usd_at_decision"], accts=i["fields"].get("accounts_at_decision", 0), lane=i["fields"].get("lane", "Product"),
                  status={"Done": "shipped", "In Progress": "approved", "In Review": "approved"}.get(i["status"], i["status"].lower()),
                  key=i["key"]) for i in J.search()]
 
@@ -132,14 +141,14 @@ def run(use_register, seed=7, jira=None):
             shown += 1; rep += p["title"] in seen; seen.add(p["title"])
             prior = [r for r in R if r["path"] == p["path"] or same_title(r["title"], p["title"])] if use_register else []
             if prior and v in ("merged", "resurfaced"):   # reopen the same ticket, don't file a duplicate
-                key = prior[-1]["key"]; J.set_fields(key, usd_at_decision=p["usd"])
+                key = prior[-1]["key"]; J.set_fields(key, usd_at_decision=p["usd"], accounts_at_decision=p.get("n_accounts", 0))
                 J.comment(key, f"{v}: evidence now ${p['usd']:,}\n" + describe(p), wk)
                 if J.status(key) != "Proposed": J.transition(key, "Proposed", wk, note=v)
             else:
                 key = J.create(p["title"], describe(p), ["ai-proposed", p["bucket"].lower().replace(" ", "-")],
-                               {"code_path": p["path"], "usd_at_decision": p["usd"], "build": p["build"], "upkeep": p["upkeep"]}, wk)
+                               {"code_path": p["path"], "usd_at_decision": p["usd"], "accounts_at_decision": p.get("n_accounts", 0), "build": p["build"], "upkeep": p["upkeep"]}, wk)
             d = simulated_approver(p)
-            wl["shown"].append({k: p[k] for k in ("title", "bucket", "path", "spec", "diff", "build", "upkeep", "human", "usd", "value", "payback_months")}
+            wl["shown"].append({k: p[k] for k in ("title", "bucket", "path", "spec", "diff", "build", "upkeep", "human", "usd", "value", "payback_months")} | {"n_accounts": p.get("n_accounts", 0)}
                                | {"evidence": list(dict.fromkeys(p["evidence"])), "verdict": v, "key": key, "decision": d})
             J.transition(key, d.capitalize(), wk, by="product-lead")
             if d == "approved": build_queue.append(key)

@@ -35,3 +35,15 @@ def test_platform_upgrades_product_ticket_instead_of_duplicating():
     s, r, J, log = engine.run(True); engine.run_platform(J, log, True)
     assert not [i for i in J.issues.values() if i["summary"].startswith("Move bulk export")]
     assert J.issues["SW-202"]["fields"].get("lane") == "Platform"
+
+from engine import simulated_approver
+def test_broad_support_approved_below_dollar_bar():
+    assert simulated_approver(dict(bucket="New revenue", usd=120000, n_accounts=4)) == "approved"
+def test_broad_support_never_rejected():
+    assert simulated_approver(dict(bucket="New revenue", usd=60000, n_accounts=3)) == "parked"
+def test_one_big_deal_alone_not_enough():
+    assert simulated_approver(dict(bucket="New revenue", usd=200000, n_accounts=1)) == "parked"
+
+def test_rejected_returns_on_breadth():
+    R2 = [dict(title="Supplier reminder automation", path="src/suppliers/requests.py", usd=60000, accts=1, status="rejected", key="SW-1")]
+    assert check(dict(title="x", path="src/suppliers/requests.py", usd=70000, n_accounts=3), R2) == "resurfaced"

@@ -18,6 +18,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: bulk_export completes 30% for Enterprise"
       ],
@@ -37,6 +38,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Jira: export times out over 2,000 sheets"
       ],
@@ -56,6 +58,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: dashboard sessions up 4%"
       ],
@@ -116,6 +119,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: bulk_export completes 29% for Enterprise"
       ],
@@ -135,6 +139,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: dashboard sessions up 4%"
       ],
@@ -195,6 +200,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: bulk_export completes 29% for Enterprise"
       ],
@@ -214,6 +220,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: dashboard sessions up 4%"
       ],
@@ -277,6 +284,7 @@
       "usd": 193158,
       "value": 57947.4,
       "payback_months": 5.7,
+      "n_accounts": 1,
       "evidence": [
        "Pendo: bulk_export completes 27% for Enterprise"
       ],
@@ -296,6 +304,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Jira: export times out over 2,000 sheets"
       ],
@@ -315,6 +324,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: dashboard sessions up 4%"
       ],
@@ -375,6 +385,7 @@
       "usd": 193158,
       "value": 57947.4,
       "payback_months": 5.7,
+      "n_accounts": 1,
       "evidence": [
        "Pendo: bulk_export completes 29% for Enterprise"
       ],
@@ -394,6 +405,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Jira: export times out over 2,000 sheets"
       ],
@@ -413,6 +425,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: dashboard sessions up 4%"
       ],
@@ -473,6 +486,7 @@
       "usd": 366894,
       "value": 110068.2,
       "payback_months": 3.0,
+      "n_accounts": 2,
       "evidence": [
        "Pendo: bulk_export completes 30% for Enterprise"
       ],
@@ -492,6 +506,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Jira: export times out over 2,000 sheets"
       ],
@@ -511,6 +526,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: dashboard sessions up 4%"
       ],
@@ -571,6 +587,7 @@
       "usd": 596792,
       "value": 179037.6,
       "payback_months": 1.8,
+      "n_accounts": 4,
       "evidence": [
        "Pendo: bulk_export completes 32% for Enterprise",
        "Salesforce: lost OPP006 (Bulk export too slow)",
@@ -593,6 +610,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Jira: export times out over 2,000 sheets"
       ],
@@ -685,6 +703,7 @@
       "usd": 645002,
       "value": 193500.6,
       "payback_months": 1.7,
+      "n_accounts": 5,
       "evidence": [
        "Pendo: bulk_export completes 30% for Enterprise",
        "Salesforce: lost OPP006 (Bulk export too slow)",
@@ -708,6 +727,7 @@
       "usd": 161716,
       "value": 48514.799999999996,
       "payback_months": 7.8,
+      "n_accounts": 3,
       "evidence": [
        "Salesforce: lost OPP008 (No supplier automation)",
        "Salesforce: lost OPP015 (No supplier automation)",
@@ -729,6 +749,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Jira: export times out over 2,000 sheets"
       ],
@@ -748,6 +769,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: dashboard sessions up 4%"
       ],
@@ -856,6 +878,7 @@
       "usd": 645002,
       "value": 193500.6,
       "payback_months": 1.7,
+      "n_accounts": 5,
       "evidence": [
        "Pendo: bulk_export completes 29% for Enterprise",
        "Salesforce: lost OPP006 (Bulk export too slow)",
@@ -879,6 +902,7 @@
       "usd": 161716,
       "value": 48514.799999999996,
       "payback_months": 7.8,
+      "n_accounts": 3,
       "evidence": [
        "Salesforce: lost OPP008 (No supplier automation)",
        "Salesforce: lost OPP015 (No supplier automation)",
@@ -989,6 +1013,7 @@
       "usd": 810582,
       "value": 243174.59999999998,
       "payback_months": 1.4,
+      "n_accounts": 6,
       "evidence": [
        "Pendo: bulk_export completes 30% for Enterprise",
        "Salesforce: lost OPP006 (Bulk export too slow)",
@@ -1012,6 +1037,7 @@
       "usd": 161716,
       "value": 48514.799999999996,
       "payback_months": 7.8,
+      "n_accounts": 3,
       "evidence": [
        "Salesforce: lost OPP008 (No supplier automation)",
        "Salesforce: lost OPP015 (No supplier automation)",
@@ -1033,6 +1059,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: dashboard sessions up 4%"
       ],
@@ -1141,6 +1168,7 @@
       "usd": 984318,
       "value": 295295.39999999997,
       "payback_months": 1.1,
+      "n_accounts": 6,
       "evidence": [
        "Pendo: bulk_export completes 30% for Enterprise",
        "Salesforce: lost OPP006 (Bulk export too slow)",
@@ -1164,6 +1192,7 @@
       "usd": 360150,
       "value": 108045.0,
       "payback_months": 3.5,
+      "n_accounts": 6,
       "evidence": [
        "Salesforce: lost OPP008 (No supplier automation)",
        "Salesforce: lost OPP011 (No supplier automation)",
@@ -1188,6 +1217,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: dashboard sessions up 4%"
       ],
@@ -1296,6 +1326,7 @@
       "usd": 1232711,
       "value": 369813.3,
       "payback_months": 0.9,
+      "n_accounts": 7,
       "evidence": [
        "Pendo: bulk_export completes 28% for Enterprise",
        "Salesforce: lost OPP006 (Bulk export too slow)",
@@ -1319,6 +1350,7 @@
       "usd": 373667,
       "value": 112100.09999999999,
       "payback_months": 3.4,
+      "n_accounts": 7,
       "evidence": [
        "Salesforce: lost OPP008 (No supplier automation)",
        "Salesforce: lost OPP011 (No supplier automation)",
@@ -1344,6 +1376,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: dashboard sessions up 4%"
       ],
@@ -2951,6 +2984,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: bulk_export completes 30% for Enterprise"
       ],
@@ -2970,6 +3004,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Jira: export times out over 2,000 sheets"
       ],
@@ -2989,6 +3024,7 @@
       "usd": 0,
       "value": 0.0,
       "payback_months": null,
+      "n_accounts": 0,
       "evidence": [
        "Pendo: dashboard sessions up 4%"
       ],
@@ -3097,6 +3133,7 @@
       "usd": 193158,
       "value": 57947.4,
       "payback_months": 5.7,
+      "n_accounts": 1,
       "evidence": [
        "Pendo: bulk_export completes 27% for Enterprise"
       ],
@@ -3169,6 +3206,7 @@
       "usd": 366894,
       "value": 110068.2,
       "payback_months": 3.0,
+      "n_accounts": 2,
       "evidence": [
        "Pendo: bulk_export completes 30% for Enterprise"
       ],
@@ -3270,6 +3308,7 @@
       "usd": 161716,
       "value": 48514.799999999996,
       "payback_months": 7.8,
+      "n_accounts": 3,
       "evidence": [
        "Salesforce: lost OPP008 (No supplier automation)",
        "Salesforce: lost OPP015 (No supplier automation)",
@@ -3425,6 +3464,7 @@
       "usd": 360150,
       "value": 108045.0,
       "payback_months": 3.5,
+      "n_accounts": 6,
       "evidence": [
        "Salesforce: lost OPP008 (No supplier automation)",
        "Salesforce: lost OPP011 (No supplier automation)",
@@ -3557,9 +3597,9 @@
      ]
     ],
     "comments": [
-     "week 4: resurfaced: evidence now $193,158\nExport in 500-sheet chunks with progress so Enterprise exports stop failing at step 3.\n\n*Why*\n- Pendo: bulk_export completes 27% for Enterprise\n\n*Bucket*: Reduced churn\n*Code*: src/export/bulk.py\n*Build*: $24,000  *Upkeep*: $3,600/yr  *Human role*: None\n*At stake*: $193,158  *Win-back*: $57,947  *Payback*: 5.7 months\n\n*Draft change*\n{code}\n- rows = export_all(library)\n+ for chunk in batched(library, 500):\n+     write_chunk(job, chunk)\n+     job.progress = chunk.index\n{code}",
+     "week 4: resurfaced: evidence now $193,158\nExport in 500-sheet chunks with progress so Enterprise exports stop failing at step 3.\n\n*Why*\n- Pendo: bulk_export completes 27% for Enterprise\n\n*Bucket*: Reduced churn\n*Code*: src/export/bulk.py\n*Build*: $24,000  *Upkeep*: $3,600/yr  *Human role*: None\n*Customers behind it*: 1 accounts  *At stake*: $193,158  *Win-back*: $57,947  *Payback*: 5.7 months\n\n*Draft change*\n{code}\n- rows = export_all(library)\n+ for chunk in batched(library, 500):\n+     write_chunk(job, chunk)\n+     job.progress = chunk.index\n{code}",
      "week 4, roadmap-bot: resurfaced",
-     "week 6: merged: evidence now $366,894\nExport in 500-sheet chunks with progress so Enterprise exports stop failing at step 3.\n\n*Why*\n- Pendo: bulk_export completes 30% for Enterprise\n\n*Bucket*: Reduced churn\n*Code*: src/export/bulk.py\n*Build*: $24,000  *Upkeep*: $3,600/yr  *Human role*: None\n*At stake*: $366,894  *Win-back*: $110,068  *Payback*: 3.0 months\n\n*Draft change*\n{code}\n- rows = export_all(library)\n+ for chunk in batched(library, 500):\n+     write_chunk(job, chunk)\n+     job.progress = chunk.index\n{code}",
+     "week 6: merged: evidence now $366,894\nExport in 500-sheet chunks with progress so Enterprise exports stop failing at step 3.\n\n*Why*\n- Pendo: bulk_export completes 30% for Enterprise\n\n*Bucket*: Reduced churn\n*Code*: src/export/bulk.py\n*Build*: $24,000  *Upkeep*: $3,600/yr  *Human role*: None\n*Customers behind it*: 2 accounts  *At stake*: $366,894  *Win-back*: $110,068  *Payback*: 3.0 months\n\n*Draft change*\n{code}\n- rows = export_all(library)\n+ for chunk in batched(library, 500):\n+     write_chunk(job, chunk)\n+     job.progress = chunk.index\n{code}",
      "week 6, roadmap-bot: merged",
      "week 8, dev-team: PR opened",
      "week 9, dev-team: Deployed to production, release 2026.9"
@@ -3646,7 +3686,7 @@
      ]
     ],
     "comments": [
-     "week 11: merged: evidence now $360,150\nWeekly reminders to suppliers with overdue sheets; flagged cases queue for compliance review.\n\n*Why*\n- Salesforce: lost OPP008 (No supplier automation)\n- Salesforce: lost OPP011 (No supplier automation)\n- Salesforce: lost OPP015 (No supplier automation)\n- Salesforce: lost OPP023 (No supplier automation)\n- Salesforce: lost OPP029 (No supplier automation)\n- Salesforce: lost OPP035 (No supplier automation)\n\n*Bucket*: New revenue\n*Code*: src/suppliers/requests.py\n*Build*: $16,000  *Upkeep*: $15,680/yr  *Human role*: Compliance ops reviews flagged emails, ~4 hrs/week\n*At stake*: $360,150  *Win-back*: $108,045  *Payback*: 3.5 months\n\n*Draft change*\n{code}\n+ @weekly\n+ def chase_overdue():\n+     for req in overdue(days=14):\n+         queue_for_review(req) if req.flagged else send_reminder(req.supplier)\n{code}",
+     "week 11: merged: evidence now $360,150\nWeekly reminders to suppliers with overdue sheets; flagged cases queue for compliance review.\n\n*Why*\n- Salesforce: lost OPP008 (No supplier automation)\n- Salesforce: lost OPP011 (No supplier automation)\n- Salesforce: lost OPP015 (No supplier automation)\n- Salesforce: lost OPP023 (No supplier automation)\n- Salesforce: lost OPP029 (No supplier automation)\n- Salesforce: lost OPP035 (No supplier automation)\n\n*Bucket*: New revenue\n*Code*: src/suppliers/requests.py\n*Build*: $16,000  *Upkeep*: $15,680/yr  *Human role*: Compliance ops reviews flagged emails, ~4 hrs/week\n*Customers behind it*: 6 accounts  *At stake*: $360,150  *Win-back*: $108,045  *Payback*: 3.5 months\n\n*Draft change*\n{code}\n+ @weekly\n+ def chase_overdue():\n+     for req in overdue(days=14):\n+         queue_for_review(req) if req.flagged else send_reminder(req.supplier)\n{code}",
      "week 11, roadmap-bot: merged"
     ]
    },

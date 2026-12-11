@@ -66,9 +66,14 @@ The lesson: a fixed budget spent first-come rewards whatever shows up early, and
 | Runs | Real problems missed | Decoys shown per run | Decoys approved |
 | --- | --- | --- | --- |
 | Normal | 0 of 20 | about 2 | 0 |
-| Hard | 15 of 20 | about 2 | 3 |
+| Hard | 12 of 20 | about 2 | 3 |
 
-Before the three-account rule, the hard runs approved 12 decoys. Every hard-run miss was supplier chase emails. In 6 runs the signal was genuinely absent (two or fewer accounts left), so not proposing it was correct. In 9 runs it reached the approver, backed by 3 to 5 accounts and $109,000 to $248,000, and the simulated approver's dollar bar turned it down. The engine found the problem; the approval rule, weighting dollars over breadth, missed it. A real approver needs to see how many accounts are behind an idea, not only the total.
+Before the three-account rule, the hard runs approved 12 decoys. Every hard-run miss was supplier chase emails, and none was rejected:
+
+- In 6 runs the signal was genuinely absent (two or fewer accounts left in the data), so not proposing it was correct.
+- In 6 runs it first reached three accounts in week 11, was proposed, and was parked with $109,000 to $241,000 behind it. It was waiting, not lost; the 12-week window simply ended.
+
+Two changes got it there. Every ticket now shows how many customer accounts are behind it, and the approver treats breadth as well as dollars: 4 or more accounts with $100,000 or more is approved, 3 or more is never rejected outright, and a rejected idea comes back when 2 or more new accounts join it. Before those changes, the engine found the problem and the dollar-only approval rule turned it down.
 
 ## Run it
 
@@ -85,4 +90,4 @@ $4,000 per loaded engineer-week. 30% win-back on lost revenue. Title matching us
 
 ## Files
 
-engine.py (loop, register, costs, both lanes) · arch.py (platform lane) · model.py (model and guard) · jira.py (mock and Jira Cloud) · test_engine.py (16 tests) · data/ (synthetic Pendo, Jira, Salesforce, accounts) · web/ (demo)
+engine.py (loop, register, costs, both lanes) · arch.py (platform lane) · model.py (model and guard) · jira.py (mock and Jira Cloud) · test_engine.py (20 tests) · data/ (synthetic Pendo, Jira, Salesforce, accounts) · web/ (demo)
