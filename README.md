@@ -1,6 +1,8 @@
 # roadmap-loop
 
-A working slice of self-improving software. Each week it reads product usage, the backlog and the sales pipeline, proposes features, files them in Jira the way a product manager would, drafts the code change, costs each one, and stops for a person to approve, reject or park it.
+A working slice of self-improving software. Each week it reads product usage, the backlog, the sales pipeline and engineering health, proposes work in two lanes, files it in Jira the way a product manager or architect would, drafts the change, costs it, and stops for a person to approve, reject or park it.
+
+Two lanes, because usage data only sees the surface. A loop fed on clicks and lost deals proposes screen-level fixes; the platform work engineering actually needs (stack upgrades, security fixes, architecture) comes from different signals and needs a different output and approver.
 
 It is not recursive self-improvement. The model never changes; it improves the product, and a person approves every step.
 
@@ -13,10 +15,24 @@ It is not recursive self-improvement. The model never changes; it improves the p
 | Rule that lets a rejected idea return when the money behind it grows | Real code, tested |
 | Buckets, build cost, upkeep, human role, payback | Real code; rates are assumptions |
 | Guard that blocks pricing, billing, login and permissions changes | Real code, tested |
+| Platform lane: risk scoring, reserved budget, bumping, phase split, escalation | Real code, tested; risk weights are assumptions |
+| Engineering signals (monitoring, dependencies, git churn, incidents, hosting cost) | Synthetic data |
 | Jira filing and workflow | Mock by default; Jira Cloud adapter included, not yet run against a live site |
 | Ticket text and draft code | Scripted by default; live Claude option included, not yet run here |
 | Approval decisions in the benchmark | Simulated by fixed rules, not a person |
 | Build and deploy | Simulated as Jira transitions; no code is merged |
+
+## The two lanes
+
+| | Product lane | Platform lane |
+| --- | --- | --- |
+| Signals | Pendo usage, Jira backlog, Salesforce losses | Monitoring, dependency age and CVEs, git churn, incidents, hosting cost |
+| Output | Ticket with spec and a draft code diff | Design proposal: problem, three options, migration plan, effort, owner |
+| Measured by | Revenue at stake, payback | Risk score, revenue exposed |
+| Approver | Product lead | Engineering lead |
+| Budget | Remaining capacity | 30% of engineering capacity, reserved |
+
+Both lanes share one register in Jira. When a platform design touches code that a product ticket already covers, it upgrades that ticket rather than filing a duplicate.
 
 ## The split
 
@@ -35,6 +51,14 @@ Kestrel Compliance makes Sheetwise, a safety data sheet library with 140 custome
 
 Every repeat with the register on came back because its evidence grew. Supplier chase emails were rejected at $58,000, parked at $162,000 and approved at $360,000, all on one ticket.
 
+### Platform lane, same 12 weeks
+
+- The PDF parser replacement (3 known CVEs) and the Python 3.8 upgrade were approved in week 1 and reached Done in weeks 7 and 11.
+- The async export design found a parked tech-debt ticket on the same code, upgraded it, and was approved.
+- Database partitioning, after three sev-2 outages, could not fit the quarter's reserved budget even after bumping lower-risk queued work. It was escalated to the CTO and a 4-week phase one (read replicas) was approved and started.
+
+The lesson: a fixed budget spent first-come rewards whatever shows up early, and the largest fixes rarely fit a quarter. The loop has to bump, split and escalate, as a good engineering lead would.
+
 ## Run it
 
     python engine.py              # benchmark; writes data/run.json and web/index.html
@@ -50,4 +74,4 @@ $4,000 per loaded engineer-week. 30% win-back on lost revenue. Title matching us
 
 ## Files
 
-engine.py (loop, register, costs) · model.py (model and guard) · jira.py (mock and Jira Cloud) · test_engine.py · data/ (synthetic Pendo, Jira, Salesforce, accounts) · web/ (demo)
+engine.py (loop, register, costs, both lanes) · arch.py (platform lane) · model.py (model and guard) · jira.py (mock and Jira Cloud) · test_engine.py (16 tests) · data/ (synthetic Pendo, Jira, Salesforce, accounts) · web/ (demo)
