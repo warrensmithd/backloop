@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What the loop really costs</title>
-<meta name="claude:search" content="A cost model for an AI roadmap loop at 50, 200 and 1,000 product capabilities: model API cost measured from a live run and projected for production, the loop owner and tooling, and the human time at each gate, with editable assumptions and full-time-equivalent comparisons. White panels with a stacked cost bar per scale, like a CFO briefing.">
+<meta name="claude:search" content="A cost model for an AI roadmap loop at 50, 200 and 1,000 product capabilities: model API cost measured from a live run and projected for production, the loop owner and tooling, the human time at each gate, and build cost with engineers or with an agent writing code under review, with editable assumptions and full-time-equivalent comparisons. White panels with a stacked cost bar per scale, like a CFO briefing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+.seg{display:inline-flex;border:1px solid #C9CED8;border-radius:10px;overflow:hidden}.seg button{font:600 14px Inter,sans-serif;min-height:42px;padding:0 14px;border:0;background:#fff;color:var(--ink);cursor:pointer}.seg button.on{background:var(--ink);color:#fff}.seg button:focus-visible{outline:3px solid #1F4FD1;outline-offset:-3px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:#FCF1D6;color:#8A5A00}
 :root{color-scheme:light;--ink:#14171F;--mut:#4E5666;--line:#E1E4EA;--model:#6D28D9;--own:#334155;--gate:#B4500F;--build:#9AA3B2}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#F4F5F7;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
@@ -46,30 +48,37 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid
 <body>
 <div class="wrap" id="cap">
 <header>
-<h1 id="headline">The model bill rounds to zero. The cost is people at the gates.</h1>
-<p class="lede">What it takes to run the roadmap loop across 50, 200 and 1,000 product capabilities, a year at a time. The model bill is measured from a live run and projected for production. The rest is people at the gates, who already work for you, plus one new role.</p>
+<h1 id="headline">The model bill rounds to zero. The money is in the build.</h1>
+<p class="lede">What it takes to run the roadmap loop across 50, 200 and 1,000 product capabilities, a year at a time, and what building the approved work costs. Running the loop is cheap. Building is not, and the only lever that moves it is letting an agent write the code while engineers review it, which this prototype has not yet tested.</p>
 </header>
+
+<section class="card" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 20px">
+<span class="lbl" style="font-size:14px">Who writes the code</span>
+<div class="seg" role="group" aria-label="Build mode"><button id="bmE" class="on" aria-pressed="true">Engineers build</button><button id="bmA" aria-pressed="false">Agent builds, engineers review</button></div>
+<span class="note" id="bmNote"></span>
+</section>
 
 <section class="row">
 <div class="card"><div class="lbl">Measured: whole 12-week live run</div><div class="big num" id="m1"></div><p class="note" id="m1n"></p></div>
 <div class="card"><div class="lbl">Projected model cost per year, 200 capabilities</div><div class="big num" id="m2"></div><p class="note" id="m2n"></p></div>
 <div class="card"><div class="lbl">People at the gates, per capability</div><div class="big num" id="m4"></div><p class="note" id="m4n"></p></div>
 <div class="card"><div class="lbl">Loop's added cost per year, 200 capabilities</div><div class="big num" id="m3"></div><p class="note">Model, loop owner and tooling. Gate time is listed separately: it is existing people doing different work.</p></div>
+<div class="card"><div class="lbl" id="m5l">Build cost per year, 200 capabilities</div><div class="big num" id="m5"></div><p class="note" id="m5n"></p></div>
 </section>
 
 <section class="card">
 <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="font-size:22px">Cost per year, by scale</h2>
-<div class="key"><span><i class="dot" style="background:var(--model)"></i>Model API</span><span><i class="dot" style="background:var(--own)"></i>Loop owner and tooling</span><span><i class="dot" style="background:var(--gate)"></i>People at the gates</span></div></div>
+<div class="key"><span><i class="dot" style="background:var(--model)"></i>Model API</span><span><i class="dot" style="background:var(--own)"></i>Loop owner and tooling</span><span><i class="dot" style="background:var(--gate)"></i>People at the gates</span><span><i class="dot" style="background:var(--build)"></i>Building approved work</span><span><i class="dot" style="background:#1F4FD1"></i>Agent build cost</span></div></div>
 <div class="bars" id="bars"></div>
 <table>
-<thead><tr><th>Capabilities</th><th>Model API</th><th>Loop owner and tooling</th><th>People at the gates</th><th>Total</th><th>Model share</th><th>Full-time equivalent</th></tr></thead>
+<thead><tr><th>Capabilities</th><th>Model API</th><th>Loop owner and tooling</th><th>People at the gates</th><th>Building approved work</th><th>Total</th><th>Model share</th><th>Running the loop, FTE</th></tr></thead>
 <tbody id="tb"></tbody>
 </table>
-<p class="note">Full-time equivalent counts all of it as people-time at the loaded rate below, so the model bill can be compared with a salary. The build cost of approved work is not included: it is what you would spend building the same things without the loop.</p>
+<p class="note">"Running the loop" counts the model, loop owner, tooling and gate time as people-time at the loaded rate, so the model bill can be compared with a salary. Building approved work is what you would spend building the same things without the loop; in agent mode it is engineers reviewing and fixing, plus the agent's model bill.</p>
 </section>
 
 <section class="row">
-<div class="card take"><h3 style="font-size:18px">What it does not replace</h3><p>Building. Every approved idea is still built, reviewed and released by your engineers, at the cost it would have had anyway. The loop decides what is worth that spend and catches what isn't.</p></div>
+<div class="card take"><h3 style="font-size:18px">What it doesn't do yet</h3><p>Write the production code. In this prototype the model drafts a sketch and engineers build from the stories. In agent mode an agent writes the code and engineers review and fix it before anything merges. <span class="tag">Untested here</span></p></div>
 <div class="card take"><h3 style="font-size:18px">Where it pays back</h3><p>Waste avoided. In one 12-week run on one product it rejected a metric-only feature, stayed quiet on <span id="rep"></span> re-detections of ideas already decided, and caught an epic scoped at 4 weeks that needed 10.</p></div>
 <div class="card take"><h3 style="font-size:18px">The biggest line is discovery</h3><p>Most gate time is a designer testing ideas with customers before building. That is good product practice the loop makes routine, not overhead it adds. Cut it and the costs fall, and so does the quality.</p></div>
 </section>
@@ -92,6 +101,10 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid
 <label>Loaded cost per person-hour, $ (engine uses $4,000 a week)<input type="number" id="rate" value="100" step="10" min="0"></label>
 <label>Tooling per year, $ (Jira seats, hosting)<input type="number" id="tool" value="12000" step="1000" min="0"></label>
 <label>Hours in a working year<input type="number" id="hy" value="1800" step="100" min="1"></label>
+<label>Engineer-weeks per approved epic (measured: 9)<input type="number" id="ewk" value="9" step="1" min="0"></label>
+<label>Loaded cost per engineer-week, $ (engine: 4,000)<input type="number" id="ewr" value="4000" step="250" min="0"></label>
+<label>Agent mode: share of build hours the agent takes over, % <input type="number" id="ash" value="40" step="5" min="0" max="95"></label>
+<label>Agent mode: agent model cost per engineer-week replaced, $<input type="number" id="acw" value="150" step="25" min="0"></label>
 </div>
 </details>
 <p class="note">Measured figures come from data/live/usage.json and export.json of a 12-week live run on a fictional company with 7 product capabilities. Prices are current Anthropic list prices (<a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing page</a>, December 2026). Everything else is an editable assumption.</p>
@@ -102,8 +115,9 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid
 {
 const M = JSON.parse(document.getElementById('meas').textContent);
 const $ = id => document.getElementById(id);
-const usd = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e4 ? '$' + Math.round(n / 1000) + 'k' : n >= 100 ? '$' + Math.round(n).toLocaleString('en-US') : '$' + n.toFixed(2);
+const usd = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + 'M' : n >= 1e4 ? '$' + Math.round(n / 1000) + 'k' : n >= 100 ? '$' + Math.round(n).toLocaleString('en-US') : '$' + n.toFixed(2);
 const v = id => +$(id).value || 0;
+const S = { agent: false };
 function calc(caps) {
   const [pi, po] = $('mdl').value.split(',').map(Number);
   const perDraft = (v('tin') * pi + v('tout') * po) / 1e6 * v('samp');
@@ -111,8 +125,15 @@ function calc(caps) {
   const owner = Math.max(0.25, caps / v('cpo')) * v('hy') * v('rate') + v('tool');
   const gateH = caps * (v('ppc') * v('hp') + v('epc') * (v('hd') + v('he') + v('ho')));
   const gates = gateH * v('rate');
-  const total = model + owner + gates;
-  return { caps, model, owner, gates, total, perDraft, fte: total / (v('rate') * v('hy')), gateFte: gateH / v('hy') };
+  const loop = model + owner + gates;
+  const engWeeks = caps * v('epc') * v('ewk');
+  const buildEng = engWeeks * v('ewr');
+  const agentShare = Math.min(.95, v('ash') / 100);
+  const agentCost = engWeeks * agentShare * v('acw');
+  const buildAgent = buildEng * (1 - agentShare) + agentCost;
+  const build = S.agent ? buildAgent : buildEng;
+  const total = loop + build;
+  return { caps, model, owner, gates, loop, build, buildEng, buildAgent, agentCost, total, perDraft, fte: loop / (v('rate') * v('hy')), gateFte: gateH / v('hy') };
 }
 function draw() {
   const [pi, po] = $('mdl').value.split(',').map(Number);
@@ -126,14 +147,20 @@ function draw() {
   const perCap = v('ppc') * v('hp') + v('epc') * (v('hd') + v('he') + v('ho'));
   $('m4').textContent = Math.round(perCap) + ' hours a year';
   $('m4n').textContent = `About ${Math.round(perCap / 52 * 60)} minutes a week per capability, ${Math.round(v('epc') * v('hd') / perCap * 100)}% of it a designer testing ideas with customers.`;
-  const max = Math.max(...r.map(x => x.total));
+  $('m5').textContent = usd(mid.build);
+  $('m5n').textContent = S.agent ? `Down from ${usd(mid.buildEng)} with engineers building: ${usd(mid.buildEng - mid.buildAgent)} a year, if the agent takes ${v('ash')}% of build hours. Agent model bill ${usd(mid.agentCost)}.`
+    : `${Math.round(200 * v('epc'))} approved epics at ${v('ewk')} engineer-weeks each. What you would spend building them anyway.`;
+  $('bmNote').innerHTML = S.agent ? '<span class="tag">Assumption, untested by this prototype</span> Build hours and agent cost come from the two inputs at the bottom.' : 'Today\'s practice, and what this prototype does.';
+  const max = Math.max(...r.map(x => x.loop + x.buildEng));
   $('bars').innerHTML = r.map(x => `<div><div class="lab"><span>${x.caps.toLocaleString()} capabilities</span><span class="num">${usd(x.total)} a year</span></div>
     <div class="stack" role="img" aria-label="${usd(x.model)} model, ${usd(x.owner)} loop owner and tooling, ${usd(x.gates)} people at the gates">
-    <i style="width:${Math.max(.3, x.model / max * 100)}%;background:var(--model)"></i><i style="width:${x.owner / max * 100}%;background:var(--own)"></i><i style="width:${x.gates / max * 100}%;background:var(--gate)"></i></div></div>`).join('');
-  $('tb').innerHTML = r.map(x => `<tr><td class="num"><b>${x.caps.toLocaleString()}</b></td><td class="num">${usd(x.model)}</td><td class="num">${usd(x.owner)}</td><td class="num">${usd(x.gates)}</td><td class="num"><b>${usd(x.total)}</b></td><td class="num">${(x.model / x.total * 100).toFixed(x.model / x.total < .01 ? 2 : 1)}%</td><td class="num">${x.fte.toFixed(1)}, of which ${x.gateFte.toFixed(1)} at the gates</td></tr>`).join('');
+    <i style="width:${Math.max(.3, x.model / max * 100)}%;background:var(--model)"></i><i style="width:${x.owner / max * 100}%;background:var(--own)"></i><i style="width:${x.gates / max * 100}%;background:var(--gate)"></i><i style="width:${(x.build - (S.agent ? x.agentCost : 0)) / max * 100}%;background:var(--build)"></i>${S.agent ? `<i style="width:${x.agentCost / max * 100}%;background:#1F4FD1"></i>` : ''}</div></div>`).join('');
+  $('tb').innerHTML = r.map(x => `<tr><td class="num"><b>${x.caps.toLocaleString()}</b></td><td class="num">${usd(x.model)}</td><td class="num">${usd(x.owner)}</td><td class="num">${usd(x.gates)}</td><td class="num">${usd(x.build)}${S.agent ? `<br><span class="note">was ${usd(x.buildEng)}</span>` : ''}</td><td class="num"><b>${usd(x.total)}</b></td><td class="num">${(x.model / x.total * 100).toFixed(x.model / x.total < .01 ? 2 : 1)}%</td><td class="num">${x.fte.toFixed(1)}, of which ${x.gateFte.toFixed(1)} at the gates</td></tr>`).join('');
   $('rep').textContent = M.repeats;
 }
 document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', draw));
+const mode = a => { S.agent = a; $('bmE').classList.toggle('on', !a); $('bmA').classList.toggle('on', a); $('bmE').setAttribute('aria-pressed', !a); $('bmA').setAttribute('aria-pressed', a); draw(); };
+$('bmE').addEventListener('click', () => mode(false)); $('bmA').addEventListener('click', () => mode(true));
 draw();
 }
 </script>
