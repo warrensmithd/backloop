@@ -1,0 +1,14 @@
+key,type,summary,status,points,labels,linked_requests
+SW-101,Story,Automatic reminders to suppliers for missing SDS,Backlog,8,supplier-request,1
+SW-102,Story,Nudge vendors when a sheet is overdue,Backlog,5,supplier-request,1
+SW-103,Story,Supplier chase emails,Backlog,8,supplier-request,5
+SW-104,Story,Auto-follow-up on outstanding supplier requests,Backlog,8,supplier-request,4
+SW-105,Story,Reminder workflow for unresponsive suppliers,Backlog,5,supplier-request,3
+SW-110,Bug,"Bulk export times out over 2,000 sheets",Backlog,5,bulk-export,8
+SW-111,Bug,Export fails silently at step 3 for large libraries,Backlog,13,bulk-export,4
+SW-112,Story,Audit trail for every SDS change,In Progress,5,audit-log,2
+SW-113,Story,Show who approved a sheet and when,Backlog,5,audit-log,1
+SW-114,Story,Dark mode,Backlog,5,ui,6
+SW-115,Story,Dashboard widget reorder,Backlog,8,dashboard,2
+SW-116,Story,Search by CAS number,In Progress,5,search,4
+SW-117,Story,Expiry alert digest instead of one email per sheet,Backlog,8,expiry-alerts,4

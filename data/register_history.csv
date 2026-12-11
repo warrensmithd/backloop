@@ -1,0 +1,47 @@
+rec_id,week,title,code_paths,status,note
+R001,2026-09-07,Auto-follow-up for supplier requests,src/suppliers/requests.py,rejected,Week 2: deferred to Q1 roadmap
+R002,2026-09-07,Fix bulk export at scale,src/export/bulk.py,approved,
+R003,2026-09-07,Audit trail for SDS changes,src/audit/log.py,parked,needs data model change
+R004,2026-09-07,Low-light UI option,src/ui/theme.ts,rejected,no customer evidence
+R005,2026-09-14,Nudge overdue suppliers,src/suppliers/requests.py,repeat,Week 2: deferred to Q1 roadmap
+R006,2026-09-14,Fix bulk export at scale,src/export/bulk.py,approved,
+R007,2026-09-14,Audit trail for SDS changes,src/audit/log.py,parked,needs data model change
+R008,2026-09-14,Expiry alert digest,src/alerts/expiry.py,shipped,
+R009,2026-09-21,Supplier reminder automation,src/suppliers/requests.py,repeat,Week 2: deferred to Q1 roadmap
+R010,2026-09-21,Fix bulk export at scale,src/export/bulk.py,approved,
+R011,2026-09-21,Dark mode,src/ui/theme.ts,repeat,no customer evidence
+R012,2026-09-21,Expiry alert digest,src/alerts/expiry.py,shipped,
+R013,2026-09-28,Auto-follow-up for supplier requests,src/suppliers/requests.py,repeat,Week 2: deferred to Q1 roadmap
+R014,2026-09-28,Fix bulk export at scale,src/export/bulk.py,approved,
+R015,2026-09-28,Audit trail for SDS changes,src/audit/log.py,parked,needs data model change
+R016,2026-09-28,Dark mode,src/ui/theme.ts,repeat,no customer evidence
+R017,2026-09-28,Expiry alert digest,src/alerts/expiry.py,shipped,
+R018,2026-10-05,Fix bulk export at scale,src/export/bulk.py,approved,
+R019,2026-10-05,Audit trail for SDS changes,src/audit/log.py,parked,needs data model change
+R020,2026-10-12,Auto-follow-up for supplier requests,src/suppliers/requests.py,repeat,Week 2: deferred to Q1 roadmap
+R021,2026-10-12,Fix bulk export at scale,src/export/bulk.py,approved,
+R022,2026-10-12,Audit trail for SDS changes,src/audit/log.py,parked,needs data model change
+R023,2026-10-12,Dark mode,src/ui/theme.ts,repeat,no customer evidence
+R024,2026-10-12,Expiry alert digest,src/alerts/expiry.py,shipped,
+R025,2026-10-19,Fix bulk export at scale,src/export/bulk.py,approved,
+R026,2026-10-19,Audit trail for SDS changes,src/audit/log.py,parked,needs data model change
+R027,2026-10-19,Dark mode,src/ui/theme.ts,repeat,no customer evidence
+R028,2026-10-26,Auto-follow-up for supplier requests,src/suppliers/requests.py,repeat,Week 2: deferred to Q1 roadmap
+R029,2026-10-26,Fix bulk export at scale,src/export/bulk.py,approved,
+R030,2026-10-26,Low-light UI option,src/ui/theme.ts,repeat,no customer evidence
+R031,2026-10-26,Expiry alert digest,src/alerts/expiry.py,shipped,
+R032,2026-11-02,Nudge overdue suppliers,src/suppliers/requests.py,repeat,Week 2: deferred to Q1 roadmap
+R033,2026-11-02,Fix bulk export at scale,src/export/bulk.py,approved,
+R034,2026-11-02,Audit trail for SDS changes,src/audit/log.py,parked,needs data model change
+R035,2026-11-02,Theme switcher,src/ui/theme.ts,repeat,no customer evidence
+R036,2026-11-09,Supplier reminder automation,src/suppliers/requests.py,repeat,Week 2: deferred to Q1 roadmap
+R037,2026-11-09,Audit trail for SDS changes,src/audit/log.py,parked,needs data model change
+R038,2026-11-09,Low-light UI option,src/ui/theme.ts,repeat,no customer evidence
+R039,2026-11-16,Supplier reminder automation,src/suppliers/requests.py,repeat,Week 2: deferred to Q1 roadmap
+R040,2026-11-16,Fix bulk export at scale,src/export/bulk.py,approved,
+R041,2026-11-16,Theme switcher,src/ui/theme.ts,repeat,no customer evidence
+R042,2026-11-16,Expiry alert digest,src/alerts/expiry.py,shipped,
+R043,2026-11-23,Vendor chase workflow,src/suppliers/requests.py,repeat,Week 2: deferred to Q1 roadmap
+R044,2026-11-23,Fix bulk export at scale,src/export/bulk.py,approved,
+R045,2026-11-23,Audit trail for SDS changes,src/audit/log.py,parked,needs data model change
+R046,2026-11-23,Dark mode,src/ui/theme.ts,repeat,no customer evidence

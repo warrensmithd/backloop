@@ -1,0 +1,41 @@
+opp_id,account_id,tier,amount,stage,loss_reason,renewal_risk
+OPP001,ACC043,Mid-market,52541,Open,,False
+OPP002,ACC033,Mid-market,40189,Closed Won,,True
+OPP003,ACC009,Enterprise,341208,Closed Lost,Chose competitor,False
+OPP004,ACC006,Enterprise,193158,Closed Lost,Chose competitor,True
+OPP005,ACC097,SMB,13573,Open,,False
+OPP006,ACC007,Enterprise,173736,Closed Lost,Bulk export too slow,True
+OPP007,ACC037,Mid-market,36698,Closed Lost,Bulk export too slow,False
+OPP008,ACC052,Mid-market,54807,Closed Lost,No supplier automation,False
+OPP009,ACC051,Mid-market,38180,Open,,False
+OPP010,ACC108,SMB,18713,Open,,False
+OPP011,ACC098,SMB,12216,Closed Lost,No supplier automation,False
+OPP012,ACC004,Enterprise,248393,Closed Won,,True
+OPP013,ACC010,Enterprise,136663,Closed Lost,Price,False
+OPP014,ACC061,Mid-market,53700,Closed Won,,False
+OPP015,ACC030,Mid-market,57696,Closed Lost,No supplier automation,False
+OPP016,ACC137,SMB,15577,Open,,False
+OPP017,ACC060,Mid-market,86472,Closed Won,,False
+OPP018,ACC017,Enterprise,224248,Closed Won,,False
+OPP019,ACC047,Mid-market,32847,Closed Lost,Missing audit trail,False
+OPP020,ACC013,Enterprise,234629,Open,,False
+OPP021,ACC114,SMB,11168,Closed Lost,Missing audit trail,False
+OPP022,ACC101,SMB,17274,Closed Won,,False
+OPP023,ACC007,Enterprise,173736,Closed Lost,No supplier automation,True
+OPP024,ACC036,Mid-market,52059,Closed Lost,Price,True
+OPP025,ACC078,SMB,19666,Open,,False
+OPP026,ACC066,Mid-market,33003,Open,,False
+OPP027,ACC089,SMB,7169,Open,,False
+OPP028,ACC023,Mid-market,83046,Closed Won,,False
+OPP029,ACC055,Mid-market,49213,Closed Lost,No supplier automation,True
+OPP030,ACC111,SMB,19464,Closed Lost,Bulk export too slow,False
+OPP031,ACC129,SMB,10339,Closed Won,,False
+OPP032,ACC032,Mid-market,48210,Closed Lost,Bulk export too slow,False
+OPP033,ACC060,Mid-market,86472,Closed Lost,Price,False
+OPP034,ACC008,Enterprise,165580,Open,,True
+OPP035,ACC125,SMB,12482,Closed Lost,No supplier automation,True
+OPP036,ACC127,SMB,13517,Closed Lost,No supplier automation,False
+OPP037,ACC136,SMB,18239,Closed Lost,Budget freeze,False
+OPP038,ACC061,Mid-market,53700,Closed Lost,Chose competitor,False
+OPP039,ACC092,SMB,8803,Closed Won,,False
+OPP040,ACC102,SMB,15125,Open,,False
