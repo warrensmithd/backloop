@@ -22,17 +22,27 @@ SRC = {"bulk_export": "Chunked bulk export for large libraries", "Bulk export to
        "No supplier automation": "Automated supplier chase emails", "Missing audit trail": "Change history for every sheet",
        "audit_log": "Change history for every sheet"}
 
+def generic(signal):
+    """A signal with no known feature: propose a fix to investigate. Bucket starts as metric only; money upgrades it."""
+    slug = re.sub(r"[^a-z]+", "_", signal.lower()).strip("_")
+    t = f"Investigate {signal.replace('_', ' ')}"
+    CAT.setdefault(t, ("Metric only", f"src/{slug}/", 3, .10, 0, "None"))
+    return t
+
 def proposals(w, rnd):
     """The model's job (mocked offline): turn signals into proposals with evidence and revenue at stake."""
     P = {}
     def add(t, ev, usd=0):
         p = P.setdefault(t, {"title": t, "evidence": [], "usd": 0}); p["evidence"].append(ev); p["usd"] += usd
-    for f in ("bulk_export", "audit_log"):
+    for f in sorted({p["feature"] for p in pendo}):
         r = [p for p in pendo if p["week"] == weeks[w] and p["feature"] == f and tier[p["account_id"]] == "Enterprise"]
         s = sum(int(x["events_started"]) for x in r); c = sum(int(x["events_completed"]) for x in r)
-        if s and c / s < .6: add(SRC[f], f"Pendo: {f} completes {c/s:.0%} for Enterprise")
+        if s and c / s < .6:
+            t = SRC.get(f) or generic(f)
+            add(t, f"Pendo: {f} completes {c/s:.0%} for Enterprise")
     for o in sf:
-        if o["week"] <= w and o["stage"] == "Closed Lost" and o["loss_reason"] in SRC:
+        if o["week"] <= w and o["stage"] == "Closed Lost" and o["loss_reason"] not in ("Price", "Budget freeze", "Chose competitor"):
+            SRC.setdefault(o["loss_reason"], generic(o["loss_reason"]))
             add(SRC[o["loss_reason"]], f"Salesforce: lost {o['opp_id']} ({o['loss_reason']})", int(o["amount"]))
     if "Chunked bulk export for large libraries" in P:
         P["Chunked bulk export for large libraries"]["usd"] += sum(int(o["amount"]) for o in sf
@@ -44,6 +54,7 @@ def proposals(w, rnd):
 def cost(p):
     """Code's job: cost and payback, never the model's."""
     b, path, ew, up, hum, role = CAT[p["title"]]
+    if b == "Metric only" and p["usd"] > 0: b = "New revenue"
     build = ew * RATE; upkeep = round(build * up) + hum; value = p["usd"] * WIN
     return dict(bucket=b, path=path, build=build, upkeep=upkeep, human=role, value=value,
                 payback_months=round((build + upkeep) / value * 12, 1) if value else None)

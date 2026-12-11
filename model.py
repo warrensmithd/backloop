@@ -20,7 +20,10 @@ SCRIPTED = {
 
 class MockModel:
     name = "offline mock"
-    def draft(self, path, evidence, context=""): return dict(zip(("title", "spec", "diff"), SCRIPTED[path]))
+    def draft(self, path, evidence, context=""):
+        if path in SCRIPTED: return dict(zip(("title", "spec", "diff"), SCRIPTED[path]))
+        area = path.strip("/").split("/")[-1].replace("_", " ")
+        return dict(title=f"Investigate {area}", spec=f"Evidence points at {area}; scope a fix.", diff="")
 
 class ClaudeModel:
     name = "Claude"
