@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What broke, and what fixed it</title>
+<meta name="claude:search" content="Before and after exhibits from live runs of an AI roadmap loop in Jira: six failures quoted from real tickets, such as a model inflating a cosmetic idea, a decision with no reason, a stale $0 ticket and an ignored estimate warning, each with the quoted fix and the rule that made it. White cards with red before and green after panels, like a post-incident review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14171F;--mut:#4E5666;--line:#E1E4EA;--bad:#B42318;--badbg:#FDF1F0;--good:#0F7A4F;--goodbg:#EEF8F2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F4F5F7;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
+.wrap{max-width:1440px;margin:0 auto;padding:40px 32px 48px;display:flex;flex-direction:column;gap:20px}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.lede{margin:8px 0 0;color:var(--mut);max-width:980px;font-size:17px}
+.band{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
+.band .n{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;line-height:1}
+.band .n s{color:var(--bad);text-decoration-thickness:3px}.band .n b{color:var(--good)}
+.band p{margin:4px 0 0;font-size:14px;color:var(--mut);max-width:330px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.case{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.case h2{font-size:18px;display:flex;gap:10px;align-items:baseline}.case h2 span{font:700 12px Inter,sans-serif;color:var(--mut)}
+.pane{border-radius:10px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.pane.b{background:var(--badbg);border:1px solid #F4C7C2}.pane.a{background:var(--goodbg);border:1px solid #BFE3CF}
+.pane em{font-style:normal;font:700 11.5px Inter,sans-serif;letter-spacing:.02em}
+.pane.b em{color:var(--bad)}.pane.a em{color:var(--good)}
+.pane q{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;quotes:"“" "”"}
+.pane cite{font-style:normal;font-size:12px;color:var(--mut)}
+.fix{font-size:14px;border-top:1px solid #E9EBF0;padding-top:8px}.fix b{color:var(--ink)}
+.note{font-size:13px;color:var(--mut);margin:0}
+@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="cap">
+<header>
+<h1>What broke, and what fixed it</h1>
+<p class="lede">Six failures from live runs of the loop in Jira, quoted from the tickets, each with the rule that now prevents it. Most were not the model getting facts wrong. They were the system around it hiding, inflating or ignoring what the model said.</p>
+</header>
+
+<section class="band">
+<div><div class="n"><s>33</s> → <b>7</b></div><p>proposals reaching an approver in 12 weeks, without and with the register</p></div>
+<div><div class="n"><s>88%</s> → <b>43%</b></div><p>of them repeats; with the register, every repeat came back because its evidence grew</p></div>
+<div><div class="n"><b>57</b></div><p>times in one live run the loop re-found an idea already decided, and stayed quiet</p></div>
+</section>
+
+<section class="grid">
+<div class="case"><h2>The model dressed up a weak idea <span>1</span></h2>
+<div class="pane b"><em>Before</em><q>Hazard severity color tokens for dashboard</q><cite>KAN-61: a theme change backed only by "dashboard sessions up 4%"</cite></div>
+<div class="pane a"><em>After</em><q>Dashboard theme cosmetic tweak</q><cite>KAN-82, same evidence, rejected as metric only</cite></div>
+<div class="fix"><b>Fix:</b> the model is told the work type that code assigned and not to make an idea sound bigger than its evidence. The rejection never depended on the wording; the bucket did.</div></div>
+
+<div class="case"><h2>Decisions with no reason <span>2</span></h2>
+<div class="pane b"><em>Before</em><q>[week 4] roadmap-bot: resurfaced</q><cite>KAN-80: who decided, and why, nowhere on the ticket</cite></div>
+<div class="pane a"><em>After</em><q>Re-opened with more evidence … $161,716 to $360,150 at stake, 3 accounts to 6 accounts.</q><cite>KAN-258, week 11, then "Approved by product lead … payback 6.2 months"</cite></div>
+<div class="fix"><b>Fix:</b> every move carries a dated note naming who decided and on which numbers; re-opens show only what changed.</div></div>
+
+<div class="case"><h2>A finished ticket worth $0 <span>3</span></h2>
+<div class="pane b"><em>Before</em><q>Customers behind it: 0 accounts  At stake: $0</q><cite>KAN-59, marked Done: the money arrived later, in comments</cite></div>
+<div class="pane a"><em>After</em><q>Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158</q><cite>KAN-250: every dollar on its own evidence line</cite></div>
+<div class="fix"><b>Fix:</b> the description is rewritten whenever evidence grows, and each dollar names its deal or renewal and account.</div></div>
+
+<div class="case"><h2>A warning the process ignored <span>4</span></h2>
+<div class="pane b"><em>Before</em><q>the stories add to 8.5 weeks against the 4-week estimate. Re-estimate before approving.</q><cite>KAN-184: approved anyway, costed at 4 weeks, payback shown as 3.5 months</cite></div>
+<div class="pane a"><em>After</em><q>Costed at 9 weeks, the larger of the rule estimate and the story breakdown.</q><cite>KAN-258: payback 6.2 months, on the true cost</cite></div>
+<div class="fix"><b>Fix:</b> when the model's breakdown runs 25% or more over the rule of thumb, cost and payback use the larger figure. A warning that changes nothing is decoration.</div></div>
+
+<div class="case"><h2>Rejecting an obvious problem <span>5</span></h2>
+<div class="pane b"><em>Before</em><q>Rejected by product lead: $0 across 0 accounts is below the bar.</q><cite>KAN-176: Enterprise exports were failing 70% of the time</cite></div>
+<div class="pane a"><em>After</em><q>Parked by product lead: serious usage problem (bulk_export completes 30% for Enterprise) but no revenue evidence yet.</q><cite>KAN-213: approved two re-opens later, shipped</cite></div>
+<div class="fix"><b>Fix:</b> a severe usage signal with no money behind it yet is parked, not rejected, and returns as soon as a deal or renewal is tied to it.</div></div>
+
+<div class="case"><h2>A silent fallback <span>6</span></h2>
+<div class="pane b"><em>Before</em><q>Draft change: + @weekly / + def chase_overdue(): …</q><cite>KAN-110: written by a fallback script after the API ran out of credit, with nothing to say so</cite></div>
+<div class="pane a"><em>After</em><q>Written by: offline script, because the model account is out of credit.</q><cite>KAN-147: and the run stops calling the model after the first failure</cite></div>
+<div class="fix"><b>Fix:</b> every ticket says who wrote it: the model, the script, or the design template. Numbers, bucket and decision are always code and people.</div></div>
+</section>
+<p class="note">Ticket keys are from successive live runs against one Jira board, with the board reset between runs. Kestrel Compliance and its accounts are fictional. The benchmark band is from the offline 12-week run; the 57 is from the final live run.</p>
+</div>
+</body>
+</html>
