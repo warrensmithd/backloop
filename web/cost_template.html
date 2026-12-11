@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the loop really costs</title>
+<meta name="claude:search" content="A cost model for an AI roadmap loop at 50, 200 and 1,000 product capabilities: model API cost measured from a live run and projected for production, the loop owner and tooling, and the human time at each gate, with editable assumptions and full-time-equivalent comparisons. White panels with a stacked cost bar per scale, like a CFO briefing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14171F;--mut:#4E5666;--line:#E1E4EA;--model:#6D28D9;--own:#334155;--gate:#B4500F;--build:#9AA3B2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F4F5F7;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
+.wrap{max-width:1400px;margin:0 auto;padding:40px 32px 48px;display:flex;flex-direction:column;gap:20px}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.lede{margin:8px 0 0;color:var(--mut);max-width:980px;font-size:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:16px}.row>.card{flex:1 1 280px}
+.big{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;line-height:1}
+.lbl{font-size:13px;font-weight:600;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
+th,td{padding:11px 12px;border-bottom:1px solid #E9EBF0;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12.5px;color:var(--mut);font-weight:700;background:#F8F9FB}
+tbody tr:last-child td{border-bottom:none}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.stack{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#EEF0F4;margin-top:6px}
+.stack i{display:block;height:100%}
+.bars{display:flex;flex-direction:column;gap:14px}
+.bars .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;font-weight:600;color:var(--mut)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 20px}
+summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin-top:12px}
+.inputs label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.inputs input,.inputs select{font:600 16px Inter,sans-serif;min-height:40px;padding:0 10px;border:1px solid #C9CED8;border-radius:8px;color:var(--ink)}
+input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1F4FD1;outline-offset:2px}
+.note{font-size:13px;color:var(--mut);margin:0}
+.take{border-left:4px solid var(--gate);padding-left:14px;font-size:16px}
+@media(max-width:900px){.inputs{grid-template-columns:1fr 1fr}h1{font-size:32px}}
+@media(max-width:600px){.inputs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="cap">
+<header>
+<h1 id="headline">The model bill rounds to zero. The cost is people at the gates.</h1>
+<p class="lede">What it takes to run the roadmap loop across 50, 200 and 1,000 product capabilities, a year at a time. The model bill is measured from a live run and projected for production. The rest is people at the gates, who already work for you, plus one new role.</p>
+</header>
+
+<section class="row">
+<div class="card"><div class="lbl">Measured: whole 12-week live run</div><div class="big num" id="m1"></div><p class="note" id="m1n"></p></div>
+<div class="card"><div class="lbl">Projected model cost per year, 200 capabilities</div><div class="big num" id="m2"></div><p class="note" id="m2n"></p></div>
+<div class="card"><div class="lbl">People at the gates, per capability</div><div class="big num" id="m4"></div><p class="note" id="m4n"></p></div>
+<div class="card"><div class="lbl">Loop's added cost per year, 200 capabilities</div><div class="big num" id="m3"></div><p class="note">Model, loop owner and tooling. Gate time is listed separately: it is existing people doing different work.</p></div>
+</section>
+
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="font-size:22px">Cost per year, by scale</h2>
+<div class="key"><span><i class="dot" style="background:var(--model)"></i>Model API</span><span><i class="dot" style="background:var(--own)"></i>Loop owner and tooling</span><span><i class="dot" style="background:var(--gate)"></i>People at the gates</span></div></div>
+<div class="bars" id="bars"></div>
+<table>
+<thead><tr><th>Capabilities</th><th>Model API</th><th>Loop owner and tooling</th><th>People at the gates</th><th>Total</th><th>Model share</th><th>Full-time equivalent</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+<p class="note">Full-time equivalent counts all of it as people-time at the loaded rate below, so the model bill can be compared with a salary. The build cost of approved work is not included: it is what you would spend building the same things without the loop.</p>
+</section>
+
+<section class="row">
+<div class="card take"><h3 style="font-size:18px">What it does not replace</h3><p>Building. Every approved idea is still built, reviewed and released by your engineers, at the cost it would have had anyway. The loop decides what is worth that spend and catches what isn't.</p></div>
+<div class="card take"><h3 style="font-size:18px">Where it pays back</h3><p>Waste avoided. In one 12-week run on one product it rejected a metric-only feature, stayed quiet on <span id="rep"></span> re-detections of ideas already decided, and caught an epic scoped at 4 weeks that needed 10.</p></div>
+<div class="card take"><h3 style="font-size:18px">The biggest line is discovery</h3><p>Most gate time is a designer testing ideas with customers before building. That is good product practice the loop makes routine, not overhead it adds. Cut it and the costs fall, and so does the quality.</p></div>
+</section>
+
+<details open>
+<summary>Assumptions (edit any of them)</summary>
+<div class="inputs">
+<label>Model<select id="mdl"><option value="2,10">Claude Sonnet 5.5 ($2 / $10 per million tokens)</option><option value="4,20">Claude Opus 5.5 ($4 / $20)</option><option value="0.1,0.5">Claude Haiku 5.5 ($0.10 / $0.50)</option></select></label>
+<label>Input tokens per draft, production<input type="number" id="tin" value="40000" step="5000" min="0"></label>
+<label>Output tokens per draft<input type="number" id="tout" value="3000" step="500" min="0"></label>
+<label>Drafts per breakdown (for an estimate range)<input type="number" id="samp" value="3" min="1" step="1"></label>
+<label>Drafts per capability per year (measured: 5)<input type="number" id="dpc" value="5" step="1" min="0"></label>
+<label>Proposals to a person per capability per year (measured: 4.3)<input type="number" id="ppc" value="4.3" step="0.1" min="0"></label>
+<label>Approved product epics per capability per year (measured: 1.2)<input type="number" id="epc" value="1.2" step="0.1" min="0"></label>
+<label>Product lead hours per proposal<input type="number" id="hp" value="1" step="0.5" min="0"></label>
+<label>Designer discovery hours per epic<input type="number" id="hd" value="24" step="4" min="0"></label>
+<label>Engineer hours checking each breakdown<input type="number" id="he" value="2" step="1" min="0"></label>
+<label>Outcome review hours per release<input type="number" id="ho" value="2" step="1" min="0"></label>
+<label>Capabilities one loop owner can run<input type="number" id="cpo" value="300" step="50" min="1"></label>
+<label>Loaded cost per person-hour, $ (engine uses $4,000 a week)<input type="number" id="rate" value="100" step="10" min="0"></label>
+<label>Tooling per year, $ (Jira seats, hosting)<input type="number" id="tool" value="12000" step="1000" min="0"></label>
+<label>Hours in a working year<input type="number" id="hy" value="1800" step="100" min="1"></label>
+</div>
+</details>
+<p class="note">Measured figures come from data/live/usage.json and export.json of a 12-week live run on a fictional company with 7 product capabilities. Prices are current Anthropic list prices (<a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing page</a>, December 2026). Everything else is an editable assumption.</p>
+</div>
+
+<script id="meas" type="application/json">__MEAS__</script>
+<script>
+{
+const M = JSON.parse(document.getElementById('meas').textContent);
+const $ = id => document.getElementById(id);
+const usd = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e4 ? '$' + Math.round(n / 1000) + 'k' : n >= 100 ? '$' + Math.round(n).toLocaleString('en-US') : '$' + n.toFixed(2);
+const v = id => +$(id).value || 0;
+function calc(caps) {
+  const [pi, po] = $('mdl').value.split(',').map(Number);
+  const perDraft = (v('tin') * pi + v('tout') * po) / 1e6 * v('samp');
+  const model = caps * v('dpc') * perDraft;
+  const owner = Math.max(0.25, caps / v('cpo')) * v('hy') * v('rate') + v('tool');
+  const gateH = caps * (v('ppc') * v('hp') + v('epc') * (v('hd') + v('he') + v('ho')));
+  const gates = gateH * v('rate');
+  const total = model + owner + gates;
+  return { caps, model, owner, gates, total, perDraft, fte: total / (v('rate') * v('hy')), gateFte: gateH / v('hy') };
+}
+function draw() {
+  const [pi, po] = $('mdl').value.split(',').map(Number);
+  const meas = (M.in * pi + M.out * po) / 1e6;
+  $('m1').textContent = usd(meas);
+  $('m1n').textContent = `${M.calls} model calls, ${M.in.toLocaleString()} tokens in and ${M.out.toLocaleString()} out. The prototype sent no real code, so prompts were tiny.`;
+  const r = [50, 200, 1000].map(calc), mid = r[1];
+  $('m2').textContent = usd(mid.model);
+  $('m2n').textContent = `${usd(mid.perDraft)} a draft, with ${v('tin').toLocaleString()} tokens of code context and ${v('samp')} drafts per breakdown.`;
+  $('m3').textContent = usd(mid.model + mid.owner);
+  const perCap = v('ppc') * v('hp') + v('epc') * (v('hd') + v('he') + v('ho'));
+  $('m4').textContent = Math.round(perCap) + ' hours a year';
+  $('m4n').textContent = `About ${Math.round(perCap / 52 * 60)} minutes a week per capability, ${Math.round(v('epc') * v('hd') / perCap * 100)}% of it a designer testing ideas with customers.`;
+  const max = Math.max(...r.map(x => x.total));
+  $('bars').innerHTML = r.map(x => `<div><div class="lab"><span>${x.caps.toLocaleString()} capabilities</span><span class="num">${usd(x.total)} a year</span></div>
+    <div class="stack" role="img" aria-label="${usd(x.model)} model, ${usd(x.owner)} loop owner and tooling, ${usd(x.gates)} people at the gates">
+    <i style="width:${Math.max(.3, x.model / max * 100)}%;background:var(--model)"></i><i style="width:${x.owner / max * 100}%;background:var(--own)"></i><i style="width:${x.gates / max * 100}%;background:var(--gate)"></i></div></div>`).join('');
+  $('tb').innerHTML = r.map(x => `<tr><td class="num"><b>${x.caps.toLocaleString()}</b></td><td class="num">${usd(x.model)}</td><td class="num">${usd(x.owner)}</td><td class="num">${usd(x.gates)}</td><td class="num"><b>${usd(x.total)}</b></td><td class="num">${(x.model / x.total * 100).toFixed(x.model / x.total < .01 ? 2 : 1)}%</td><td class="num">${x.fte.toFixed(1)}, of which ${x.gateFte.toFixed(1)} at the gates</td></tr>`).join('');
+  $('rep').textContent = M.repeats;
+}
+document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', draw));
+draw();
+}
+</script>
+</body>
+</html>
