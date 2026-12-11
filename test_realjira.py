@@ -21,8 +21,11 @@ class FakeJira:
             self.issues[mt[1]]["status"] = json["transition"]["id"]; return None
         if mt := re.fullmatch(r"issue/(SW-\d+)\?fields=status", path):
             return {"fields": {"status": {"name": self.issues[mt[1]]["status"]}}}
-        if mt := re.fullmatch(r"issue/(SW-\d+)/comment", path):
-            self.comments.setdefault(mt[1], []).append(json); return None
+        if mt := re.fullmatch(r"issue/(SW-\d+)/comment(\?.*)?", path):
+            if m == "GET": return {"comments": [{"body": b} for b in self.comments.get(mt[1], [])]}
+            self.comments.setdefault(mt[1], []).append(json["body"]); return None
+        if mt := re.fullmatch(r"issue/(SW-\d+)\?fields=summary", path):
+            return {"fields": {"summary": self.issues[mt[1]]["summary"]}}
         if (mt := re.fullmatch(r"issue/(SW-\d+)", path)) and m == "PUT":
             fl = json["fields"]
             if "description" in fl: self.issues[mt[1]]["description"] = fl["description"]; self.desc_updates = getattr(self, "desc_updates", 0) + 1
@@ -46,3 +49,6 @@ def test_engine_runs_through_real_adapter():
     kids = [v for v in fake.issues.values() if v["parent"]]
     assert epics and kids and all(v["parent"] in epics for v in kids)
     assert {"High", "Low", "Medium"} <= {v["priority"] for v in fake.issues.values()}
+    ex = engine.export(J)
+    sup = [x for x in ex["tickets"] if x["fields"].get("bucket") == "New revenue"][0]
+    assert sup["children"] and any(c.startswith("Week ") for c in sup["comments"]) and sup["fields"]["value"] > 0

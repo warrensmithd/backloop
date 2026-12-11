@@ -205,7 +205,8 @@ def register(J):
 
 def run(use_register, seed=7, jira=None):
     random.seed(seed); rnd = [(random.random(), random.random()) for _ in range(12)]
-    J = jira or MockJira(D / "jira_live.json"); M = get_model(); blocked = 0; log = []; seen, shown, rep, build_queue = set(), 0, 0, []
+    global LAST_MODEL
+    J = jira or MockJira(D / "jira_live.json"); M = get_model(); LAST_MODEL = M; blocked = 0; log = []; seen, shown, rep, build_queue = set(), 0, 0, []
     for w in range(12):
         wk = w + 1
         for key in list(build_queue):            # approved work moves through Jira to production
@@ -254,7 +255,11 @@ def run(use_register, seed=7, jira=None):
                                | {"evidence": list(dict.fromkeys(p["evidence"])), "verdict": v, "key": key, "decision": d})
             J.transition(key, d.capitalize(), wk, by="product-lead", note=reason(p, d))
             J.set_fields(key, usd_at_decision=p["usd"], accounts_at_decision=p.get("n_accounts", 0),
-                         evidence_at_decision=list(dict.fromkeys(p["evidence"])), week_at_decision=wk)
+                         evidence_at_decision=list(dict.fromkeys(p["evidence"])), week_at_decision=wk,
+                         first_week=J.get_fields(key).get("first_week", wk), bucket=p["bucket"], human=p["human"],
+                         value=round(p["value"]), payback=p["payback_months"], build=p["build"], upkeep=p["upkeep"],
+                         weeks=p["weeks"], weeks_rules=p.get("weeks_rules"), stories_total=sum(x["weeks"] for x in p.get("stories") or []),
+                         spec=p.get("spec", ""), drafted_by=p.get("drafted_by", ""), title=p["title"], priority=priority(p), decision=d)
             if d == "approved": spawn_stories(J, key, p, wk, by="product-lead"); build_queue.append(key)
     return shown, rep, J, log
 
@@ -273,7 +278,9 @@ def run_platform(J, log, use_register=True):
             if active["left"] == 0 and J.status(active["key"]) == "In Progress":
                 move(J, active["key"], "In Review", wk, by="platform-team", note="Design implemented; pull request opened for review."); active["left"] = 1
             elif active["left"] == 0:
-                move(J, active["key"], "Done", wk, by="platform-team", note=f"Deployed to production in release 2026.{wk}."); active = None
+                move(J, active["key"], "Done", wk, by="platform-team",
+                     note=f"Deployed to production in release 2026.{wk}. Settling until {when(wk + SETTLE)}; the outcome review then checks the risk it was meant to remove.")
+                J.set_fields(active["key"], done_week=wk); active = None
         if not active and queue:
             active = queue.pop(0); active["left"] = math.ceil(active["weeks"] / crew)
             move(J, active["key"], "In Progress", wk, by="platform-team", note="Build started by the platform team.")
@@ -313,6 +320,10 @@ def run_platform(J, log, use_register=True):
                                f"({committed + p['weeks']:g} of {BUDGET:g} weeks committed)." if d == "approved" else
                                f"Parked by engineering lead: risk {p['risk']}, but {p['weeks']} weeks does not fit the reserved platform budget "
                                f"({committed:g} of {BUDGET:g} weeks committed) and nothing lower-risk can be bumped."))
+            J.set_fields(key, bucket="Platform risk", first_week=J.get_fields(key).get("first_week", wk), week_at_decision=wk,
+                         evidence_at_decision=p["evidence"], risk=p["risk"], human=p["human"], decision=d, title=p["title"],
+                         spec=f"Options: {p['options']} Migration: {p['migration']}", drafted_by="design template (platform lane)",
+                         priority=priority(dict(p, lane="Platform")), stories_total=sum(x["weeks"] for x in p.get("stories") or []))
             if d == "approved": spawn_stories(J, key, dict(p, bucket="Platform risk"), wk, by="engineering-lead")
             if d == "parked" and p["risk"] >= 9 and not J.get_fields(key).get("escalated"):
                 # too big for the lane and too risky to wait: phase 1 now, the full fix escalated past the lane budget
@@ -323,7 +334,10 @@ def run_platform(J, log, use_register=True):
                               f"Interim step from {key}: read replicas to take load off the primary database while the CTO decides on the full partition.\n\n"
                               f"*Estimate*: 4 engineer-weeks ($16,000)\n*Risk addressed*: {p['evidence'][0]}",
                               ["ai-proposed", "platform", "phase-1"], {"code_path": p["path"] + "#phase1", "usd_at_decision": p["usd"], "build": 4 * 4000,
-                              "upkeep": 1600, "lane": "Platform", "weeks": 4, "risk": p["risk"], "parent": key}, wk,
+                              "upkeep": 1600, "lane": "Platform", "weeks": 4, "risk": p["risk"], "parent": key,
+                              "first_week": wk, "week_at_decision": wk, "bucket": "Platform risk", "evidence_at_decision": p["evidence"],
+                              "human": p["human"], "title": f"Phase 1 of {key}", "spec": "Read replicas to take load off the primary database while the CTO decides on the full partition.",
+                              "drafted_by": "design template (platform lane)", "priority": "High"}, wk,
                               issuetype="Story", parent=key if J.get_fields(key).get("type") == "Epic" else None, priority="High")
                 d1, b1 = engineering_lead(dict(p, weeks=4), committed, queue)
                 J.transition(ph, d1.capitalize(), wk, by="engineering-lead",
@@ -339,6 +353,23 @@ def run_platform(J, log, use_register=True):
                                    "build": p["build"], "usd": p["usd"], "evidence": p["evidence"], "options": p["options"],
                                    "migration": p["migration"], "bumped": [q["key"] for q in bump]})
     return shown, committed, bumped
+
+def summarize(log):
+    f = [x for l in log for x in l.get("filtered", [])]
+    return {"filtered": len(f), "settling": sum("settling" in x["why"] for x in f),
+            "repeats_stopped": sum("settling" not in x["why"] for x in f),
+            "shown": sum(len(l.get("shown", [])) for l in log), "platform": sum(len(l.get("platform", [])) for l in log)}
+
+def export(J, summary=None):
+    """Everything the dashboard shows, read back from Jira (or the mock), so every number traces to a ticket."""
+    out = []
+    for i in J.search("ai-proposed"):
+        f = dict(i["fields"]); key = i["key"]
+        kids = [{"key": c, "title": J.summary(c), "status": J.status(c), "weeks": J.get_fields(c).get("weeks", 0)} for c in f.get("children", [])]
+        out.append({"key": key, "title": i["summary"], "status": i["status"], "type": f.get("type", "Story"),
+                    "lane": f.get("lane", "Product"), "fields": f, "children": kids, "comments": J.comments(key)})
+    return {"start": str(__import__("jira").START), "settle_weeks": SETTLE, "rate": RATE, "win": WIN, "weeks": 12,
+            "summary": summary or {}, "tickets": out}
 
 if __name__ == "__main__":
     import json

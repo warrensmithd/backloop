@@ -3,6 +3,7 @@
     python run_live.py check    # credentials, project, issue type and statuses
     python run_live.py seed     # load the synthetic Kestrel backlog (13 issues) so the board looks real
     python run_live.py run      # 12 simulated weeks, both lanes, filed and moved in Jira
+    python run_live.py export   # read the board back into data/export.json for the dashboard
     python run_live.py reset    # delete every issue this tool created (asks first)
 
 Settings come from the environment or a .env file in this folder (never committed):
@@ -61,8 +62,20 @@ def run(J):
     import engine
     s, r, _, log = engine.run(True, jira=J)
     ps, used, bumped = engine.run_platform(J, log, True)
+    import json as _j; (HERE / "data" / "run_summary.json").write_text(_j.dumps(engine.summarize(log)))
+    import json
+    usage = getattr(engine.LAST_MODEL, "usage", [])
+    (HERE / "data" / "usage.json").write_text(json.dumps({"calls": usage}, indent=1))
+    if usage: print(f"Model calls: {len(usage)}; tokens in {sum(u['input_tokens'] for u in usage):,}, out {sum(u['output_tokens'] for u in usage):,} (saved to data/usage.json)")
     print(f"Product lane: {s} proposals to the approver, {r} repeats. Platform lane: {ps} decisions, {used} engineer-weeks committed.")
     print(f"Open {os.environ['JIRA_URL'].rstrip('/')}/jira/software/projects/{J.project}/issues/?jql=labels%3Dai-proposed")
+
+def export(J):
+    import json, engine
+    sp = HERE / "data" / "run_summary.json"
+    data = engine.export(J, json.loads(sp.read_text()) if sp.exists() else None)
+    (HERE / "data" / "export.json").write_text(json.dumps(data, indent=1))
+    print(f"Exported {len(data['tickets'])} tickets to data/export.json. Next: python3 make_dashboard.py")
 
 def reset(J):
     mine = J.search("ai-proposed-child") + J.search("ai-proposed") + J.search("kestrel-seed")   # stories before their epics
@@ -71,4 +84,4 @@ def reset(J):
 
 if __name__ == "__main__":
     load_env(); cmd = (sys.argv[1:] or ["check"])[0]; J = jira()
-    {"check": check, "seed": seed, "run": lambda J: check(J) and run(J), "reset": reset}[cmd](J)
+    {"check": check, "seed": seed, "run": lambda J: check(J) and run(J), "reset": reset, "export": export}[cmd](J)

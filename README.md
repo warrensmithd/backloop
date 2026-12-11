@@ -110,6 +110,13 @@ For live Jira, put JIRA_URL, JIRA_EMAIL, JIRA_TOKEN and JIRA_PROJECT in a `.env`
 
 Use a sandbox project. `test_realjira.py` runs the full engine through the live adapter against a stand-in Jira API.
 
+## Leadership dashboard
+
+    python3 run_live.py export && python3 make_dashboard.py   # from your Jira board
+    python3 make_dashboard.py --offline                        # from a fresh offline run
+
+`web/dashboard.html` is built from the exported board, so every row is a ticket and every number traces to one: stage and story progress, customers and money at the last decision, the dated decision trail, next quarter's release order on one shared engineering team, and settling and outcome-review dates. Simulated outcomes are shown only when toggled and are labelled. `data/usage.json` records model calls and tokens from a live run, for costing.
+
 ## Assumptions
 
 $4,000 per loaded engineer-week. 30% win-back on lost revenue. Title matching uses a small synonym list; a production version should compare meaning with embeddings.

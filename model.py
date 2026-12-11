@@ -42,7 +42,7 @@ class MockModel:
 class ClaudeModel:
     name = "Claude"
     def __init__(self, model=None):
-        import anthropic; self.c = anthropic.Anthropic(); self.m = model or os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5"); self.cache = {}
+        import anthropic; self.c = anthropic.Anthropic(); self.m = model or os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5"); self.cache = {}; self.usage = []
     def draft(self, path, evidence, context="", bucket="", want_stories=False, version=0):
         """One draft per idea, redrafted when its support changes (version = customers behind it)."""
         k = (path, version // 2)                                    # redraft only when support moves by 2+ customers
@@ -67,6 +67,8 @@ class ClaudeModel:
                   "Do not estimate cost, value or priority.")
         try:
             r = self.c.messages.create(model=self.m, max_tokens=4000, messages=[{"role": "user", "content": prompt}])
+            u = getattr(r, "usage", None)
+            self.usage.append({"path": path, "model": self.m, "input_tokens": getattr(u, "input_tokens", 0), "output_tokens": getattr(u, "output_tokens", 0)})
             t = "".join(getattr(b, "text", "") for b in r.content if getattr(b, "type", "") == "text")
             mt = re.search(r"\{.*\}", t, re.S)
             if not mt: raise ValueError(f"no JSON in reply (stop reason: {r.stop_reason}); starts: {t[:80]!r}")

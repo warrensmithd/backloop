@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea to revenue dashboard</title>
+<meta name="claude:search" content="A leadership dashboard built from a run of an AI roadmap loop: every row is a Jira ticket the loop filed, with its stage, story progress, customers, revenue at stake and dated decision trail. It compares two release orders for next quarter and tracks outcome reviews after release. Clean white panels with blue and orange accents, like a board-pack pipeline report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14171F;--mut:#4E5666;--line:#E1E4EA;--blue:#1F4FD1;--org:#B4500F;--grn:#0F7A4F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F4F5F7;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:'Space Grotesk',sans-serif;margin:0}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}h2{font-size:24px}h3{font-size:22px}
+.wrap{max-width:1320px;margin:0 auto;padding:40px 24px 64px;display:flex;flex-direction:column;gap:28px}
+.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.row{display:flex;flex-wrap:wrap;gap:16px}.row>.card{flex:1 1 240px;display:flex;flex-direction:column;gap:6px}
+.lbl{font-size:13px;font-weight:600;color:var(--mut)}.big{font-size:34px;font-weight:700}.big small{font-size:18px;color:var(--mut)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.pill{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #C9CED8;background:#fff;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}.sq{border-radius:8px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{width:100%;min-width:1100px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:clip}
+th,td{border-bottom:1px solid #E9EBF0;padding:12px 14px;text-align:left;vertical-align:middle}
+thead th{background:#F8F9FB;font-size:12px;font-weight:600;color:var(--mut)}
+tbody tr:last-child>*{border-bottom:none}tbody tr:hover{background:#FAFBFD}
+.idea{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:40px;justify-content:center}
+.idea:focus-visible{outline:3px solid var(--blue)}
+.key{font:12px ui-monospace,monospace;color:var(--mut)}.t{font-size:15px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;background:#F1E8FD;color:#5B21B6;margin-left:6px;vertical-align:1px}
+.flag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;background:#FCEBDD;color:#8A3B0A;margin-top:4px}
+.segs{display:flex;gap:3px;margin-top:6px}.segs i{height:6px;flex:1;border-radius:2px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:5px}.bar i{display:block;height:6px;background:var(--ink);border-radius:3px}
+.info{width:26px;height:26px;border-radius:999px;border:1px solid #C9CED8;background:#fff;color:var(--blue);font:700 13px Inter,sans-serif;cursor:pointer;margin-left:6px}
+.gantt{display:grid;grid-template-columns:150px repeat(13,minmax(48px,1fr));gap:4px;min-width:900px;align-items:stretch}
+.gb{border-radius:8px;padding:8px 10px;min-height:44px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;grid-row:1}
+.gb b,.gb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.gb span{font-size:12px}
+.ov{position:fixed;inset:0;background:rgba(20,23,31,.45);display:none;align-items:flex-start;justify-content:center;padding:48px 16px;overflow-y:auto;z-index:10}
+.ov.open{display:flex}.dlg{background:#fff;border-radius:14px;width:100%;max-width:760px;padding:28px;display:flex;flex-direction:column;gap:18px;box-shadow:0 20px 60px rgba(20,23,31,.25)}
+.x{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;flex:none;font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.tiles div{background:#F4F5F7;border-radius:10px;padding:12px}
+.tiles b{display:block;font-size:20px}
+.trail{border-left:3px solid var(--line);padding-left:14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.trail div b{display:block;font-size:12px;color:var(--mut)}
+ul.ev{margin:0;padding-left:18px;font-size:14px}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+input[type=number]{font:600 16px Inter,sans-serif;width:140px;min-height:40px;padding:0 10px;border:1px solid #C9CED8;border-radius:8px}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:700px){h1{font-size:32px}.tiles{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head" style="align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="lbl">Kestrel Compliance · Sheetwise · Backloop</div>
+<h1>From idea to revenue</h1>
+<p class="mut" style="margin:0;max-width:760px">Every idea the loop filed in Jira over 12 weeks: where it stands, what it costs, who decided and why, the order it should ship in next quarter, and when each release gets its outcome review.</p>
+</div>
+<div class="mut" style="font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="border:1px solid #C9CED8;border-radius:999px;padding:6px 12px;font-weight:600">Synthetic company, real run</span><span id="asof"></span></div>
+</header>
+
+<section class="row" id="kpis"></section>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+<div class="head">
+<div><h2>Every idea the loop has filed</h2><p class="mut" style="margin:4px 0 0;font-size:14px;max-width:780px">One row per Jira ticket. Epics carry their stories. Filter by the quarter an idea was first proposed, and select one for its evidence, costs, stories and dated decision trail.</p></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="lbl">Proposed in</span><span id="qs" style="display:contents"></span></div>
+</div>
+<div class="scroll"><table>
+<thead><tr>
+<th style="width:23%">Idea</th><th style="width:11%">Type</th><th style="width:12%">Proposed and shipped</th>
+<th style="width:14%"><span style="display:inline-flex;align-items:center">Stage, of 6<button class="info" id="si" aria-label="What the six stages mean">i</button></span></th>
+<th style="width:12%">Engineer-weeks, done of estimate</th><th style="width:11%">Customers behind it</th>
+<th style="width:8%;text-align:right">At stake</th><th style="width:9%;text-align:right">Forecast win-back</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+<div class="head">
+<div><h2>Next quarter: release order</h2><p class="mut" style="margin:4px 0 0;font-size:14px;max-width:760px">Open work from the board, sequenced for the next 13 weeks. Revenue counts only after release, so order decides how much lands in the quarter.</p></div>
+<div id="ps" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+</div>
+<div class="card scroll" style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;font-size:14px">
+<label for="tgt" class="lbl">Quarter target, new and saved ARR</label><input type="number" id="tgt" step="10000" min="0">
+<span id="pres" class="num" style="font-weight:600"></span>
+</div>
+<div class="gantt lbl" id="wk"></div>
+<div id="tracks" style="display:flex;flex-direction:column;gap:10px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;padding-top:10px;border-top:1px solid #E9EBF0;font-size:14px">
+<div style="flex:1 1 360px"><strong>Why this order:</strong> <span id="why"></span></div>
+<div class="mut" style="flex:1 1 360px"><strong style="color:var(--ink)">The rule:</strong> recommended order ships the most forecast win-back per remaining engineer-week first. One team of four engineers serves both lanes; risk work with no revenue case fills in after revenue work.</div>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+<div class="head">
+<div><h2>After release: settling and outcome review</h2><p class="mut" style="margin:4px 0 0;font-size:14px;max-width:760px">A release runs <span id="sw"></span> weeks before it is judged. No new proposals touch that code meanwhile; the review then compares the forecast with what happened.</p></div>
+<button class="pill sq" id="simbtn" aria-pressed="false">Show simulated outcomes</button>
+</div>
+<div class="row">
+<div class="card" id="outs" style="flex:1 1 520px;gap:14px"></div>
+<div class="card" style="flex:1 1 360px;gap:10px;font-size:15px">
+<h3 style="font-size:18px">What the register did</h3>
+<div id="reg"></div>
+<p class="note" style="margin:0">The register is Jira itself: every idea's last decision and the evidence behind it. A repeat is suppressed unless its customers or money grow materially.</p>
+</div>
+</div>
+</section>
+<p class="note" style="margin:0">Kestrel Compliance and every account in it are fictional. Tickets, decisions and dates come from a 12-week simulated run of the backloop engine, read back from Jira. Simulated outcomes appear only when toggled on and are labelled.</p>
+</div>
+
+<div class="ov" id="ovS"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sT">
+<div class="head"><h3 id="sT">The six stages of an idea</h3><button class="x" data-close aria-label="Close">✕</button></div>
+<ol>
+<li><strong>Proposed.</strong> The loop found evidence, wrote the ticket and filed it in Jira.</li>
+<li><strong>Approved.</strong> The product or engineering lead said yes. Epics get their stories at this point.</li>
+<li><strong>Building.</strong> Engineers are working on it, a couple of stories at a time.</li>
+<li><strong>In review.</strong> The code is written and being checked before release.</li>
+<li><strong>Shipped.</strong> Live behind a feature flag, and settling. Revenue is not judged yet.</li>
+<li><strong>Earning.</strong> The outcome review has compared revenue, renewals and usage with the forecast.</li>
+</ol>
+<div class="mut" style="font-size:14px;border-top:1px solid #E9EBF0;padding-top:12px"><strong style="color:var(--ink)">Off the track:</strong> Parked means waiting for more evidence or budget. Rejected means turned down; it returns only if the evidence grows. Escalated means too big for the team's budget and waiting on the CTO.</div>
+</div></div>
+<div class="ov" id="ovI"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mT" id="md"></div></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const k = n => n == null ? '—' : (Math.abs(n) >= 1000 ? '$' + Math.round(n / 1000) + 'k' : '$' + Math.round(n));
+const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const START = new Date(D.start + 'T12:00:00');
+const dt = w => { const d = new Date(START); d.setDate(d.getDate() + (w - 1) * 7); return d; };
+const day = w => dt(w).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const qtr = w => { const d = dt(w); return 'Q' + (Math.floor(d.getMonth() / 3) + 1) + ' ' + String(d.getFullYear()).slice(2); };
+const STAGES = ['Proposed', 'Approved', 'In Progress', 'In Review', 'Done', 'Earning'];
+const LABEL = { 'In Progress': 'Building', 'Done': 'Shipped' };
+const CHIP = { Proposed: ['#EEF0F4', '#3A4150'], Approved: ['#E3EAFB', '#163A9C'], 'In Progress': ['#1F4FD1', '#fff'], 'In Review': ['#1F4FD1', '#fff'], Done: ['#14171F', '#fff'], Earning: ['#0F7A4F', '#fff'], Parked: ['#FCEBDD', '#8A3B0A'], Rejected: ['#EEF0F4', '#5B6372'], Escalated: ['#B4500F', '#fff'] };
+const S = { q: 'All', plan: 'rec', sim: false, tgt: null };
+const lastWeek = D.weeks;
+$('asof').textContent = `As of week ${lastWeek} (${day(lastWeek)})`;
+$('sw').textContent = D.settle_weeks;
+
+const T = D.tickets.map(t => {
+  const f = t.fields, st = f.escalated && t.status === 'Parked' ? 'Escalated' : t.status;
+  const si = STAGES.indexOf(st);
+  const kids = t.children || [];
+  const est = f.stories_total && f.stories_total > (f.weeks || 0) ? f.stories_total : (f.weeks || f.stories_total || 0);
+  const doneW = kids.length ? kids.filter(c => c.status === 'Done').reduce((a, c) => a + (c.weeks || 0), 0) : (t.status === 'Done' ? est : 0);
+  const n = f.accounts_at_decision || 0, plat = (f.lane || t.lane) === 'Platform';
+  const when = t.status === 'Done' ? (f.done_week ? `Shipped week ${f.done_week} · ${day(f.done_week)}` : 'Shipped') :
+    st === 'Escalated' ? 'Awaiting CTO' : t.status === 'Rejected' ? `Rejected week ${f.week_at_decision}` :
+    t.status === 'Parked' ? 'Waiting for evidence or budget' : ['Approved', 'In Progress', 'In Review'].includes(t.status) ? 'In the build queue' : 'Awaiting decision';
+  const trail = (t.comments || []).map(c => { const m = c.match(/^(Week \d+ \([^)]+\)): ([\s\S]*)$/); return m ? { when: m[1], text: m[2] } : { when: '', text: c }; });
+  return { ...t, f, st, si, kids, est, doneW, n, plat, when, trail, first: f.first_week || f.week_at_decision || 1,
+    value: plat ? 0 : (f.value || 0), stake: f.usd_at_decision || 0,
+    settleUntil: f.done_week ? f.done_week + D.settle_weeks : null };
+});
+
+function kpis() {
+  const prod = T.filter(t => !t.plat), live = t => ['Approved', 'In Progress', 'In Review', 'Done'].includes(t.status);
+  const committed = T.filter(live).reduce((a, t) => a + t.est, 0);
+  const shippedV = prod.filter(t => t.status === 'Done').reduce((a, t) => a + t.value, 0);
+  const flightV = prod.filter(t => ['Approved', 'In Progress', 'In Review'].includes(t.status)).reduce((a, t) => a + t.value, 0);
+  const due = T.filter(t => t.settleUntil).sort((a, b) => a.settleUntil - b.settleUntil)[0];
+  const s = D.summary || {};
+  $('kpis').innerHTML = [
+    ['Ideas filed in Jira', `${T.length} <small>+ ${T.reduce((a, t) => a + t.kids.length, 0)} stories</small>`, `${T.filter(t => t.type === 'Epic').length} epics. Without the register, the same ideas would have been re-filed ${s.repeats_stopped ?? '—'} times`],
+    ['Forecast win-back, shipped', k(shippedV), due ? `Not yet judged: first outcome review ${day(due.settleUntil)}` : 'No releases yet'],
+    ['Forecast win-back, in the build', k(flightV), `${pl(prod.filter(t => ['Approved', 'In Progress', 'In Review'].includes(t.status)).length, 'product idea')} approved or building`],
+    ['Engineer-weeks committed', `${Math.round(committed)}`, `Costed at the larger of the rule estimate and the story breakdown`]
+  ].map(([l, b, s]) => `<div class="card"><div class="lbl">${l}</div><div class="big num">${b}</div><div class="mut" style="font-size:14px">${s}</div></div>`).join('');
+}
+
+function table() {
+  const qs = ['All', ...[...new Set(T.map(t => qtr(t.first)))]];
+  $('qs').innerHTML = qs.map(q => `<button class="pill${S.q === q ? ' on' : ''}" data-q="${q}">${q} · ${q === 'All' ? T.length : T.filter(t => qtr(t.first) === q).length}</button>`).join('');
+  const rows = (S.q === 'All' ? T : T.filter(t => qtr(t.first) === S.q)).slice().sort((a, b) => a.first - b.first);
+  $('rows').innerHTML = rows.map(t => {
+    const c = CHIP[t.st] || CHIP.Proposed, reach = t.si >= 0 ? t.si : 0;
+    const segs = STAGES.map((_, j) => `<i style="background:${t.st === 'Rejected' ? '#E1E4EA' : j <= reach && (t.si >= 0 || j === 0) ? (j >= 4 ? '#0F7A4F' : '#1F4FD1') : '#E1E4EA'}"></i>`).join('');
+    const stage = t.si >= 0 ? `${t.si + 1} · ${LABEL[t.st] || t.st}` : t.st;
+    const raised = t.f.weeks_rules ? `<span class="flag">Raised from ${t.f.weeks_rules} wks</span>` : '';
+    const storyTxt = t.kids.length ? `${t.kids.filter(x => x.status === 'Done').length} of ${t.kids.length} stories done` : '';
+    return `<tr>
+    <th scope="row" style="font-weight:400"><button class="idea" data-k="${t.key}"><span class="key">${t.key}${t.type === 'Epic' ? '<span class="tag">Epic</span>' : ''}</span><span class="t">${esc(t.title)}</span></button></th>
+    <td><div style="font-size:14px;font-weight:600">${t.plat ? 'Platform' : 'Product'}</div><div class="mut" style="font-size:13px">${esc(t.f.bucket || '')}</div></td>
+    <td style="font-size:13px"><div>Proposed week ${t.first} · ${day(t.first)}</div><div style="font-weight:600;color:${t.status === 'Done' ? 'var(--grn)' : 'var(--ink)'}">${t.when}</div></td>
+    <td><span class="chip" style="background:${c[0]};color:${c[1]}">${stage}</span><div class="segs">${segs}</div></td>
+    <td><span class="num" style="font-size:14px">${+t.doneW.toFixed(1)} of ${+(+t.est).toFixed(1)} weeks</span><div class="bar"><i style="width:${t.est ? Math.round(t.doneW / t.est * 100) : 0}%"></i></div><div class="note">${storyTxt}</div>${raised}</td>
+    <td><div class="num" style="font-size:14px;font-weight:600">${t.plat ? 'All accounts' : t.n ? pl(t.n, 'account') : 'None'}</div><div class="mut" style="font-size:12px">${t.plat ? 'platform risk' : t.n ? 'lost deals or renewals at risk' : 'no customer case'}</div></td>
+    <td class="num" style="font-size:14px;text-align:right">${t.plat ? '—' : k(t.stake)}</td>
+    <td class="num" style="font-size:14px;text-align:right;font-weight:700">${t.plat ? '—' : k(t.value)}</td></tr>`;
+  }).join('');
+}
+
+const TEAM = 4;   // engineers shared by the product and platform lanes
+function plan() {
+  const open = T.filter(t => ['Approved', 'In Progress', 'In Review'].includes(t.status));
+  const esc8 = T.filter(t => t.st === 'Escalated');
+  const left = t => t.kids.length ? t.kids.filter(x => x.status !== 'Done').reduce((a, x) => a + (x.weeks || 0), 0) : t.est;
+  const perWeek = t => t.value / Math.max(left(t), .5);
+  const order = S.plan === 'rec'
+    ? open.slice().sort((a, b) => perWeek(b) - perWeek(a) || (b.f.risk || 0) - (a.f.risk || 0))
+    : open.slice().sort((a, b) => (a.f.week_at_decision || 0) - (b.f.week_at_decision || 0));
+  let wk = 0, total = 0; const bars = [], ship = {};
+  for (const t of order) {
+    const len = Math.max(1, Math.ceil(left(t) / TEAM)), a = wk + 1, b = Math.min(13, wk + len);
+    const land = t.value && b < 13 ? t.value * (13 - b) / 13 : 0; total += land; ship[t.key] = b;
+    bars.push({ label: `${t.key} ${t.title}`, a, b, sub: t.value ? `${k(land)} this qtr · ships W${b}` : `${t.plat ? 'platform risk' : 'no revenue case'} · ships W${b}`, kind: t.value ? 'b' : t.plat ? 'p' : 'x' });
+    wk = b; if (wk >= 13) break;
+  }
+  const cto = esc8.map(t => ({ label: `${t.key} ${t.title}: needs extra capacity`, a: 1, b: 13, sub: 'awaiting CTO decision', kind: 'p' }));
+  S.tgt ??= Math.max(50000, Math.round(open.reduce((a, t) => a + t.value, 0) * .8 / 10000) * 10000);
+  $('tgt').value = S.tgt;
+  const gap = S.tgt - total;
+  $('pres').innerHTML = `Lands <span style="color:var(--blue)">${usd(total)}</span> · ${gap > 0 ? `<span style="color:var(--org)">${usd(gap)} short</span>` : `<span style="color:var(--grn)">target met</span>`}`;
+  $('ps').innerHTML = [['rec', 'Recommended order'], ['fifo', 'Order approved']].map(([id, l]) => `<button class="pill sq${S.plan === id ? ' on' : ''}" data-p="${id}">${l}</button>`).join('');
+  const bar = b => `<div class="gb" style="grid-column:${b.a + 1} / ${b.b + 2};background:${b.kind === 'p' ? '#FCEBDD' : b.kind === 'x' ? '#EEF0F4' : '#1F4FD1'};color:${b.kind === 'p' ? '#8A3B0A' : b.kind === 'x' ? '#3A4150' : '#fff'}"><b>${esc(b.label)}</b><span class="num">${b.sub}</span></div>`;
+  $('tracks').innerHTML = `<div class="gantt"><span style="grid-column:1;grid-row:1;font-size:13px;font-weight:600;align-self:center">Engineering, ${TEAM} people</span>${bars.map(bar).join('') || '<span class="note" style="grid-column:2/15;grid-row:1">Nothing open</span>'}</div>`
+    + cto.map(b => `<div class="gantt"><span style="grid-column:1;grid-row:1;font-size:13px;font-weight:600;align-self:center">Escalated</span>${bar(b)}</div>`).join('');
+  // the cost of the other order, for the explanation
+  const alt = S.plan === 'rec' ? 'fifo' : 'rec';
+  const altOrder = alt === 'rec' ? open.slice().sort((a, b) => perWeek(b) - perWeek(a)) : open.slice().sort((a, b) => (a.f.week_at_decision || 0) - (b.f.week_at_decision || 0));
+  let w2 = 0, t2 = 0; for (const t of altOrder) { const b = Math.min(13, w2 + Math.max(1, Math.ceil(left(t) / TEAM))); if (t.value && b < 13) t2 += t.value * (13 - b) / 13; w2 = b; }
+  const first = order.find(t => t.value) || order[0];
+  $('why').textContent = !first ? 'No open work.' : S.plan === 'rec'
+    ? `${first.title} goes first: it carries the most forecast win-back per remaining engineer-week (${k(first.value)} over ${+left(first).toFixed(1)} weeks). Building in the order approved would land ${usd(Math.max(0, total - t2))} less this quarter with the same team.`
+    : `Work starts in the order it was approved, so platform work approved earlier goes ahead of ${first.title}, which ships in week ${ship[first.key]}. The recommended order lands ${usd(Math.max(0, t2 - total))} more with the same team.`;
+}
+$('wk').innerHTML = '<span></span>' + Array.from({ length: 13 }, (_, i) => `<span style="text-align:center">W${i + 1}</span>`).join('');
+
+function outcomes() {
+  const shipped = T.filter(t => t.status === 'Done').sort((a, b) => a.f.done_week - b.f.done_week);
+  $('outs').innerHTML = (S.sim ? '<div class="flag" style="align-self:flex-start">Simulated outcomes, for illustration only</div>' : '') + (shipped.map(t => {
+    const sim = S.sim && !t.plat ? Math.round(t.value * .85) : null;
+    const status = !t.settleUntil ? 'Shipped' : today() >= t.settleUntil ? 'Review due now' : `Settling until ${day(t.settleUntil)}`;
+    return `<div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;flex-wrap:wrap"><span style="font-weight:600">${t.key} ${esc(t.title)}</span><span class="chip" style="background:#EEF0F4;color:#3A4150">${status}</span></div>
+      ${t.plat ? `<div class="note">Platform risk work: judged on risk removed (${esc(t.f.evidence_at_decision?.[0] || '')}), not revenue.</div>`
+        : `<div style="position:relative;height:18px;background:#EEF0F4;border-radius:4px">${sim != null ? `<i style="position:absolute;inset:0 auto 0 0;width:${sim / t.value * 100 * .9}%;background:var(--blue);border-radius:4px"></i>` : ''}<u style="position:absolute;top:-4px;bottom:-4px;left:90%;width:3px;background:var(--ink)"></u></div>
+        <div class="num note">Forecast win-back ${usd(t.value)}${sim != null ? ` · simulated realized ${usd(sim)} (85%)` : ' · realized: not measured until review'}</div>`}
+    </div>`; }).join('') || '<p class="note">Nothing shipped yet.</p>');
+  const s = D.summary || {};
+  const parked = T.filter(t => t.status === 'Parked').length, re = T.filter(t => t.trail.some(x => /Re-opened|Returned/.test(x.text))).length;
+  const up = T.filter(t => t.trail.some(x => /Upgraded by the platform lane/.test(x.text))).length;
+  $('reg').innerHTML = [[s.repeats_stopped ?? '—', 'times the loop re-found an idea already decided, and stayed quiet'], [s.settling ?? '—', 'proposals held back while a release settles'],
+    [re, 'ideas re-opened only because evidence grew'], [parked, 'ideas parked, waiting for evidence or budget'], [up, 'product ticket upgraded into a platform design']]
+    .map(([n, l]) => `<div style="display:flex;gap:12px;align-items:baseline"><b class="big num" style="font-size:26px;min-width:44px">${n}</b><span>${l}</span></div>`).join('');
+}
+const today = () => lastWeek;
+
+let last = null;
+function open(id) { last = document.activeElement; $(id).classList.add('open'); $(id).querySelector('[data-close]').focus(); }
+function shut() { document.querySelectorAll('.ov.open').forEach(o => o.classList.remove('open')); if (last) last.focus(); }
+function idea(key) {
+  const t = T.find(x => x.key === key), f = t.f, c = CHIP[t.st] || CHIP.Proposed;
+  const stage = t.si >= 0 ? `${t.si + 1} · ${LABEL[t.st] || t.st}` : t.st;
+  const tiles = t.plat ? [['Risk score', f.risk ?? '—'], ['Engineer-weeks', +(+t.est).toFixed(1)], ['Owner', esc(f.human || '')], ['Priority', f.priority || '—']]
+    : [['At stake', k(t.stake)], ['Forecast win-back', k(t.value)], ['Payback', f.payback ? f.payback + ' months' : 'no case'], ['Build', k(f.build)]];
+  $('md').innerHTML = `<div class="head" style="align-items:flex-start"><div style="display:flex;flex-direction:column;gap:4px"><span class="key">${t.key} · ${t.type} · ${t.plat ? 'Platform' : 'Product'} · ${esc(f.bucket || '')} · ${f.priority || ''} priority</span><h3 id="mT" style="font-size:24px">${esc(t.title)}</h3><span class="chip" style="align-self:flex-start;background:${c[0]};color:${c[1]}">${stage}</span></div><button class="x" data-close aria-label="Close">✕</button></div>
+  <div class="tiles">${tiles.map(([l, v]) => `<div><span class="lbl" style="font-size:12px">${l}</span><b class="num">${v}</b></div>`).join('')}</div>
+  ${f.spec ? `<p style="margin:0;font-size:15px">${esc(f.spec)}</p>` : ''}
+  <div><div class="lbl" style="margin-bottom:6px">Evidence at the last decision</div><ul class="ev">${(f.evidence_at_decision || []).map(e => `<li>${esc(e)}</li>`).join('') || '<li>None</li>'}</ul></div>
+  ${!t.plat ? `<div class="note"><strong style="color:var(--ink)">Cost:</strong> ${usd(f.build || 0)} to build (${+(+(f.weeks || 0)).toFixed(1)} engineer-weeks${f.weeks_rules ? `, raised from the rule estimate of ${f.weeks_rules}` : ''}), ${usd(f.upkeep || 0)} a year to run. <strong style="color:var(--ink)">Human role:</strong> ${esc(f.human || 'None')}.</div>` : ''}
+  ${t.kids.length ? `<div><div class="lbl" style="margin-bottom:6px">Stories (${t.kids.length}, ${+t.kids.reduce((a, x) => a + (x.weeks || 0), 0).toFixed(1)} engineer-weeks)</div><ul class="ev">${t.kids.map(x => `<li><span class="key">${x.key}</span> ${esc(x.title)} · ${x.weeks} wks · <b>${LABEL[x.status] || x.status}</b></li>`).join('')}</ul></div>` : ''}
+  <div><div class="lbl" style="margin-bottom:8px">Decision trail</div><div class="trail">${t.trail.map(x => `<div><b>${esc(x.when)}</b>${esc(x.text).replace(/\n/g, '<br>')}</div>`).join('') || '<div>No decisions yet.</div>'}</div></div>
+  ${t.settleUntil ? `<div class="note"><strong style="color:var(--ink)">Outcome review:</strong> ${day(t.settleUntil)}, ${D.settle_weeks} weeks after release.</div>` : ''}
+  <div class="note"><strong style="color:var(--ink)">Written by:</strong> ${esc(f.drafted_by || 'unknown')}. Numbers, work type and decisions are set by code and people, never the model.</div>`;
+  open('ovI');
+}
+function draw() { kpis(); table(); plan(); outcomes(); }
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('ov')) return shut();
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.q) { S.q = t.dataset.q; table(); }
+  else if (t.dataset.p) { S.plan = t.dataset.p; plan(); }
+  else if (t.dataset.k) idea(t.dataset.k);
+  else if (t.id === 'si') open('ovS');
+  else if (t.id === 'simbtn') { S.sim = !S.sim; t.classList.toggle('on', S.sim); t.setAttribute('aria-pressed', S.sim); t.textContent = S.sim ? 'Hide simulated outcomes' : 'Show simulated outcomes'; outcomes(); }
+  else if (t.hasAttribute('data-close')) shut();
+});
+$('tgt').addEventListener('input', e => { S.tgt = +e.target.value || 0; plan(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+draw();
+}
+</script>
+</body>
+</html>

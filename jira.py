@@ -30,6 +30,8 @@ class MockJira:
     def update_description(self, key, text): self.issues[key]["description"] = text; self._save()
     def comment(self, key, text, week): self.issues[key]["comments"].append(f"{when(week)}: {text}"); self._save()
     def status(self, key): return self.issues[key]["status"]
+    def summary(self, key): return self.issues[key]["summary"]
+    def comments(self, key): return list(self.issues[key]["comments"])
     def get_fields(self, key): return self.issues[key]["fields"]
     def search(self, label="ai-proposed"): return [i for i in self.issues.values() if label in i["labels"]]
 
@@ -112,6 +114,22 @@ class RealJira:
         if stage: return stage
         name = self._r("GET", f"issue/{key}?fields=status")["fields"]["status"]["name"]
         return {v.lower(): k for k, v in self.MAP.items()}.get(name.lower(), name)
+    def summary(self, key): return self._r("GET", f"issue/{key}?fields=summary")["fields"]["summary"]
+    @staticmethod
+    def _text(node):
+        if node.get("type") == "text": return node.get("text", "")
+        parts = [RealJira._text(c) for c in node.get("content", [])]
+        sep = "\n" if node.get("type") in ("doc", "bulletList", "listItem") else ""
+        return sep.join(parts)
+    def comments(self, key):
+        """Comments back as 'Week N (date): text', the same shape MockJira keeps."""
+        out = []
+        for c in self._r("GET", f"issue/{key}/comment?maxResults=100&orderBy=created")["comments"]:
+            blocks = [self._text(b) for b in c["body"].get("content", [])]
+            head = blocks[0] if blocks and blocks[0].startswith("Week ") else ""
+            body = "\n".join(blocks[1:] if head else blocks)
+            out.append(f"{head}: {body}" if head else body)
+        return out
     def get_fields(self, key):
         try: return self._r("GET", f"issue/{key}/properties/backloop")["value"]
         except Exception: return {}
