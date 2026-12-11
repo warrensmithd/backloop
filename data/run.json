@@ -1,7 +1,7 @@
 {
  "without": {
-  "shown": 44,
-  "repeats": 39,
+  "shown": 33,
+  "repeats": 29,
   "log": [
    {
     "week": 1,
@@ -68,7 +68,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-245",
+      "key": "SW-234",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "approved",
@@ -84,7 +84,7 @@
       "bumped": []
      },
      {
-      "key": "SW-246",
+      "key": "SW-235",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "approved",
@@ -147,7 +147,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-247",
+      "key": "SW-236",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "approved",
@@ -163,7 +163,7 @@
       "bumped": []
      },
      {
-      "key": "SW-248",
+      "key": "SW-237",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "approved",
@@ -203,25 +203,6 @@
       "decision": "rejected"
      },
      {
-      "title": "Automated supplier chase emails",
-      "bucket": "New revenue",
-      "path": "src/suppliers/requests.py",
-      "spec": "Weekly reminders to suppliers with overdue sheets; flagged cases queue for compliance review.",
-      "diff": "+ @weekly\n+ def chase_overdue():\n+     for req in overdue(days=14):\n+         queue_for_review(req) if req.flagged else send_reminder(req.supplier)",
-      "build": 16000,
-      "upkeep": 15680,
-      "human": "Compliance ops reviews flagged emails, ~4 hrs/week",
-      "usd": 57696,
-      "value": 17308.8,
-      "payback_months": 22.0,
-      "evidence": [
-       "Salesforce: lost OPP015 (No supplier automation)"
-      ],
-      "verdict": "new",
-      "key": "SW-207",
-      "decision": "rejected"
-     },
-     {
       "title": "Theme switcher",
       "bucket": "Metric only",
       "path": "src/ui/theme.ts",
@@ -237,7 +218,7 @@
        "Pendo: dashboard sessions up 4%"
       ],
       "verdict": "new",
-      "key": "SW-208",
+      "key": "SW-207",
       "decision": "rejected"
      }
     ],
@@ -245,7 +226,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-249",
+      "key": "SW-238",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "approved",
@@ -259,12 +240,12 @@
       "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
       "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
       "bumped": [
-       "SW-246",
-       "SW-248"
+       "SW-235",
+       "SW-237"
       ]
      },
      {
-      "key": "SW-250",
+      "key": "SW-239",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -300,27 +281,8 @@
        "Pendo: bulk_export completes 27% for Enterprise"
       ],
       "verdict": "new",
-      "key": "SW-209",
+      "key": "SW-208",
       "decision": "parked"
-     },
-     {
-      "title": "Automated supplier chase emails",
-      "bucket": "New revenue",
-      "path": "src/suppliers/requests.py",
-      "spec": "Weekly reminders to suppliers with overdue sheets; flagged cases queue for compliance review.",
-      "diff": "+ @weekly\n+ def chase_overdue():\n+     for req in overdue(days=14):\n+         queue_for_review(req) if req.flagged else send_reminder(req.supplier)",
-      "build": 16000,
-      "upkeep": 15680,
-      "human": "Compliance ops reviews flagged emails, ~4 hrs/week",
-      "usd": 57696,
-      "value": 17308.8,
-      "payback_months": 22.0,
-      "evidence": [
-       "Salesforce: lost OPP015 (No supplier automation)"
-      ],
-      "verdict": "new",
-      "key": "SW-210",
-      "decision": "rejected"
      },
      {
       "title": "Refactor export job queue",
@@ -338,7 +300,7 @@
        "Jira: export times out over 2,000 sheets"
       ],
       "verdict": "new",
-      "key": "SW-211",
+      "key": "SW-209",
       "decision": "parked"
      },
      {
@@ -357,7 +319,7 @@
        "Pendo: dashboard sessions up 4%"
       ],
       "verdict": "new",
-      "key": "SW-212",
+      "key": "SW-210",
       "decision": "rejected"
      }
     ],
@@ -365,7 +327,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-251",
+      "key": "SW-240",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -381,7 +343,7 @@
       "bumped": []
      },
      {
-      "key": "SW-252",
+      "key": "SW-241",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -417,28 +379,106 @@
        "Pendo: bulk_export completes 29% for Enterprise"
       ],
       "verdict": "new",
-      "key": "SW-213",
+      "key": "SW-211",
       "decision": "parked"
      },
      {
-      "title": "Automated supplier chase emails",
-      "bucket": "New revenue",
-      "path": "src/suppliers/requests.py",
-      "spec": "Weekly reminders to suppliers with overdue sheets; flagged cases queue for compliance review.",
-      "diff": "+ @weekly\n+ def chase_overdue():\n+     for req in overdue(days=14):\n+         queue_for_review(req) if req.flagged else send_reminder(req.supplier)",
-      "build": 16000,
-      "upkeep": 15680,
-      "human": "Compliance ops reviews flagged emails, ~4 hrs/week",
-      "usd": 106909,
-      "value": 32072.699999999997,
-      "payback_months": 11.9,
+      "title": "Refactor export job queue",
+      "bucket": "Tech debt",
+      "path": "src/export/queue.py",
+      "spec": "Replace the 2-thread pool with a retrying job queue.",
+      "diff": "- queue = ThreadPool(2)\n+ queue = JobQueue(retry=3, timeout=900)",
+      "build": 12000,
+      "upkeep": 600,
+      "human": "None",
+      "usd": 0,
+      "value": 0.0,
+      "payback_months": null,
       "evidence": [
-       "Salesforce: lost OPP015 (No supplier automation)",
-       "Salesforce: lost OPP029 (No supplier automation)"
+       "Jira: export times out over 2,000 sheets"
+      ],
+      "verdict": "new",
+      "key": "SW-212",
+      "decision": "parked"
+     },
+     {
+      "title": "Theme switcher",
+      "bucket": "Metric only",
+      "path": "src/ui/theme.ts",
+      "spec": "Add a light and dark theme toggle.",
+      "diff": "+ export const themes = ['light', 'dark']",
+      "build": 8000,
+      "upkeep": 800,
+      "human": "None",
+      "usd": 0,
+      "value": 0.0,
+      "payback_months": null,
+      "evidence": [
+       "Pendo: dashboard sessions up 4%"
+      ],
+      "verdict": "new",
+      "key": "SW-213",
+      "decision": "rejected"
+     }
+    ],
+    "filtered": [],
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-242",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.59%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-243",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
+   },
+   {
+    "week": 6,
+    "shown": [
+     {
+      "title": "Chunked bulk export for large libraries",
+      "bucket": "Reduced churn",
+      "path": "src/export/bulk.py",
+      "spec": "Export in 500-sheet chunks with progress so Enterprise exports stop failing at step 3.",
+      "diff": "- rows = export_all(library)\n+ for chunk in batched(library, 500):\n+     write_chunk(job, chunk)\n+     job.progress = chunk.index",
+      "build": 24000,
+      "upkeep": 3600,
+      "human": "None",
+      "usd": 366894,
+      "value": 110068.2,
+      "payback_months": 3.0,
+      "evidence": [
+       "Pendo: bulk_export completes 30% for Enterprise"
       ],
       "verdict": "new",
       "key": "SW-214",
-      "decision": "parked"
+      "decision": "approved"
      },
      {
       "title": "Refactor export job queue",
@@ -483,127 +523,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-253",
-      "title": "Replace the SDS PDF parser and its vulnerable library",
-      "verdict": "new",
-      "decision": "parked",
-      "risk": 6,
-      "weeks": 8,
-      "build": 32000,
-      "usd": 8728,
-      "evidence": [
-       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.59%; git: most-changed file"
-      ],
-      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
-      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
-      "bumped": []
-     },
-     {
-      "key": "SW-254",
-      "title": "Upgrade from Python 3.8, past end of life",
-      "verdict": "new",
-      "decision": "parked",
-      "risk": 3,
-      "weeks": 5,
-      "build": 20000,
-      "usd": 8728,
-      "evidence": [
-       "Dependencies: Python 3.8 has been out of support for 14 months"
-      ],
-      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
-      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
-      "bumped": []
-     }
-    ]
-   },
-   {
-    "week": 6,
-    "shown": [
-     {
-      "title": "Chunked bulk export for large libraries",
-      "bucket": "Reduced churn",
-      "path": "src/export/bulk.py",
-      "spec": "Export in 500-sheet chunks with progress so Enterprise exports stop failing at step 3.",
-      "diff": "- rows = export_all(library)\n+ for chunk in batched(library, 500):\n+     write_chunk(job, chunk)\n+     job.progress = chunk.index",
-      "build": 24000,
-      "upkeep": 3600,
-      "human": "None",
-      "usd": 560094,
-      "value": 168028.19999999998,
-      "payback_months": 2.0,
-      "evidence": [
-       "Pendo: bulk_export completes 30% for Enterprise",
-       "Salesforce: lost OPP006 (Bulk export too slow)",
-       "Salesforce: lost OPP030 (Bulk export too slow)"
-      ],
-      "verdict": "new",
-      "key": "SW-217",
-      "decision": "approved"
-     },
-     {
-      "title": "Automated supplier chase emails",
-      "bucket": "New revenue",
-      "path": "src/suppliers/requests.py",
-      "spec": "Weekly reminders to suppliers with overdue sheets; flagged cases queue for compliance review.",
-      "diff": "+ @weekly\n+ def chase_overdue():\n+     for req in overdue(days=14):\n+         queue_for_review(req) if req.flagged else send_reminder(req.supplier)",
-      "build": 16000,
-      "upkeep": 15680,
-      "human": "Compliance ops reviews flagged emails, ~4 hrs/week",
-      "usd": 106909,
-      "value": 32072.699999999997,
-      "payback_months": 11.9,
-      "evidence": [
-       "Salesforce: lost OPP015 (No supplier automation)",
-       "Salesforce: lost OPP029 (No supplier automation)"
-      ],
-      "verdict": "new",
-      "key": "SW-218",
-      "decision": "parked"
-     },
-     {
-      "title": "Refactor export job queue",
-      "bucket": "Tech debt",
-      "path": "src/export/queue.py",
-      "spec": "Replace the 2-thread pool with a retrying job queue.",
-      "diff": "- queue = ThreadPool(2)\n+ queue = JobQueue(retry=3, timeout=900)",
-      "build": 12000,
-      "upkeep": 600,
-      "human": "None",
-      "usd": 0,
-      "value": 0.0,
-      "payback_months": null,
-      "evidence": [
-       "Jira: export times out over 2,000 sheets"
-      ],
-      "verdict": "new",
-      "key": "SW-219",
-      "decision": "parked"
-     },
-     {
-      "title": "Theme switcher",
-      "bucket": "Metric only",
-      "path": "src/ui/theme.ts",
-      "spec": "Add a light and dark theme toggle.",
-      "diff": "+ export const themes = ['light', 'dark']",
-      "build": 8000,
-      "upkeep": 800,
-      "human": "None",
-      "usd": 0,
-      "value": 0.0,
-      "payback_months": null,
-      "evidence": [
-       "Pendo: dashboard sessions up 4%"
-      ],
-      "verdict": "new",
-      "key": "SW-220",
-      "decision": "rejected"
-     }
-    ],
-    "filtered": [],
-    "blocked": [],
-    "platform": [
-     {
-      "key": "SW-255",
+      "key": "SW-244",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -619,7 +539,7 @@
       "bumped": []
      },
      {
-      "key": "SW-256",
+      "key": "SW-245",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -658,47 +578,8 @@
        "Salesforce: lost OPP030 (Bulk export too slow)"
       ],
       "verdict": "new",
-      "key": "SW-221",
+      "key": "SW-217",
       "decision": "approved"
-     },
-     {
-      "title": "Automated supplier chase emails",
-      "bucket": "New revenue",
-      "path": "src/suppliers/requests.py",
-      "spec": "Weekly reminders to suppliers with overdue sheets; flagged cases queue for compliance review.",
-      "diff": "+ @weekly\n+ def chase_overdue():\n+     for req in overdue(days=14):\n+         queue_for_review(req) if req.flagged else send_reminder(req.supplier)",
-      "build": 16000,
-      "upkeep": 15680,
-      "human": "Compliance ops reviews flagged emails, ~4 hrs/week",
-      "usd": 106909,
-      "value": 32072.699999999997,
-      "payback_months": 11.9,
-      "evidence": [
-       "Salesforce: lost OPP015 (No supplier automation)",
-       "Salesforce: lost OPP029 (No supplier automation)"
-      ],
-      "verdict": "new",
-      "key": "SW-222",
-      "decision": "parked"
-     },
-     {
-      "title": "Change history for every sheet",
-      "bucket": "New revenue",
-      "path": "src/audit/log.py",
-      "spec": "Record who changed what on each sheet, and when.",
-      "diff": "+ class SheetChange(Model):\n+     sheet_id, user, field, old, new, at",
-      "build": 32000,
-      "upkeep": 3200,
-      "human": "None",
-      "usd": 32847,
-      "value": 9854.1,
-      "payback_months": 42.9,
-      "evidence": [
-       "Salesforce: lost OPP019 (Missing audit trail)"
-      ],
-      "verdict": "new",
-      "key": "SW-223",
-      "decision": "rejected"
      },
      {
       "title": "Refactor export job queue",
@@ -716,7 +597,7 @@
        "Jira: export times out over 2,000 sheets"
       ],
       "verdict": "new",
-      "key": "SW-224",
+      "key": "SW-218",
       "decision": "parked"
      }
     ],
@@ -724,7 +605,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-257",
+      "key": "SW-246",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -740,7 +621,7 @@
       "bumped": []
      },
      {
-      "key": "SW-258",
+      "key": "SW-247",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -756,7 +637,7 @@
       "bumped": []
      },
      {
-      "key": "SW-259",
+      "key": "SW-248",
       "title": "Move bulk export to an async worker and object storage",
       "verdict": "new",
       "decision": "parked",
@@ -772,7 +653,7 @@
       "bumped": []
      },
      {
-      "key": "SW-260",
+      "key": "SW-249",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -812,7 +693,7 @@
        "Salesforce: lost OPP032 (Bulk export too slow)"
       ],
       "verdict": "new",
-      "key": "SW-225",
+      "key": "SW-219",
       "decision": "approved"
      },
      {
@@ -833,27 +714,8 @@
        "Salesforce: lost OPP029 (No supplier automation)"
       ],
       "verdict": "new",
-      "key": "SW-226",
+      "key": "SW-220",
       "decision": "parked"
-     },
-     {
-      "title": "Change history for every sheet",
-      "bucket": "New revenue",
-      "path": "src/audit/log.py",
-      "spec": "Record who changed what on each sheet, and when.",
-      "diff": "+ class SheetChange(Model):\n+     sheet_id, user, field, old, new, at",
-      "build": 32000,
-      "upkeep": 3200,
-      "human": "None",
-      "usd": 32847,
-      "value": 9854.1,
-      "payback_months": 42.9,
-      "evidence": [
-       "Salesforce: lost OPP019 (Missing audit trail)"
-      ],
-      "verdict": "new",
-      "key": "SW-227",
-      "decision": "rejected"
      },
      {
       "title": "Refactor export job queue",
@@ -871,7 +733,7 @@
        "Jira: export times out over 2,000 sheets"
       ],
       "verdict": "new",
-      "key": "SW-228",
+      "key": "SW-221",
       "decision": "parked"
      },
      {
@@ -890,7 +752,7 @@
        "Pendo: dashboard sessions up 4%"
       ],
       "verdict": "new",
-      "key": "SW-229",
+      "key": "SW-222",
       "decision": "rejected"
      }
     ],
@@ -898,8 +760,8 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-262",
-      "title": "Phase 1 of SW-261",
+      "key": "SW-251",
+      "title": "Phase 1 of SW-250",
       "verdict": "phase split",
       "decision": "approved",
       "risk": 9,
@@ -914,7 +776,7 @@
       "bumped": []
      },
      {
-      "key": "SW-261",
+      "key": "SW-250",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -930,7 +792,7 @@
       "bumped": []
      },
      {
-      "key": "SW-263",
+      "key": "SW-252",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -946,7 +808,7 @@
       "bumped": []
      },
      {
-      "key": "SW-264",
+      "key": "SW-253",
       "title": "Move bulk export to an async worker and object storage",
       "verdict": "new",
       "decision": "parked",
@@ -962,7 +824,7 @@
       "bumped": []
      },
      {
-      "key": "SW-265",
+      "key": "SW-254",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -1002,7 +864,7 @@
        "Salesforce: lost OPP032 (Bulk export too slow)"
       ],
       "verdict": "new",
-      "key": "SW-230",
+      "key": "SW-223",
       "decision": "approved"
      },
      {
@@ -1023,36 +885,16 @@
        "Salesforce: lost OPP029 (No supplier automation)"
       ],
       "verdict": "new",
-      "key": "SW-231",
+      "key": "SW-224",
       "decision": "parked"
-     },
-     {
-      "title": "Change history for every sheet",
-      "bucket": "New revenue",
-      "path": "src/audit/log.py",
-      "spec": "Record who changed what on each sheet, and when.",
-      "diff": "+ class SheetChange(Model):\n+     sheet_id, user, field, old, new, at",
-      "build": 32000,
-      "upkeep": 3200,
-      "human": "None",
-      "usd": 44015,
-      "value": 13204.5,
-      "payback_months": 32.0,
-      "evidence": [
-       "Salesforce: lost OPP019 (Missing audit trail)",
-       "Salesforce: lost OPP021 (Missing audit trail)"
-      ],
-      "verdict": "new",
-      "key": "SW-232",
-      "decision": "rejected"
      }
     ],
     "filtered": [],
     "blocked": [],
     "platform": [
      {
-      "key": "SW-267",
-      "title": "Phase 1 of SW-266",
+      "key": "SW-256",
+      "title": "Phase 1 of SW-255",
       "verdict": "phase split",
       "decision": "approved",
       "risk": 9,
@@ -1067,7 +909,7 @@
       "bumped": []
      },
      {
-      "key": "SW-266",
+      "key": "SW-255",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -1083,7 +925,7 @@
       "bumped": []
      },
      {
-      "key": "SW-268",
+      "key": "SW-257",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -1099,7 +941,7 @@
       "bumped": []
      },
      {
-      "key": "SW-269",
+      "key": "SW-258",
       "title": "Move bulk export to an async worker and object storage",
       "verdict": "new",
       "decision": "parked",
@@ -1115,7 +957,7 @@
       "bumped": []
      },
      {
-      "key": "SW-270",
+      "key": "SW-259",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -1155,7 +997,7 @@
        "Salesforce: lost OPP032 (Bulk export too slow)"
       ],
       "verdict": "new",
-      "key": "SW-233",
+      "key": "SW-225",
       "decision": "approved"
      },
      {
@@ -1176,28 +1018,8 @@
        "Salesforce: lost OPP029 (No supplier automation)"
       ],
       "verdict": "new",
-      "key": "SW-234",
+      "key": "SW-226",
       "decision": "parked"
-     },
-     {
-      "title": "Change history for every sheet",
-      "bucket": "New revenue",
-      "path": "src/audit/log.py",
-      "spec": "Record who changed what on each sheet, and when.",
-      "diff": "+ class SheetChange(Model):\n+     sheet_id, user, field, old, new, at",
-      "build": 32000,
-      "upkeep": 3200,
-      "human": "None",
-      "usd": 44015,
-      "value": 13204.5,
-      "payback_months": 32.0,
-      "evidence": [
-       "Salesforce: lost OPP019 (Missing audit trail)",
-       "Salesforce: lost OPP021 (Missing audit trail)"
-      ],
-      "verdict": "new",
-      "key": "SW-235",
-      "decision": "rejected"
      },
      {
       "title": "Theme switcher",
@@ -1215,7 +1037,7 @@
        "Pendo: dashboard sessions up 4%"
       ],
       "verdict": "new",
-      "key": "SW-236",
+      "key": "SW-227",
       "decision": "rejected"
      }
     ],
@@ -1223,8 +1045,8 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-272",
-      "title": "Phase 1 of SW-271",
+      "key": "SW-261",
+      "title": "Phase 1 of SW-260",
       "verdict": "phase split",
       "decision": "approved",
       "risk": 9,
@@ -1239,7 +1061,7 @@
       "bumped": []
      },
      {
-      "key": "SW-271",
+      "key": "SW-260",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -1255,7 +1077,7 @@
       "bumped": []
      },
      {
-      "key": "SW-273",
+      "key": "SW-262",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -1271,7 +1093,7 @@
       "bumped": []
      },
      {
-      "key": "SW-274",
+      "key": "SW-263",
       "title": "Move bulk export to an async worker and object storage",
       "verdict": "new",
       "decision": "parked",
@@ -1287,7 +1109,7 @@
       "bumped": []
      },
      {
-      "key": "SW-275",
+      "key": "SW-264",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -1327,7 +1149,7 @@
        "Salesforce: lost OPP032 (Bulk export too slow)"
       ],
       "verdict": "new",
-      "key": "SW-237",
+      "key": "SW-228",
       "decision": "approved"
      },
      {
@@ -1351,28 +1173,8 @@
        "Salesforce: lost OPP035 (No supplier automation)"
       ],
       "verdict": "new",
-      "key": "SW-238",
+      "key": "SW-229",
       "decision": "approved"
-     },
-     {
-      "title": "Change history for every sheet",
-      "bucket": "New revenue",
-      "path": "src/audit/log.py",
-      "spec": "Record who changed what on each sheet, and when.",
-      "diff": "+ class SheetChange(Model):\n+     sheet_id, user, field, old, new, at",
-      "build": 32000,
-      "upkeep": 3200,
-      "human": "None",
-      "usd": 44015,
-      "value": 13204.5,
-      "payback_months": 32.0,
-      "evidence": [
-       "Salesforce: lost OPP019 (Missing audit trail)",
-       "Salesforce: lost OPP021 (Missing audit trail)"
-      ],
-      "verdict": "new",
-      "key": "SW-239",
-      "decision": "rejected"
      },
      {
       "title": "Theme switcher",
@@ -1390,7 +1192,7 @@
        "Pendo: dashboard sessions up 4%"
       ],
       "verdict": "new",
-      "key": "SW-240",
+      "key": "SW-230",
       "decision": "rejected"
      }
     ],
@@ -1398,8 +1200,8 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-277",
-      "title": "Phase 1 of SW-276",
+      "key": "SW-266",
+      "title": "Phase 1 of SW-265",
       "verdict": "phase split",
       "decision": "approved",
       "risk": 12,
@@ -1414,7 +1216,7 @@
       "bumped": []
      },
      {
-      "key": "SW-276",
+      "key": "SW-265",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -1430,7 +1232,7 @@
       "bumped": []
      },
      {
-      "key": "SW-278",
+      "key": "SW-267",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -1446,7 +1248,7 @@
       "bumped": []
      },
      {
-      "key": "SW-279",
+      "key": "SW-268",
       "title": "Move bulk export to an async worker and object storage",
       "verdict": "new",
       "decision": "parked",
@@ -1462,7 +1264,7 @@
       "bumped": []
      },
      {
-      "key": "SW-280",
+      "key": "SW-269",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -1502,7 +1304,7 @@
        "Salesforce: lost OPP032 (Bulk export too slow)"
       ],
       "verdict": "new",
-      "key": "SW-241",
+      "key": "SW-231",
       "decision": "approved"
      },
      {
@@ -1527,28 +1329,8 @@
        "Salesforce: lost OPP036 (No supplier automation)"
       ],
       "verdict": "new",
-      "key": "SW-242",
+      "key": "SW-232",
       "decision": "approved"
-     },
-     {
-      "title": "Change history for every sheet",
-      "bucket": "New revenue",
-      "path": "src/audit/log.py",
-      "spec": "Record who changed what on each sheet, and when.",
-      "diff": "+ class SheetChange(Model):\n+     sheet_id, user, field, old, new, at",
-      "build": 32000,
-      "upkeep": 3200,
-      "human": "None",
-      "usd": 44015,
-      "value": 13204.5,
-      "payback_months": 32.0,
-      "evidence": [
-       "Salesforce: lost OPP019 (Missing audit trail)",
-       "Salesforce: lost OPP021 (Missing audit trail)"
-      ],
-      "verdict": "new",
-      "key": "SW-243",
-      "decision": "rejected"
      },
      {
       "title": "Theme switcher",
@@ -1566,7 +1348,7 @@
        "Pendo: dashboard sessions up 4%"
       ],
       "verdict": "new",
-      "key": "SW-244",
+      "key": "SW-233",
       "decision": "rejected"
      }
     ],
@@ -1574,8 +1356,8 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-282",
-      "title": "Phase 1 of SW-281",
+      "key": "SW-271",
+      "title": "Phase 1 of SW-270",
       "verdict": "phase split",
       "decision": "approved",
       "risk": 12,
@@ -1590,7 +1372,7 @@
       "bumped": []
      },
      {
-      "key": "SW-281",
+      "key": "SW-270",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -1606,7 +1388,7 @@
       "bumped": []
      },
      {
-      "key": "SW-283",
+      "key": "SW-272",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -1622,7 +1404,7 @@
       "bumped": []
      },
      {
-      "key": "SW-284",
+      "key": "SW-273",
       "title": "Move bulk export to an async worker and object storage",
       "verdict": "new",
       "decision": "parked",
@@ -1638,7 +1420,7 @@
       "bumped": []
      },
      {
-      "key": "SW-285",
+      "key": "SW-274",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -1767,7 +1549,7 @@
    },
    {
     "key": "SW-207",
-    "summary": "Automated supplier chase emails",
+    "summary": "Theme switcher",
     "status": "Rejected",
     "history": [
      [
@@ -1785,25 +1567,25 @@
    },
    {
     "key": "SW-208",
-    "summary": "Theme switcher",
-    "status": "Rejected",
+    "summary": "Chunked bulk export for large libraries",
+    "status": "Parked",
     "history": [
      [
-      3,
+      4,
       "created",
       "Proposed"
      ],
      [
-      3,
+      4,
       "product-lead",
-      "Rejected"
+      "Parked"
      ]
     ],
     "comments": []
    },
    {
     "key": "SW-209",
-    "summary": "Chunked bulk export for large libraries",
+    "summary": "Refactor export job queue",
     "status": "Parked",
     "history": [
      [
@@ -1821,7 +1603,7 @@
    },
    {
     "key": "SW-210",
-    "summary": "Automated supplier chase emails",
+    "summary": "Theme switcher",
     "status": "Rejected",
     "history": [
      [
@@ -1839,42 +1621,6 @@
    },
    {
     "key": "SW-211",
-    "summary": "Refactor export job queue",
-    "status": "Parked",
-    "history": [
-     [
-      4,
-      "created",
-      "Proposed"
-     ],
-     [
-      4,
-      "product-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-212",
-    "summary": "Theme switcher",
-    "status": "Rejected",
-    "history": [
-     [
-      4,
-      "created",
-      "Proposed"
-     ],
-     [
-      4,
-      "product-lead",
-      "Rejected"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-213",
     "summary": "Chunked bulk export for large libraries",
     "status": "Parked",
     "history": [
@@ -1892,25 +1638,7 @@
     "comments": []
    },
    {
-    "key": "SW-214",
-    "summary": "Automated supplier chase emails",
-    "status": "Parked",
-    "history": [
-     [
-      5,
-      "created",
-      "Proposed"
-     ],
-     [
-      5,
-      "product-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-215",
+    "key": "SW-212",
     "summary": "Refactor export job queue",
     "status": "Parked",
     "history": [
@@ -1928,7 +1656,7 @@
     "comments": []
    },
    {
-    "key": "SW-216",
+    "key": "SW-213",
     "summary": "Theme switcher",
     "status": "Rejected",
     "history": [
@@ -1946,7 +1674,7 @@
     "comments": []
    },
    {
-    "key": "SW-217",
+    "key": "SW-214",
     "summary": "Chunked bulk export for large libraries",
     "status": "Done",
     "history": [
@@ -1982,25 +1710,7 @@
     ]
    },
    {
-    "key": "SW-218",
-    "summary": "Automated supplier chase emails",
-    "status": "Parked",
-    "history": [
-     [
-      6,
-      "created",
-      "Proposed"
-     ],
-     [
-      6,
-      "product-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-219",
+    "key": "SW-215",
     "summary": "Refactor export job queue",
     "status": "Parked",
     "history": [
@@ -2018,7 +1728,7 @@
     "comments": []
    },
    {
-    "key": "SW-220",
+    "key": "SW-216",
     "summary": "Theme switcher",
     "status": "Rejected",
     "history": [
@@ -2036,7 +1746,7 @@
     "comments": []
    },
    {
-    "key": "SW-221",
+    "key": "SW-217",
     "summary": "Chunked bulk export for large libraries",
     "status": "Done",
     "history": [
@@ -2072,43 +1782,7 @@
     ]
    },
    {
-    "key": "SW-222",
-    "summary": "Automated supplier chase emails",
-    "status": "Parked",
-    "history": [
-     [
-      7,
-      "created",
-      "Proposed"
-     ],
-     [
-      7,
-      "product-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-223",
-    "summary": "Change history for every sheet",
-    "status": "Rejected",
-    "history": [
-     [
-      7,
-      "created",
-      "Proposed"
-     ],
-     [
-      7,
-      "product-lead",
-      "Rejected"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-224",
+    "key": "SW-218",
     "summary": "Refactor export job queue",
     "status": "Parked",
     "history": [
@@ -2126,7 +1800,7 @@
     "comments": []
    },
    {
-    "key": "SW-225",
+    "key": "SW-219",
     "summary": "Chunked bulk export for large libraries",
     "status": "Done",
     "history": [
@@ -2162,7 +1836,7 @@
     ]
    },
    {
-    "key": "SW-226",
+    "key": "SW-220",
     "summary": "Automated supplier chase emails",
     "status": "Parked",
     "history": [
@@ -2180,25 +1854,7 @@
     "comments": []
    },
    {
-    "key": "SW-227",
-    "summary": "Change history for every sheet",
-    "status": "Rejected",
-    "history": [
-     [
-      8,
-      "created",
-      "Proposed"
-     ],
-     [
-      8,
-      "product-lead",
-      "Rejected"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-228",
+    "key": "SW-221",
     "summary": "Refactor export job queue",
     "status": "Parked",
     "history": [
@@ -2216,7 +1872,7 @@
     "comments": []
    },
    {
-    "key": "SW-229",
+    "key": "SW-222",
     "summary": "Theme switcher",
     "status": "Rejected",
     "history": [
@@ -2234,7 +1890,7 @@
     "comments": []
    },
    {
-    "key": "SW-230",
+    "key": "SW-223",
     "summary": "Chunked bulk export for large libraries",
     "status": "Done",
     "history": [
@@ -2270,7 +1926,7 @@
     ]
    },
    {
-    "key": "SW-231",
+    "key": "SW-224",
     "summary": "Automated supplier chase emails",
     "status": "Parked",
     "history": [
@@ -2288,25 +1944,7 @@
     "comments": []
    },
    {
-    "key": "SW-232",
-    "summary": "Change history for every sheet",
-    "status": "Rejected",
-    "history": [
-     [
-      9,
-      "created",
-      "Proposed"
-     ],
-     [
-      9,
-      "product-lead",
-      "Rejected"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-233",
+    "key": "SW-225",
     "summary": "Chunked bulk export for large libraries",
     "status": "In Review",
     "history": [
@@ -2336,7 +1974,7 @@
     ]
    },
    {
-    "key": "SW-234",
+    "key": "SW-226",
     "summary": "Automated supplier chase emails",
     "status": "Parked",
     "history": [
@@ -2354,25 +1992,7 @@
     "comments": []
    },
    {
-    "key": "SW-235",
-    "summary": "Change history for every sheet",
-    "status": "Rejected",
-    "history": [
-     [
-      10,
-      "created",
-      "Proposed"
-     ],
-     [
-      10,
-      "product-lead",
-      "Rejected"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-236",
+    "key": "SW-227",
     "summary": "Theme switcher",
     "status": "Rejected",
     "history": [
@@ -2390,7 +2010,7 @@
     "comments": []
    },
    {
-    "key": "SW-237",
+    "key": "SW-228",
     "summary": "Chunked bulk export for large libraries",
     "status": "In Progress",
     "history": [
@@ -2413,7 +2033,7 @@
     "comments": []
    },
    {
-    "key": "SW-238",
+    "key": "SW-229",
     "summary": "Automated supplier chase emails",
     "status": "In Progress",
     "history": [
@@ -2436,25 +2056,7 @@
     "comments": []
    },
    {
-    "key": "SW-239",
-    "summary": "Change history for every sheet",
-    "status": "Rejected",
-    "history": [
-     [
-      11,
-      "created",
-      "Proposed"
-     ],
-     [
-      11,
-      "product-lead",
-      "Rejected"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-240",
+    "key": "SW-230",
     "summary": "Theme switcher",
     "status": "Rejected",
     "history": [
@@ -2472,7 +2074,7 @@
     "comments": []
    },
    {
-    "key": "SW-241",
+    "key": "SW-231",
     "summary": "Chunked bulk export for large libraries",
     "status": "Approved",
     "history": [
@@ -2490,7 +2092,7 @@
     "comments": []
    },
    {
-    "key": "SW-242",
+    "key": "SW-232",
     "summary": "Automated supplier chase emails",
     "status": "Approved",
     "history": [
@@ -2508,25 +2110,7 @@
     "comments": []
    },
    {
-    "key": "SW-243",
-    "summary": "Change history for every sheet",
-    "status": "Rejected",
-    "history": [
-     [
-      12,
-      "created",
-      "Proposed"
-     ],
-     [
-      12,
-      "product-lead",
-      "Rejected"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-244",
+    "key": "SW-233",
     "summary": "Theme switcher",
     "status": "Rejected",
     "history": [
@@ -2544,7 +2128,7 @@
     "comments": []
    },
    {
-    "key": "SW-245",
+    "key": "SW-234",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Done",
     "history": [
@@ -2580,7 +2164,7 @@
     ]
    },
    {
-    "key": "SW-246",
+    "key": "SW-235",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -2601,11 +2185,11 @@
      ]
     ],
     "comments": [
-     "week 3, engineering-lead: Bumped for SW-249 (risk 6 vs 3)"
+     "week 3, engineering-lead: Bumped for SW-238 (risk 6 vs 3)"
     ]
    },
    {
-    "key": "SW-247",
+    "key": "SW-236",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Done",
     "history": [
@@ -2641,7 +2225,7 @@
     ]
    },
    {
-    "key": "SW-248",
+    "key": "SW-237",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -2662,11 +2246,11 @@
      ]
     ],
     "comments": [
-     "week 3, engineering-lead: Bumped for SW-249 (risk 6 vs 3)"
+     "week 3, engineering-lead: Bumped for SW-238 (risk 6 vs 3)"
     ]
    },
    {
-    "key": "SW-249",
+    "key": "SW-238",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Approved",
     "history": [
@@ -2684,7 +2268,7 @@
     "comments": []
    },
    {
-    "key": "SW-250",
+    "key": "SW-239",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -2702,7 +2286,7 @@
     "comments": []
    },
    {
-    "key": "SW-251",
+    "key": "SW-240",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Parked",
     "history": [
@@ -2720,7 +2304,7 @@
     "comments": []
    },
    {
-    "key": "SW-252",
+    "key": "SW-241",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -2738,7 +2322,7 @@
     "comments": []
    },
    {
-    "key": "SW-253",
+    "key": "SW-242",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Parked",
     "history": [
@@ -2756,7 +2340,7 @@
     "comments": []
    },
    {
-    "key": "SW-254",
+    "key": "SW-243",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -2774,7 +2358,7 @@
     "comments": []
    },
    {
-    "key": "SW-255",
+    "key": "SW-244",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Parked",
     "history": [
@@ -2792,7 +2376,7 @@
     "comments": []
    },
    {
-    "key": "SW-256",
+    "key": "SW-245",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -2810,7 +2394,7 @@
     "comments": []
    },
    {
-    "key": "SW-257",
+    "key": "SW-246",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Parked",
     "history": [
@@ -2828,7 +2412,7 @@
     "comments": []
    },
    {
-    "key": "SW-258",
+    "key": "SW-247",
     "summary": "Partition the primary database by tenant",
     "status": "Parked",
     "history": [
@@ -2846,7 +2430,7 @@
     "comments": []
    },
    {
-    "key": "SW-259",
+    "key": "SW-248",
     "summary": "Move bulk export to an async worker and object storage",
     "status": "Parked",
     "history": [
@@ -2864,7 +2448,7 @@
     "comments": []
    },
    {
-    "key": "SW-260",
+    "key": "SW-249",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -2882,7 +2466,7 @@
     "comments": []
    },
    {
-    "key": "SW-261",
+    "key": "SW-250",
     "summary": "Partition the primary database by tenant",
     "status": "Parked",
     "history": [
@@ -2902,7 +2486,7 @@
     ]
    },
    {
-    "key": "SW-262",
+    "key": "SW-251",
     "summary": "Phase 1: partition the primary database by tenant (read replicas)",
     "status": "Approved",
     "history": [
@@ -2920,7 +2504,7 @@
     "comments": []
    },
    {
-    "key": "SW-263",
+    "key": "SW-252",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Parked",
     "history": [
@@ -2938,7 +2522,7 @@
     "comments": []
    },
    {
-    "key": "SW-264",
+    "key": "SW-253",
     "summary": "Move bulk export to an async worker and object storage",
     "status": "Parked",
     "history": [
@@ -2956,7 +2540,7 @@
     "comments": []
    },
    {
-    "key": "SW-265",
+    "key": "SW-254",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -2974,7 +2558,7 @@
     "comments": []
    },
    {
-    "key": "SW-266",
+    "key": "SW-255",
     "summary": "Partition the primary database by tenant",
     "status": "Parked",
     "history": [
@@ -2994,7 +2578,7 @@
     ]
    },
    {
-    "key": "SW-267",
+    "key": "SW-256",
     "summary": "Phase 1: partition the primary database by tenant (read replicas)",
     "status": "Approved",
     "history": [
@@ -3012,7 +2596,7 @@
     "comments": []
    },
    {
-    "key": "SW-268",
+    "key": "SW-257",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Parked",
     "history": [
@@ -3030,7 +2614,7 @@
     "comments": []
    },
    {
-    "key": "SW-269",
+    "key": "SW-258",
     "summary": "Move bulk export to an async worker and object storage",
     "status": "Parked",
     "history": [
@@ -3048,7 +2632,7 @@
     "comments": []
    },
    {
-    "key": "SW-270",
+    "key": "SW-259",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -3066,7 +2650,7 @@
     "comments": []
    },
    {
-    "key": "SW-271",
+    "key": "SW-260",
     "summary": "Partition the primary database by tenant",
     "status": "Parked",
     "history": [
@@ -3086,7 +2670,7 @@
     ]
    },
    {
-    "key": "SW-272",
+    "key": "SW-261",
     "summary": "Phase 1: partition the primary database by tenant (read replicas)",
     "status": "Approved",
     "history": [
@@ -3104,7 +2688,7 @@
     "comments": []
    },
    {
-    "key": "SW-273",
+    "key": "SW-262",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Parked",
     "history": [
@@ -3122,7 +2706,7 @@
     "comments": []
    },
    {
-    "key": "SW-274",
+    "key": "SW-263",
     "summary": "Move bulk export to an async worker and object storage",
     "status": "Parked",
     "history": [
@@ -3140,7 +2724,7 @@
     "comments": []
    },
    {
-    "key": "SW-275",
+    "key": "SW-264",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -3158,7 +2742,7 @@
     "comments": []
    },
    {
-    "key": "SW-276",
+    "key": "SW-265",
     "summary": "Partition the primary database by tenant",
     "status": "Parked",
     "history": [
@@ -3178,7 +2762,7 @@
     ]
    },
    {
-    "key": "SW-277",
+    "key": "SW-266",
     "summary": "Phase 1: partition the primary database by tenant (read replicas)",
     "status": "In Progress",
     "history": [
@@ -3201,7 +2785,7 @@
     "comments": []
    },
    {
-    "key": "SW-278",
+    "key": "SW-267",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Parked",
     "history": [
@@ -3219,7 +2803,7 @@
     "comments": []
    },
    {
-    "key": "SW-279",
+    "key": "SW-268",
     "summary": "Move bulk export to an async worker and object storage",
     "status": "Parked",
     "history": [
@@ -3237,7 +2821,7 @@
     "comments": []
    },
    {
-    "key": "SW-280",
+    "key": "SW-269",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -3255,7 +2839,7 @@
     "comments": []
    },
    {
-    "key": "SW-281",
+    "key": "SW-270",
     "summary": "Partition the primary database by tenant",
     "status": "Parked",
     "history": [
@@ -3275,7 +2859,7 @@
     ]
    },
    {
-    "key": "SW-282",
+    "key": "SW-271",
     "summary": "Phase 1: partition the primary database by tenant (read replicas)",
     "status": "Approved",
     "history": [
@@ -3293,7 +2877,7 @@
     "comments": []
    },
    {
-    "key": "SW-283",
+    "key": "SW-272",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Parked",
     "history": [
@@ -3311,7 +2895,7 @@
     "comments": []
    },
    {
-    "key": "SW-284",
+    "key": "SW-273",
     "summary": "Move bulk export to an async worker and object storage",
     "status": "Parked",
     "history": [
@@ -3329,7 +2913,7 @@
     "comments": []
    },
    {
-    "key": "SW-285",
+    "key": "SW-274",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -3349,8 +2933,8 @@
   ]
  },
  "with": {
-  "shown": 9,
-  "repeats": 4,
+  "shown": 7,
+  "repeats": 3,
   "log": [
    {
     "week": 1,
@@ -3417,7 +3001,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-206",
+      "key": "SW-205",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "approved",
@@ -3433,7 +3017,7 @@
       "bumped": []
      },
      {
-      "key": "SW-207",
+      "key": "SW-206",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "approved",
@@ -3464,11 +3048,11 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-205 (approved)"
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-207 (approved)"
+      "why": "matches SW-206 (approved)"
      }
     ],
     "blocked": [],
@@ -3476,27 +3060,7 @@
    },
    {
     "week": 3,
-    "shown": [
-     {
-      "title": "Automated supplier chase emails",
-      "bucket": "New revenue",
-      "path": "src/suppliers/requests.py",
-      "spec": "Weekly reminders to suppliers with overdue sheets; flagged cases queue for compliance review.",
-      "diff": "+ @weekly\n+ def chase_overdue():\n+     for req in overdue(days=14):\n+         queue_for_review(req) if req.flagged else send_reminder(req.supplier)",
-      "build": 16000,
-      "upkeep": 15680,
-      "human": "Compliance ops reviews flagged emails, ~4 hrs/week",
-      "usd": 57696,
-      "value": 17308.8,
-      "payback_months": 22.0,
-      "evidence": [
-       "Salesforce: lost OPP015 (No supplier automation)"
-      ],
-      "verdict": "new",
-      "key": "SW-204",
-      "decision": "rejected"
-     }
-    ],
+    "shown": [],
     "filtered": [
      {
       "title": "Chunked bulk export for large libraries",
@@ -3508,11 +3072,11 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-205 (approved)"
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-207 (approved)"
+      "why": "matches SW-206 (approved)"
      }
     ],
     "blocked": [],
@@ -3543,10 +3107,6 @@
     ],
     "filtered": [
      {
-      "title": "Automated supplier chase emails",
-      "why": "matches SW-204 (rejected at $57,696); evidence now $57,696"
-     },
-     {
       "title": "Refactor export job queue",
       "why": "matches SW-202 (parked at $0); evidence now $0"
      },
@@ -3556,11 +3116,11 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-205 (approved)"
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-207 (approved)"
+      "why": "matches SW-206 (approved)"
      }
     ],
     "blocked": [],
@@ -3575,10 +3135,6 @@
       "why": "matches SW-201 (parked at $193,158); evidence now $193,158"
      },
      {
-      "title": "Automated supplier chase emails",
-      "why": "matches SW-204 (rejected at $57,696); evidence now $106,909"
-     },
-     {
       "title": "Refactor export job queue",
       "why": "matches SW-202 (parked at $0); evidence now $0"
      },
@@ -3588,11 +3144,11 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-205 (approved)"
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-207 (approved)"
+      "why": "matches SW-206 (approved)"
      }
     ],
     "blocked": [],
@@ -3610,13 +3166,11 @@
       "build": 24000,
       "upkeep": 3600,
       "human": "None",
-      "usd": 560094,
-      "value": 168028.19999999998,
-      "payback_months": 2.0,
+      "usd": 366894,
+      "value": 110068.2,
+      "payback_months": 3.0,
       "evidence": [
-       "Pendo: bulk_export completes 30% for Enterprise",
-       "Salesforce: lost OPP006 (Bulk export too slow)",
-       "Salesforce: lost OPP030 (Bulk export too slow)"
+       "Pendo: bulk_export completes 30% for Enterprise"
       ],
       "verdict": "merged",
       "key": "SW-201",
@@ -3624,10 +3178,6 @@
      }
     ],
     "filtered": [
-     {
-      "title": "Automated supplier chase emails",
-      "why": "matches SW-204 (rejected at $57,696); evidence now $106,909"
-     },
      {
       "title": "Refactor export job queue",
       "why": "matches SW-202 (parked at $0); evidence now $0"
@@ -3638,11 +3188,11 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-205 (approved)"
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-207 (approved)"
+      "why": "matches SW-206 (approved)"
      }
     ],
     "blocked": [],
@@ -3650,35 +3200,11 @@
    },
    {
     "week": 7,
-    "shown": [
-     {
-      "title": "Change history for every sheet",
-      "bucket": "New revenue",
-      "path": "src/audit/log.py",
-      "spec": "Record who changed what on each sheet, and when.",
-      "diff": "+ class SheetChange(Model):\n+     sheet_id, user, field, old, new, at",
-      "build": 32000,
-      "upkeep": 3200,
-      "human": "None",
-      "usd": 32847,
-      "value": 9854.1,
-      "payback_months": 42.9,
-      "evidence": [
-       "Salesforce: lost OPP019 (Missing audit trail)"
-      ],
-      "verdict": "new",
-      "key": "SW-205",
-      "decision": "rejected"
-     }
-    ],
+    "shown": [],
     "filtered": [
      {
       "title": "Chunked bulk export for large libraries",
-      "why": "matches SW-201 (approved at $560,094); evidence now $596,792"
-     },
-     {
-      "title": "Automated supplier chase emails",
-      "why": "matches SW-204 (rejected at $57,696); evidence now $106,909"
+      "why": "matches SW-201 (approved at $366,894); evidence now $596,792"
      },
      {
       "title": "Refactor export job queue",
@@ -3686,17 +3212,17 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-206 (shipped)"
+      "why": "matches SW-205 (shipped)"
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-207 (approved)"
+      "why": "matches SW-206 (approved)"
      }
     ],
     "blocked": [],
     "platform": [
      {
-      "key": "SW-208",
+      "key": "SW-207",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -3749,7 +3275,7 @@
        "Salesforce: lost OPP015 (No supplier automation)",
        "Salesforce: lost OPP029 (No supplier automation)"
       ],
-      "verdict": "resurfaced",
+      "verdict": "new",
       "key": "SW-204",
       "decision": "parked"
      }
@@ -3757,11 +3283,7 @@
     "filtered": [
      {
       "title": "Chunked bulk export for large libraries",
-      "why": "matches SW-201 (approved at $560,094); evidence now $645,002"
-     },
-     {
-      "title": "Change history for every sheet",
-      "why": "matches SW-205 (rejected at $32,847); evidence now $32,847"
+      "why": "matches SW-201 (approved at $366,894); evidence now $645,002"
      },
      {
       "title": "Refactor export job queue",
@@ -3773,7 +3295,7 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-206 (shipped)"
+      "why": "matches SW-205 (shipped)"
      },
      {
       "title": "Move bulk export to an async worker and object storage",
@@ -3781,14 +3303,14 @@
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-207 (approved)"
+      "why": "matches SW-206 (approved)"
      }
     ],
     "blocked": [],
     "platform": [
      {
-      "key": "SW-209",
-      "title": "Phase 1 of SW-208",
+      "key": "SW-208",
+      "title": "Phase 1 of SW-207",
       "verdict": "phase split",
       "decision": "approved",
       "risk": 9,
@@ -3803,7 +3325,7 @@
       "bumped": []
      },
      {
-      "key": "SW-208",
+      "key": "SW-207",
       "title": "Partition the primary database by tenant",
       "verdict": "risk grew",
       "decision": "parked",
@@ -3826,23 +3348,19 @@
     "filtered": [
      {
       "title": "Chunked bulk export for large libraries",
-      "why": "matches SW-201 (shipped at $560,094); evidence now $645,002"
+      "why": "matches SW-201 (shipped at $366,894); evidence now $645,002"
      },
      {
       "title": "Automated supplier chase emails",
       "why": "matches SW-204 (parked at $161,716); evidence now $161,716"
      },
      {
-      "title": "Change history for every sheet",
-      "why": "matches SW-205 (rejected at $32,847); evidence now $44,015"
-     },
-     {
       "title": "Partition the primary database by tenant",
-      "why": "matches SW-209 (approved)"
+      "why": "matches SW-208 (approved)"
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-206 (shipped)"
+      "why": "matches SW-205 (shipped)"
      },
      {
       "title": "Move bulk export to an async worker and object storage",
@@ -3850,7 +3368,7 @@
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-207 (approved)"
+      "why": "matches SW-206 (approved)"
      }
     ],
     "blocked": [],
@@ -3862,15 +3380,11 @@
     "filtered": [
      {
       "title": "Chunked bulk export for large libraries",
-      "why": "matches SW-201 (shipped at $560,094); evidence now $810,582"
+      "why": "matches SW-201 (shipped at $366,894); evidence now $810,582"
      },
      {
       "title": "Automated supplier chase emails",
       "why": "matches SW-204 (parked at $161,716); evidence now $161,716"
-     },
-     {
-      "title": "Change history for every sheet",
-      "why": "matches SW-205 (rejected at $32,847); evidence now $44,015"
      },
      {
       "title": "Theme switcher",
@@ -3878,11 +3392,11 @@
      },
      {
       "title": "Partition the primary database by tenant",
-      "why": "matches SW-209 (approved)"
+      "why": "matches SW-208 (approved)"
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-206 (shipped)"
+      "why": "matches SW-205 (shipped)"
      },
      {
       "title": "Move bulk export to an async worker and object storage",
@@ -3890,7 +3404,7 @@
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-207 (approved)"
+      "why": "matches SW-206 (approved)"
      }
     ],
     "blocked": [],
@@ -3927,11 +3441,7 @@
     "filtered": [
      {
       "title": "Chunked bulk export for large libraries",
-      "why": "matches SW-201 (shipped at $560,094); evidence now $984,318"
-     },
-     {
-      "title": "Change history for every sheet",
-      "why": "matches SW-205 (rejected at $32,847); evidence now $44,015"
+      "why": "matches SW-201 (shipped at $366,894); evidence now $984,318"
      },
      {
       "title": "Theme switcher",
@@ -3939,11 +3449,11 @@
      },
      {
       "title": "Partition the primary database by tenant",
-      "why": "matches SW-209 (approved)"
+      "why": "matches SW-208 (approved)"
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-206 (shipped)"
+      "why": "matches SW-205 (shipped)"
      },
      {
       "title": "Move bulk export to an async worker and object storage",
@@ -3951,7 +3461,7 @@
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-207 (shipped)"
+      "why": "matches SW-206 (shipped)"
      }
     ],
     "blocked": [],
@@ -3963,15 +3473,11 @@
     "filtered": [
      {
       "title": "Chunked bulk export for large libraries",
-      "why": "matches SW-201 (shipped at $560,094); evidence now $1,232,711"
+      "why": "matches SW-201 (shipped at $366,894); evidence now $1,232,711"
      },
      {
       "title": "Automated supplier chase emails",
       "why": "matches SW-204 (approved at $360,150); evidence now $373,667"
-     },
-     {
-      "title": "Change history for every sheet",
-      "why": "matches SW-205 (rejected at $32,847); evidence now $44,015"
      },
      {
       "title": "Theme switcher",
@@ -3979,11 +3485,11 @@
      },
      {
       "title": "Partition the primary database by tenant",
-      "why": "matches SW-209 (approved)"
+      "why": "matches SW-208 (approved)"
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-206 (shipped)"
+      "why": "matches SW-205 (shipped)"
      },
      {
       "title": "Move bulk export to an async worker and object storage",
@@ -3991,7 +3497,7 @@
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-207 (shipped)"
+      "why": "matches SW-206 (shipped)"
      }
     ],
     "blocked": [],
@@ -4053,7 +3559,7 @@
     "comments": [
      "week 4: resurfaced: evidence now $193,158\nExport in 500-sheet chunks with progress so Enterprise exports stop failing at step 3.\n\n*Why*\n- Pendo: bulk_export completes 27% for Enterprise\n\n*Bucket*: Reduced churn\n*Code*: src/export/bulk.py\n*Build*: $24,000  *Upkeep*: $3,600/yr  *Human role*: None\n*At stake*: $193,158  *Win-back*: $57,947  *Payback*: 5.7 months\n\n*Draft change*\n{code}\n- rows = export_all(library)\n+ for chunk in batched(library, 500):\n+     write_chunk(job, chunk)\n+     job.progress = chunk.index\n{code}",
      "week 4, roadmap-bot: resurfaced",
-     "week 6: merged: evidence now $560,094\nExport in 500-sheet chunks with progress so Enterprise exports stop failing at step 3.\n\n*Why*\n- Pendo: bulk_export completes 30% for Enterprise\n- Salesforce: lost OPP006 (Bulk export too slow)\n- Salesforce: lost OPP030 (Bulk export too slow)\n\n*Bucket*: Reduced churn\n*Code*: src/export/bulk.py\n*Build*: $24,000  *Upkeep*: $3,600/yr  *Human role*: None\n*At stake*: $560,094  *Win-back*: $168,028  *Payback*: 2.0 months\n\n*Draft change*\n{code}\n- rows = export_all(library)\n+ for chunk in batched(library, 500):\n+     write_chunk(job, chunk)\n+     job.progress = chunk.index\n{code}",
+     "week 6: merged: evidence now $366,894\nExport in 500-sheet chunks with progress so Enterprise exports stop failing at step 3.\n\n*Why*\n- Pendo: bulk_export completes 30% for Enterprise\n\n*Bucket*: Reduced churn\n*Code*: src/export/bulk.py\n*Build*: $24,000  *Upkeep*: $3,600/yr  *Human role*: None\n*At stake*: $366,894  *Win-back*: $110,068  *Payback*: 3.0 months\n\n*Draft change*\n{code}\n- rows = export_all(library)\n+ for chunk in batched(library, 500):\n+     write_chunk(job, chunk)\n+     job.progress = chunk.index\n{code}",
      "week 6, roadmap-bot: merged",
      "week 8, dev-team: PR opened",
      "week 9, dev-team: Deployed to production, release 2026.9"
@@ -4114,18 +3620,8 @@
     "status": "In Progress",
     "history": [
      [
-      3,
-      "created",
-      "Proposed"
-     ],
-     [
-      3,
-      "product-lead",
-      "Rejected"
-     ],
-     [
       8,
-      "roadmap-bot",
+      "created",
       "Proposed"
      ],
      [
@@ -4150,32 +3646,12 @@
      ]
     ],
     "comments": [
-     "week 8: resurfaced: evidence now $161,716\nWeekly reminders to suppliers with overdue sheets; flagged cases queue for compliance review.\n\n*Why*\n- Salesforce: lost OPP008 (No supplier automation)\n- Salesforce: lost OPP015 (No supplier automation)\n- Salesforce: lost OPP029 (No supplier automation)\n\n*Bucket*: New revenue\n*Code*: src/suppliers/requests.py\n*Build*: $16,000  *Upkeep*: $15,680/yr  *Human role*: Compliance ops reviews flagged emails, ~4 hrs/week\n*At stake*: $161,716  *Win-back*: $48,515  *Payback*: 7.8 months\n\n*Draft change*\n{code}\n+ @weekly\n+ def chase_overdue():\n+     for req in overdue(days=14):\n+         queue_for_review(req) if req.flagged else send_reminder(req.supplier)\n{code}",
-     "week 8, roadmap-bot: resurfaced",
      "week 11: merged: evidence now $360,150\nWeekly reminders to suppliers with overdue sheets; flagged cases queue for compliance review.\n\n*Why*\n- Salesforce: lost OPP008 (No supplier automation)\n- Salesforce: lost OPP011 (No supplier automation)\n- Salesforce: lost OPP015 (No supplier automation)\n- Salesforce: lost OPP023 (No supplier automation)\n- Salesforce: lost OPP029 (No supplier automation)\n- Salesforce: lost OPP035 (No supplier automation)\n\n*Bucket*: New revenue\n*Code*: src/suppliers/requests.py\n*Build*: $16,000  *Upkeep*: $15,680/yr  *Human role*: Compliance ops reviews flagged emails, ~4 hrs/week\n*At stake*: $360,150  *Win-back*: $108,045  *Payback*: 3.5 months\n\n*Draft change*\n{code}\n+ @weekly\n+ def chase_overdue():\n+     for req in overdue(days=14):\n+         queue_for_review(req) if req.flagged else send_reminder(req.supplier)\n{code}",
      "week 11, roadmap-bot: merged"
     ]
    },
    {
     "key": "SW-205",
-    "summary": "Change history for every sheet",
-    "status": "Rejected",
-    "history": [
-     [
-      7,
-      "created",
-      "Proposed"
-     ],
-     [
-      7,
-      "product-lead",
-      "Rejected"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-206",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Done",
     "history": [
@@ -4211,7 +3687,7 @@
     ]
    },
    {
-    "key": "SW-207",
+    "key": "SW-206",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Done",
     "history": [
@@ -4247,7 +3723,7 @@
     ]
    },
    {
-    "key": "SW-208",
+    "key": "SW-207",
     "summary": "Partition the primary database by tenant",
     "status": "Parked",
     "history": [
@@ -4279,7 +3755,7 @@
     ]
    },
    {
-    "key": "SW-209",
+    "key": "SW-208",
     "summary": "Phase 1: partition the primary database by tenant (read replicas)",
     "status": "In Progress",
     "history": [

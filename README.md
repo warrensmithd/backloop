@@ -46,10 +46,10 @@ Kestrel Compliance makes Sheetwise, a safety data sheet library with 140 custome
 
 | Run | Proposals to approver | Repeats | Jira tickets |
 | --- | --- | --- | --- |
-| Without register | 44 | 39 (89%) | 44 |
-| With register | 9 | 4 (44%) | 5 |
+| Without register | 33 | 29 (88%) | 74 |
+| With register | 7 | 3 (43%) | 8 |
 
-Every repeat with the register on came back because its evidence grew. Supplier chase emails were rejected at $58,000, parked at $162,000 and approved at $360,000, all on one ticket.
+Ticket counts include both lanes. Every repeat with the register on came back because its evidence grew. Supplier chase emails were rejected at $58,000, parked at $162,000 and approved at $360,000, all on one ticket.
 
 ### Platform lane, same 12 weeks
 
@@ -58,6 +58,17 @@ Every repeat with the register on came back because its evidence grew. Supplier 
 - Database partitioning, after three sev-2 outages, could not fit the quarter's reserved budget even after bumping lower-risk queued work. It was escalated to the CTO and a 4-week phase one (read replicas) was approved and started.
 
 The lesson: a fixed budget spent first-come rewards whatever shows up early, and the largest fixes rarely fit a quarter. The loop has to bump, split and escalate, as a good engineering lead would.
+
+## Scorecard: noise, decoys and weak signals
+
+`python scorecard.py` runs 20 noisy versions of the data, then 20 hard ones (half the real lost deals removed, milder export failures, decoy losses five times larger). A loss reason counts only once it appears across 3 or more accounts.
+
+| Runs | Real problems missed | Decoys shown per run | Decoys approved |
+| --- | --- | --- | --- |
+| Normal | 0 of 20 | about 2 | 0 |
+| Hard | 15 of 20 | about 2 | 3 |
+
+Before the three-account rule, the hard runs approved 12 decoys. Every hard-run miss was supplier chase emails. In 6 runs the signal was genuinely absent (two or fewer accounts left), so not proposing it was correct. In 9 runs it reached the approver, backed by 3 to 5 accounts and $109,000 to $248,000, and the simulated approver's dollar bar turned it down. The engine found the problem; the approval rule, weighting dollars over breadth, missed it. A real approver needs to see how many accounts are behind an idea, not only the total.
 
 ## Run it
 

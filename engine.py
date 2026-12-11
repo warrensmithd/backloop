@@ -40,7 +40,12 @@ def proposals(w, rnd):
         if s and c / s < .6:
             t = SRC.get(f) or generic(f)
             add(t, f"Pendo: {f} completes {c/s:.0%} for Enterprise")
+    MIN_ACCOUNTS = 3   # a loss reason counts only once it shows up across this many different accounts
+    breadth = {}
     for o in sf:
+        if o["week"] <= w and o["stage"] == "Closed Lost": breadth.setdefault(o["loss_reason"], set()).add(o["account_id"])
+    for o in sf:
+        if len(breadth.get(o["loss_reason"], ())) < MIN_ACCOUNTS: continue
         if o["week"] <= w and o["stage"] == "Closed Lost" and o["loss_reason"] not in ("Price", "Budget freeze", "Chose competitor"):
             SRC.setdefault(o["loss_reason"], generic(o["loss_reason"]))
             add(SRC[o["loss_reason"]], f"Salesforce: lost {o['opp_id']} ({o['loss_reason']})", int(o["amount"]))
