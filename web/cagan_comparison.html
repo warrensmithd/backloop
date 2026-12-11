@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature factory or evidence desk</title>
+<meta name="claude:search" content="A comparison of Marty Cagan's product operating model, his feature teams and an AI roadmap loop called backloop, row by row: unit of work, who decides, the four product risks, discovery, delivery and outcomes, each marked fits, partial or gap, with a verdict on where the loop strengthens or threatens the product model. White table with green, amber and red markers, like a consulting assessment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14171F;--mut:#4E5666;--line:#E1E4EA;--fit:#0F7A4F;--fitbg:#E5F4EC;--par:#8A5A00;--parbg:#FCF1D6;--gap:#B42318;--gapbg:#FCE7E5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F4F5F7;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
+.wrap{max-width:1440px;margin:0 auto;padding:40px 32px 48px;display:flex;flex-direction:column;gap:22px}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.lede{margin:8px 0 0;color:var(--mut);max-width:980px;font-size:17px}
+.obj{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.card h2{font-size:19px}.card p{margin:0;font-size:15px}
+q{font-style:italic}
+.scroll{overflow-x:auto}
+table{width:100%;min-width:1100px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:clip;font-size:14px}
+th,td{border-bottom:1px solid #E9EBF0;padding:12px 14px;text-align:left;vertical-align:top}
+thead th{background:#F8F9FB;font-size:12.5px;font-weight:700;color:var(--mut)}
+tbody tr:last-child>*{border-bottom:none}
+tbody th{font-weight:700;font-size:14px}
+td.loop{background:#FBFBFD}
+.m{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:5px}
+.m.fit{background:var(--fitbg);color:var(--fit)}.m.par{background:var(--parbg);color:var(--par)}.m.gap{background:var(--gapbg);color:var(--gap)}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.verdict .card{border-top:6px solid var(--c)}
+.verdict ul{margin:0;padding-left:18px;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.tally{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.src{font-size:13px;color:var(--mut);margin:0}.src a{color:#1F4FD1}
+@media(max-width:900px){.obj,.verdict{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="cap">
+<header>
+<h1>Feature factory, or evidence desk?</h1>
+<p class="lede">Marty Cagan's product operating model judged against an AI roadmap loop, row by row. The loop is strong on evidence, delivery and outcomes. It has nothing for usability or solution discovery, and those gaps decide which side of Cagan's line it lands on.</p>
+</header>
+
+<section class="obj">
+<div class="card"><h2>The objection Cagan would raise</h2>
+<p>His test for a team is whether it gets <q>roadmaps with prioritized features and dates</q> or problems <q>to solve with business outcomes</q>. A machine that files feature proposals every week looks like the first kind running at machine speed: a feature factory with no one in the room.</p></div>
+<div class="card"><h2>The loop's answer, and its limit</h2>
+<p>Every proposal starts as a problem with named evidence and a forecast outcome, and nothing ships without a person's yes. But the model also drafts a solution and a code sketch before anyone has tested one with a customer. That is the part an empowered team would push back on, and they would be right.</p></div>
+</section>
+
+<div class="tally"><span class="m fit">Fits: 4</span><span class="m par">Partial: 3</span><span class="m gap">Gap: 2</span></div>
+
+<div class="scroll"><table>
+<thead><tr><th style="width:15%">Dimension</th><th style="width:24%">Empowered product team (Cagan)</th><th style="width:20%">Feature team (Cagan's contrast)</th><th style="width:41%">Backloop: prototype and operating design</th></tr></thead>
+<tbody>
+<tr><th>Unit of work</th><td>A problem to solve, with a business outcome to reach.</td><td>A prioritized list of features with dates.</td>
+<td class="loop"><span class="m par">Partial</span><br>Each ticket leads with a problem, its evidence and a forecast outcome, but it arrives already shaped as a feature with stories and a code sketch.</td></tr>
+<tr><th>Who decides which problems</th><td>Product leaders, guided by vision and an insight-driven strategy.</td><td>Stakeholders and executives.</td>
+<td class="loop"><span class="m par">Partial</span><br>Rules rank by evidence; the product and engineering leads approve and the CTO takes escalations. Strategy is not encoded: the loop knows what customers lost, not where the company is going.</td></tr>
+<tr><th>Value risk</th><td>Owned by the product manager.</td><td>Owned by whoever requested the feature.</td>
+<td class="loop"><span class="m fit">Fits</span><br>Every dollar traced to a named lost deal or renewal, three or more accounts before a loss reason counts. Evidence of demand, though, not proof the solution delivers value.</td></tr>
+<tr><th>Viability risk</th><td>Owned by the product manager.</td><td>Owned by the requester.</td>
+<td class="loop"><span class="m par">Partial</span><br>Build cost, upkeep, the human role it creates and payback on every ticket; pricing, billing and permissions are off limits. Legal, go-to-market and sales readiness are not checked.</td></tr>
+<tr><th>Usability risk</th><td>Owned by the designer.</td><td>Owned by the designer.</td>
+<td class="loop"><span class="m gap">Gap</span><br>No designer and no user testing anywhere in the loop. Nothing checks whether customers can actually use what gets built.</td></tr>
+<tr><th>Feasibility risk</th><td>Owned by the tech lead.</td><td>Owned by engineers.</td>
+<td class="loop"><span class="m fit">Fits</span><br>The model's story breakdown is checked against the estimate (it put supplier emails at 7 weeks, not 4); a platform lane with its own budget carries the architecture work; in the operating design, engineers review every change.</td></tr>
+<tr><th>Discovery</th><td>Rapidly test solutions before building, to waste as little as possible.</td><td>Largely skipped; build what was asked.</td>
+<td class="loop"><span class="m gap">Gap</span><br>The loop discovers problems, not solutions. It goes from evidence to a drafted build with no prototype or experiment in between.</td></tr>
+<tr><th>Delivery</th><td>Small, frequent, reliable releases, instrumented and monitored.</td><td>Releases tied to roadmap dates.</td>
+<td class="loop"><span class="m fit">Fits</span><br>Epics split into stories built a couple at a time, released behind a feature flag, then six weeks of settling with no new proposals on that code.</td></tr>
+<tr><th>Outcomes over output</th><td>Judged on outcomes, not features shipped.</td><td><q>All about output.</q></td>
+<td class="loop"><span class="m fit">Fits</span><br>Every release gets an outcome review against its forecast, and the register stops the loop re-filing decided ideas, which it tried to do 53 times in 12 weeks.</td></tr>
+</tbody>
+</table></div>
+
+<section class="verdict">
+<div class="card" style="--c:#0F7A4F"><h2>Where it strengthens the product model</h2>
+<ul><li>Evidence for value and viability arrives before the debate, with every dollar named.</li><li>Repeats, metric-only ideas and under-scoped epics are caught by code.</li><li>Platform work gets its own signals, lane and budget instead of losing to features.</li><li>Every release is held to its forecast.</li></ul></div>
+<div class="card" style="--c:#B42318"><h2>Where it threatens it</h2>
+<ul><li>A feature factory at machine speed, if the gates are treated as paperwork.</li><li>Solution-first drafts can anchor a team on the model's first idea.</li><li>Product managers drift from discovering to approving.</li><li>Without strategy, the loudest lost deals set the roadmap.</li></ul></div>
+<div class="card" style="--c:#1F4FD1"><h2>What keeps it on Cagan's side of the line</h2>
+<ul><li>A discovery gate for epics: a designer tests a prototype before approval turns into build.</li><li>Strategy written into the approval bar, not just revenue thresholds.</li><li>The product manager owns the evidence and the assumptions, not just the yes.</li><li>Outcome reviews that can kill a bucket that keeps over-promising.</li></ul></div>
+</section>
+
+<p class="src">Cagan's positions as published by SVPG: <a href="https://svpg.com/product-vs-feature-teams">Product vs. Feature Teams</a>, <a href="https://svpg.com/the-product-operating-model-an-introduction">The Product Operating Model: An Introduction</a> and <a href="https://svpg.com/product-risk-taxonomies">Product Risk Taxonomies</a>. The backloop column describes a prototype run on a fictional company, Kestrel Compliance. Code review, flagged release and outcome review are part of its operating design: the prototype records them in Jira but does not ship code.</p>
+</div>
+</body>
+</html>
