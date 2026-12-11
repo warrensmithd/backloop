@@ -1,3 +1,7 @@
 __pycache__/
 .env
 data/jira_live.json
+data/export.json
+data/run.json
+data/usage.json
+data/run_summary.json
