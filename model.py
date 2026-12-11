@@ -28,20 +28,27 @@ class MockModel:
 class ClaudeModel:
     name = "Claude"
     def __init__(self, model=None):
-        import anthropic; self.c = anthropic.Anthropic(); self.m = model or os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
+        import anthropic; self.c = anthropic.Anthropic(); self.m = model or os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5"); self.cache = {}
     def draft(self, path, evidence, context=""):
+        if path in self.cache: return self.cache[path]          # one draft per idea, not one per week
+        self.cache[path] = d = self._draft(path, evidence, context)
+        return d
+
+    def _draft(self, path, evidence, context=""):
         prompt = (f"You are drafting a Jira story for Sheetwise, a safety data sheet library.\n"
                   f"Code area: {path}\nCurrent code:\n{context or '(not provided)'}\nEvidence:\n" + "\n".join(f"- {e}" for e in evidence) +
                   "\n\nReturn JSON only: {\"title\": short feature name as a PM would write it, "
                   "\"spec\": two sentences, \"diff\": a minimal unified diff for that file}. "
                   "Do not estimate cost, value or priority.")
         try:
-            t = self.c.messages.create(model=self.m, max_tokens=1200, messages=[{"role": "user", "content": prompt}]).content[0].text
+            r = self.c.messages.create(model=self.m, max_tokens=1200, messages=[{"role": "user", "content": prompt}])
+            t = "".join(getattr(b, "text", "") for b in r.content if getattr(b, "type", "") == "text")
             d = json.loads(re.search(r"\{.*\}", t, re.S).group(0))
             if not all(isinstance(d.get(k), str) for k in ("title", "spec", "diff")): raise ValueError("missing fields")
+            print(f"  drafted by {self.m}: {d['title']}")
             return d
         except Exception as e:                       # one bad reply should not stop a 12-week run
-            print(f"  model draft failed for {path} ({type(e).__name__}); using the scripted draft")
+            print(f"  model draft failed for {path}: {type(e).__name__}: {str(e)[:160]}; using the scripted draft")
             return MockModel().draft(path, evidence, context)
 
 def get_model():
