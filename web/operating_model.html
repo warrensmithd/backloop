@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backloop operating model</title>
+<meta name="claude:search" content="A one-page operating model for an AI roadmap loop: eight stages from signals to outcome review, with eight numbered gates showing what the model drafts, what code decides and what people approve, plus the four cadences. Clean white cards with violet, slate and orange role colours, like a governance diagram in a board pack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14171F;--mut:#4E5666;--line:#E1E4EA;--model:#6D28D9;--modelbg:#F3EEFD;--code:#334155;--codebg:#EEF1F5;--ppl:#B4500F;--pplbg:#FCEBDD}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F4F5F7;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
+.wrap{max-width:1500px;margin:0 auto;padding:40px 32px 48px;display:flex;flex-direction:column;gap:24px}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.lede{margin:6px 0 0;color:var(--mut);max-width:900px;font-size:17px}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600}
+.key span{display:inline-flex;align-items:center;gap:8px}.key i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 34px;position:relative}
+.st{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;position:relative;border-top:6px solid var(--c)}
+.st.model{--c:var(--model)}.st.code{--c:var(--code)}.st.ppl{--c:var(--ppl)}
+.st h3{font-size:19px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.who{font:700 11px Inter,sans-serif;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--c);white-space:nowrap}
+.model .who{--bg:var(--modelbg)}.code .who{--bg:var(--codebg)}.ppl .who{--bg:var(--pplbg)}
+.st p{margin:0;font-size:14px;color:var(--mut)}
+.gate{display:flex;gap:9px;align-items:flex-start;background:#FFF8F2;border:1px solid #F2D3BC;border-radius:10px;padding:8px 10px;font-size:13.5px}
+.gate.c{background:#F6F8FA;border-color:#D5DBE3}
+.gate b.n{flex:none;width:24px;height:24px;border-radius:999px;background:var(--ppl);color:#fff;font:700 13px Inter,sans-serif;display:grid;place-items:center}
+.gate.c b.n{background:var(--code)}
+.gate div strong{display:block;font-size:14px;color:var(--ink)}
+.arrow{position:absolute;top:50%;right:-28px;width:22px;height:2px;background:#9AA3B2}
+.arrow::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:8px solid #9AA3B2;border-right:0}
+.down{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;font-weight:600;margin:-4px 0}
+.down::before,.down::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,#9AA3B2 0 6px,transparent 6px 12px)}
+.loop{grid-column:1/-1;border:2px dashed #9AA3B2;border-radius:14px;padding:10px 16px;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center;justify-content:center;background:#fff}
+.loop b{color:var(--ink)}
+.bottom{display:grid;grid-template-columns:1.1fr 1.6fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:20px}
+.never{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:15px}
+.never li{display:flex;gap:10px}.never li::before{content:"✕";color:var(--model);font-weight:700}
+.cad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cad div{background:#F6F8FA;border-radius:10px;padding:12px}
+.cad b{display:block;font-family:'Space Grotesk',sans-serif;font-size:20px}
+.cad span{font-size:13px;color:var(--mut)}.cad em{font-style:normal;font-size:12px;font-weight:700;color:var(--mut);text-transform:none}
+.note{font-size:13px;color:var(--mut);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12.5px;font-weight:600;background:#F6F8FA;border:1px solid #D5DBE3;border-radius:999px;padding:3px 9px}
+.quote{border-left:3px solid var(--model);background:var(--modelbg);border-radius:0 10px 10px 0;padding:8px 10px;font-size:13.5px}
+.quote cite{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:4px}
+.ex{font-size:13px;background:#F6F8FA;border-radius:8px;padding:7px 9px;color:var(--ink)}
+@media(max-width:1000px){.flow{grid-template-columns:1fr 1fr}.arrow{display:none}.bottom{grid-template-columns:1fr}.cad{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.flow{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="cap">
+<header>
+<h1>The model drafts. Code checks. People decide.</h1>
+<p class="lede">How the backloop roadmap loop runs, from signal to outcome review. Eight numbered gates stand between a model's draft and a customer, and four of them are people.</p>
+</header>
+<div class="key"><span><i style="background:var(--model)"></i>Model: writes words and sketches</span><span><i style="background:var(--code)"></i>Code: rules, numbers and checks</span><span><i style="background:var(--ppl)"></i>People: decisions and sign-off</span></div>
+
+<section class="flow" aria-label="The loop, in order">
+<div class="st code"><h3>1. Signals <span class="who">Code</span></h3>
+<p>Read every week. Two families: what customers do and pay for, and how healthy the software is.</p>
+<div class="chips"><span>Pendo usage</span><span>Jira backlog</span><span>Salesforce losses</span><span>Renewals at risk</span></div>
+<div class="chips"><span>Monitoring</span><span>Dependencies and CVEs</span><span>Incidents</span><span>Git churn</span><span>Hosting cost</span></div>
+<p class="note">Usage alone produces cosmetic fixes; the engineering signals are what surface platform work.</p><span class="arrow" aria-hidden="true"></span></div>
+
+<div class="st code"><h3>2. Evidence <span class="who">Code</span></h3>
+<p>Signals become a candidate idea with every dollar traced to a named deal or renewal.</p>
+<div class="gate c"><b class="n">1</b><div><strong>Evidence threshold</strong>A loss reason counts only across 3+ accounts. One big deal is not a pattern.</div></div>
+<div class="ex">Salesforce: lost OPP023, Greystone Adhesives, $173,736 (No supplier automation)</div><span class="arrow" aria-hidden="true"></span></div>
+
+<div class="st model"><h3>3. Draft <span class="who">Model</span></h3>
+<p>Writes the ticket title, the problem and approach, a story breakdown, and a sketch of the code change. Says what it could not see.</p>
+<div class="quote">“The current contents of src/suppliers/requests.py were not available, so the diff is a sketch … that needs rebasing onto the real file.”<cite>The model, drafting KAN-221</cite></div>
+<div class="ex">Its stories put supplier emails at 7 weeks against a 4-week rule of thumb.</div>
+<p class="note"><strong style="color:var(--ink)">Every ticket says who wrote it</strong>, and falls back to a labelled script if the model fails.</p><span class="arrow" aria-hidden="true"></span></div>
+
+<div class="st code"><h3>4. Checks <span class="who">Code</span></h3>
+<p>Code, not the model, sets the work type, cost, payback and priority.</p>
+<div class="gate c"><b class="n">2</b><div><strong>Register</strong>No repeats. A decided idea returns only when its customers or money grow.</div></div>
+<div class="gate c"><b class="n">3</b><div><strong>Protected areas</strong>Pricing, billing, login and permissions are off limits to drafts.</div></div>
+<div class="gate c"><b class="n">4</b><div><strong>Estimate check</strong>If the stories run 25%+ over the estimate, cost uses the larger figure.</div></div></div>
+
+<div class="down">then to a person</div>
+
+<div class="st ppl"><h3>5. Decide <span class="who">People</span></h3>
+<p>Approve, park or reject, with the reason written on the ticket. Approved epics get their stories.</p>
+<div class="gate"><b class="n">5</b><div><strong>Approval</strong>Product lead for revenue and churn; engineering lead for platform work, from a reserved 30% of capacity; CTO for anything too big.</div></div><span class="arrow" aria-hidden="true"></span></div>
+
+<div class="st ppl"><h3>6. Build <span class="who">People</span></h3>
+<p>Engineers build from the stories, a couple at a time. The model's code is a sketch, never merged as written.</p>
+<div class="gate"><b class="n">6</b><div><strong>Code review</strong>Every change is reviewed and tested by an engineer before release.</div></div><span class="arrow" aria-hidden="true"></span></div>
+
+<div class="st ppl"><h3>7. Release <span class="who">People</span></h3>
+<p>Shipped behind a feature flag, then left to settle. No new proposals touch that code meanwhile.</p>
+<div class="gate"><b class="n">7</b><div><strong>Flag and settle</strong>Release manager controls the flag; 6 weeks of settling before anyone judges it.</div></div><span class="arrow" aria-hidden="true"></span></div>
+
+<div class="st ppl"><h3>8. Learn <span class="who">People</span></h3>
+<p>Revenue, renewals and usage compared with the forecast at approval.</p>
+<div class="gate"><b class="n">8</b><div><strong>Outcome review</strong>Leads adjust the win-back rate, the approval bar and the buckets that over-promise.</div></div></div>
+
+<div class="loop"><b>The loop closes here:</b> every decision and outcome is written back to Jira, which is the register the next week's run reads first.</div>
+</section>
+
+<section class="bottom">
+<div class="card"><h2>What the model never does</h2>
+<ul class="never">
+<li>Sets a number: cost, value, payback or priority</li>
+<li>Chooses the work type, or makes an idea sound bigger than its evidence</li>
+<li>Approves, parks or rejects anything</li>
+<li>Merges code, or touches pricing, billing, login or permissions</li>
+<li>Judges whether a release worked</li>
+</ul>
+<p class="note">Each of these is enforced in code or held by a named person, and every ticket shows which.</p>
+</div>
+<div class="card"><h2>Four clocks, not one</h2>
+<div class="cad">
+<div><em>Assessment</em><b>Weekly</b><span>Signals are cheap to read, and the register keeps repeats quiet.</span></div>
+<div><em>Decisions</em><b>Fortnightly</b><span>Leads approve in a batch review, not on every alert.</span></div>
+<div><em>Release</em><b>When ready</b><span>Behind a flag. Shipping and judging are separate steps.</span></div>
+<div><em>Measurement</em><b>6 weeks</b><span>Deals and renewals lag a release; judge it too early and you learn the wrong lesson.</span></div>
+</div>
+<p class="note">From a 12-week run on a fictional company, Kestrel Compliance, filed and decided in a live Jira board.</p>
+</div>
+</section>
+</div>
+</body>
+</html>
