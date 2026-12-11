@@ -38,12 +38,14 @@ class ClaudeModel:
         prompt = (f"You are drafting a Jira story for Sheetwise, a safety data sheet library.\n"
                   f"Code area: {path}\nCurrent code:\n{context or '(not provided)'}\nEvidence:\n" + "\n".join(f"- {e}" for e in evidence) +
                   "\n\nReturn JSON only: {\"title\": short feature name as a PM would write it, "
-                  "\"spec\": two sentences, \"diff\": a minimal unified diff for that file}. "
+                  "\"spec\": two sentences, \"diff\": a minimal unified diff for that file, under 40 lines}. "
                   "Do not estimate cost, value or priority.")
         try:
-            r = self.c.messages.create(model=self.m, max_tokens=1200, messages=[{"role": "user", "content": prompt}])
+            r = self.c.messages.create(model=self.m, max_tokens=4000, messages=[{"role": "user", "content": prompt}])
             t = "".join(getattr(b, "text", "") for b in r.content if getattr(b, "type", "") == "text")
-            d = json.loads(re.search(r"\{.*\}", t, re.S).group(0))
+            mt = re.search(r"\{.*\}", t, re.S)
+            if not mt: raise ValueError(f"no JSON in reply (stop reason: {r.stop_reason}); starts: {t[:80]!r}")
+            d = json.loads(mt.group(0))
             if not all(isinstance(d.get(k), str) for k in ("title", "spec", "diff")): raise ValueError("missing fields")
             print(f"  drafted by {self.m}: {d['title']}")
             return d
