@@ -71,7 +71,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-234",
+      "key": "SW-279",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "approved",
@@ -87,7 +87,7 @@
       "bumped": []
      },
      {
-      "key": "SW-235",
+      "key": "SW-283",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "approved",
@@ -152,7 +152,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-236",
+      "key": "SW-287",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "approved",
@@ -168,7 +168,7 @@
       "bumped": []
      },
      {
-      "key": "SW-237",
+      "key": "SW-291",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "approved",
@@ -233,7 +233,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-238",
+      "key": "SW-295",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "approved",
@@ -247,12 +247,12 @@
       "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
       "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
       "bumped": [
-       "SW-235",
-       "SW-237"
+       "SW-283",
+       "SW-291"
       ]
      },
      {
-      "key": "SW-239",
+      "key": "SW-299",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -286,7 +286,8 @@
       "payback_months": 5.7,
       "n_accounts": 1,
       "evidence": [
-       "Pendo: bulk_export completes 27% for Enterprise"
+       "Pendo: bulk_export completes 27% for Enterprise",
+       "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158"
       ],
       "verdict": "new",
       "key": "SW-208",
@@ -337,7 +338,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-240",
+      "key": "SW-300",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -353,7 +354,7 @@
       "bumped": []
      },
      {
-      "key": "SW-241",
+      "key": "SW-301",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -387,7 +388,8 @@
       "payback_months": 5.7,
       "n_accounts": 1,
       "evidence": [
-       "Pendo: bulk_export completes 29% for Enterprise"
+       "Pendo: bulk_export completes 29% for Enterprise",
+       "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158"
       ],
       "verdict": "new",
       "key": "SW-211",
@@ -438,7 +440,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-242",
+      "key": "SW-302",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -454,7 +456,7 @@
       "bumped": []
      },
      {
-      "key": "SW-243",
+      "key": "SW-303",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -488,7 +490,9 @@
       "payback_months": 3.0,
       "n_accounts": 2,
       "evidence": [
-       "Pendo: bulk_export completes 30% for Enterprise"
+       "Pendo: bulk_export completes 30% for Enterprise",
+       "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
+       "Salesforce: renewal at risk OPP006, Greystone Adhesives, $173,736"
       ],
       "verdict": "new",
       "key": "SW-214",
@@ -511,7 +515,7 @@
        "Jira: export times out over 2,000 sheets"
       ],
       "verdict": "new",
-      "key": "SW-215",
+      "key": "SW-220",
       "decision": "parked"
      },
      {
@@ -531,7 +535,7 @@
        "Pendo: dashboard sessions up 4%"
       ],
       "verdict": "new",
-      "key": "SW-216",
+      "key": "SW-221",
       "decision": "rejected"
      }
     ],
@@ -539,7 +543,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-244",
+      "key": "SW-304",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -555,7 +559,7 @@
       "bumped": []
      },
      {
-      "key": "SW-245",
+      "key": "SW-305",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -590,12 +594,14 @@
       "n_accounts": 4,
       "evidence": [
        "Pendo: bulk_export completes 32% for Enterprise",
-       "Salesforce: lost OPP006 (Bulk export too slow)",
-       "Salesforce: lost OPP007 (Bulk export too slow)",
-       "Salesforce: lost OPP030 (Bulk export too slow)"
+       "Salesforce: lost OPP006, Greystone Adhesives, $173,736 (Bulk export too slow)",
+       "Salesforce: lost OPP007, Mid-market Customer 037, $36,698 (Bulk export too slow)",
+       "Salesforce: lost OPP030, SMB Customer 111, $19,464 (Bulk export too slow)",
+       "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
+       "Salesforce: renewal at risk OPP006, Greystone Adhesives, $173,736"
       ],
       "verdict": "new",
-      "key": "SW-217",
+      "key": "SW-222",
       "decision": "approved"
      },
      {
@@ -615,7 +621,7 @@
        "Jira: export times out over 2,000 sheets"
       ],
       "verdict": "new",
-      "key": "SW-218",
+      "key": "SW-228",
       "decision": "parked"
      }
     ],
@@ -623,7 +629,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-246",
+      "key": "SW-306",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -639,7 +645,7 @@
       "bumped": []
      },
      {
-      "key": "SW-247",
+      "key": "SW-307",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -655,7 +661,7 @@
       "bumped": []
      },
      {
-      "key": "SW-248",
+      "key": "SW-308",
       "title": "Move bulk export to an async worker and object storage",
       "verdict": "new",
       "decision": "parked",
@@ -671,7 +677,7 @@
       "bumped": []
      },
      {
-      "key": "SW-249",
+      "key": "SW-309",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -706,13 +712,15 @@
       "n_accounts": 5,
       "evidence": [
        "Pendo: bulk_export completes 30% for Enterprise",
-       "Salesforce: lost OPP006 (Bulk export too slow)",
-       "Salesforce: lost OPP007 (Bulk export too slow)",
-       "Salesforce: lost OPP030 (Bulk export too slow)",
-       "Salesforce: lost OPP032 (Bulk export too slow)"
+       "Salesforce: lost OPP006, Greystone Adhesives, $173,736 (Bulk export too slow)",
+       "Salesforce: lost OPP007, Mid-market Customer 037, $36,698 (Bulk export too slow)",
+       "Salesforce: lost OPP030, SMB Customer 111, $19,464 (Bulk export too slow)",
+       "Salesforce: lost OPP032, Mid-market Customer 032, $48,210 (Bulk export too slow)",
+       "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
+       "Salesforce: renewal at risk OPP006, Greystone Adhesives, $173,736"
       ],
       "verdict": "new",
-      "key": "SW-219",
+      "key": "SW-229",
       "decision": "approved"
      },
      {
@@ -729,12 +737,12 @@
       "payback_months": 7.8,
       "n_accounts": 3,
       "evidence": [
-       "Salesforce: lost OPP008 (No supplier automation)",
-       "Salesforce: lost OPP015 (No supplier automation)",
-       "Salesforce: lost OPP029 (No supplier automation)"
+       "Salesforce: lost OPP008, Mid-market Customer 052, $54,807 (No supplier automation)",
+       "Salesforce: lost OPP015, Mid-market Customer 030, $57,696 (No supplier automation)",
+       "Salesforce: lost OPP029, Mid-market Customer 055, $49,213 (No supplier automation)"
       ],
       "verdict": "new",
-      "key": "SW-220",
+      "key": "SW-235",
       "decision": "parked"
      },
      {
@@ -754,7 +762,7 @@
        "Jira: export times out over 2,000 sheets"
       ],
       "verdict": "new",
-      "key": "SW-221",
+      "key": "SW-236",
       "decision": "parked"
      },
      {
@@ -774,7 +782,7 @@
        "Pendo: dashboard sessions up 4%"
       ],
       "verdict": "new",
-      "key": "SW-222",
+      "key": "SW-237",
       "decision": "rejected"
      }
     ],
@@ -782,8 +790,8 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-251",
-      "title": "Phase 1 of SW-250",
+      "key": "SW-311",
+      "title": "Phase 1 of SW-310",
       "verdict": "phase split",
       "decision": "approved",
       "risk": 9,
@@ -798,7 +806,7 @@
       "bumped": []
      },
      {
-      "key": "SW-250",
+      "key": "SW-310",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -814,7 +822,7 @@
       "bumped": []
      },
      {
-      "key": "SW-252",
+      "key": "SW-312",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -830,7 +838,7 @@
       "bumped": []
      },
      {
-      "key": "SW-253",
+      "key": "SW-313",
       "title": "Move bulk export to an async worker and object storage",
       "verdict": "new",
       "decision": "parked",
@@ -846,7 +854,7 @@
       "bumped": []
      },
      {
-      "key": "SW-254",
+      "key": "SW-314",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -881,13 +889,15 @@
       "n_accounts": 5,
       "evidence": [
        "Pendo: bulk_export completes 29% for Enterprise",
-       "Salesforce: lost OPP006 (Bulk export too slow)",
-       "Salesforce: lost OPP007 (Bulk export too slow)",
-       "Salesforce: lost OPP030 (Bulk export too slow)",
-       "Salesforce: lost OPP032 (Bulk export too slow)"
+       "Salesforce: lost OPP006, Greystone Adhesives, $173,736 (Bulk export too slow)",
+       "Salesforce: lost OPP007, Mid-market Customer 037, $36,698 (Bulk export too slow)",
+       "Salesforce: lost OPP030, SMB Customer 111, $19,464 (Bulk export too slow)",
+       "Salesforce: lost OPP032, Mid-market Customer 032, $48,210 (Bulk export too slow)",
+       "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
+       "Salesforce: renewal at risk OPP006, Greystone Adhesives, $173,736"
       ],
       "verdict": "new",
-      "key": "SW-223",
+      "key": "SW-238",
       "decision": "approved"
      },
      {
@@ -904,12 +914,12 @@
       "payback_months": 7.8,
       "n_accounts": 3,
       "evidence": [
-       "Salesforce: lost OPP008 (No supplier automation)",
-       "Salesforce: lost OPP015 (No supplier automation)",
-       "Salesforce: lost OPP029 (No supplier automation)"
+       "Salesforce: lost OPP008, Mid-market Customer 052, $54,807 (No supplier automation)",
+       "Salesforce: lost OPP015, Mid-market Customer 030, $57,696 (No supplier automation)",
+       "Salesforce: lost OPP029, Mid-market Customer 055, $49,213 (No supplier automation)"
       ],
       "verdict": "new",
-      "key": "SW-224",
+      "key": "SW-244",
       "decision": "parked"
      }
     ],
@@ -917,8 +927,8 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-256",
-      "title": "Phase 1 of SW-255",
+      "key": "SW-316",
+      "title": "Phase 1 of SW-315",
       "verdict": "phase split",
       "decision": "approved",
       "risk": 9,
@@ -933,7 +943,7 @@
       "bumped": []
      },
      {
-      "key": "SW-255",
+      "key": "SW-315",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -949,7 +959,7 @@
       "bumped": []
      },
      {
-      "key": "SW-257",
+      "key": "SW-317",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -965,7 +975,7 @@
       "bumped": []
      },
      {
-      "key": "SW-258",
+      "key": "SW-318",
       "title": "Move bulk export to an async worker and object storage",
       "verdict": "new",
       "decision": "parked",
@@ -981,7 +991,7 @@
       "bumped": []
      },
      {
-      "key": "SW-259",
+      "key": "SW-319",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -1016,13 +1026,16 @@
       "n_accounts": 6,
       "evidence": [
        "Pendo: bulk_export completes 30% for Enterprise",
-       "Salesforce: lost OPP006 (Bulk export too slow)",
-       "Salesforce: lost OPP007 (Bulk export too slow)",
-       "Salesforce: lost OPP030 (Bulk export too slow)",
-       "Salesforce: lost OPP032 (Bulk export too slow)"
+       "Salesforce: lost OPP006, Greystone Adhesives, $173,736 (Bulk export too slow)",
+       "Salesforce: lost OPP007, Mid-market Customer 037, $36,698 (Bulk export too slow)",
+       "Salesforce: lost OPP030, SMB Customer 111, $19,464 (Bulk export too slow)",
+       "Salesforce: lost OPP032, Mid-market Customer 032, $48,210 (Bulk export too slow)",
+       "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
+       "Salesforce: renewal at risk OPP006, Greystone Adhesives, $173,736",
+       "Salesforce: renewal at risk OPP034, Harlow Industrial, $165,580"
       ],
       "verdict": "new",
-      "key": "SW-225",
+      "key": "SW-245",
       "decision": "approved"
      },
      {
@@ -1039,12 +1052,12 @@
       "payback_months": 7.8,
       "n_accounts": 3,
       "evidence": [
-       "Salesforce: lost OPP008 (No supplier automation)",
-       "Salesforce: lost OPP015 (No supplier automation)",
-       "Salesforce: lost OPP029 (No supplier automation)"
+       "Salesforce: lost OPP008, Mid-market Customer 052, $54,807 (No supplier automation)",
+       "Salesforce: lost OPP015, Mid-market Customer 030, $57,696 (No supplier automation)",
+       "Salesforce: lost OPP029, Mid-market Customer 055, $49,213 (No supplier automation)"
       ],
       "verdict": "new",
-      "key": "SW-226",
+      "key": "SW-251",
       "decision": "parked"
      },
      {
@@ -1064,7 +1077,7 @@
        "Pendo: dashboard sessions up 4%"
       ],
       "verdict": "new",
-      "key": "SW-227",
+      "key": "SW-252",
       "decision": "rejected"
      }
     ],
@@ -1072,8 +1085,8 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-261",
-      "title": "Phase 1 of SW-260",
+      "key": "SW-321",
+      "title": "Phase 1 of SW-320",
       "verdict": "phase split",
       "decision": "approved",
       "risk": 9,
@@ -1088,7 +1101,7 @@
       "bumped": []
      },
      {
-      "key": "SW-260",
+      "key": "SW-320",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -1104,7 +1117,7 @@
       "bumped": []
      },
      {
-      "key": "SW-262",
+      "key": "SW-322",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -1120,7 +1133,7 @@
       "bumped": []
      },
      {
-      "key": "SW-263",
+      "key": "SW-323",
       "title": "Move bulk export to an async worker and object storage",
       "verdict": "new",
       "decision": "parked",
@@ -1136,7 +1149,7 @@
       "bumped": []
      },
      {
-      "key": "SW-264",
+      "key": "SW-324",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -1171,13 +1184,17 @@
       "n_accounts": 6,
       "evidence": [
        "Pendo: bulk_export completes 30% for Enterprise",
-       "Salesforce: lost OPP006 (Bulk export too slow)",
-       "Salesforce: lost OPP007 (Bulk export too slow)",
-       "Salesforce: lost OPP030 (Bulk export too slow)",
-       "Salesforce: lost OPP032 (Bulk export too slow)"
+       "Salesforce: lost OPP006, Greystone Adhesives, $173,736 (Bulk export too slow)",
+       "Salesforce: lost OPP007, Mid-market Customer 037, $36,698 (Bulk export too slow)",
+       "Salesforce: lost OPP030, SMB Customer 111, $19,464 (Bulk export too slow)",
+       "Salesforce: lost OPP032, Mid-market Customer 032, $48,210 (Bulk export too slow)",
+       "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
+       "Salesforce: renewal at risk OPP006, Greystone Adhesives, $173,736",
+       "Salesforce: renewal at risk OPP023, Greystone Adhesives, $173,736",
+       "Salesforce: renewal at risk OPP034, Harlow Industrial, $165,580"
       ],
       "verdict": "new",
-      "key": "SW-228",
+      "key": "SW-253",
       "decision": "approved"
      },
      {
@@ -1194,15 +1211,15 @@
       "payback_months": 3.5,
       "n_accounts": 6,
       "evidence": [
-       "Salesforce: lost OPP008 (No supplier automation)",
-       "Salesforce: lost OPP011 (No supplier automation)",
-       "Salesforce: lost OPP015 (No supplier automation)",
-       "Salesforce: lost OPP023 (No supplier automation)",
-       "Salesforce: lost OPP029 (No supplier automation)",
-       "Salesforce: lost OPP035 (No supplier automation)"
+       "Salesforce: lost OPP008, Mid-market Customer 052, $54,807 (No supplier automation)",
+       "Salesforce: lost OPP011, SMB Customer 098, $12,216 (No supplier automation)",
+       "Salesforce: lost OPP015, Mid-market Customer 030, $57,696 (No supplier automation)",
+       "Salesforce: lost OPP023, Greystone Adhesives, $173,736 (No supplier automation)",
+       "Salesforce: lost OPP029, Mid-market Customer 055, $49,213 (No supplier automation)",
+       "Salesforce: lost OPP035, SMB Customer 125, $12,482 (No supplier automation)"
       ],
       "verdict": "new",
-      "key": "SW-229",
+      "key": "SW-259",
       "decision": "approved"
      },
      {
@@ -1222,7 +1239,7 @@
        "Pendo: dashboard sessions up 4%"
       ],
       "verdict": "new",
-      "key": "SW-230",
+      "key": "SW-265",
       "decision": "rejected"
      }
     ],
@@ -1230,8 +1247,8 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-266",
-      "title": "Phase 1 of SW-265",
+      "key": "SW-326",
+      "title": "Phase 1 of SW-325",
       "verdict": "phase split",
       "decision": "approved",
       "risk": 12,
@@ -1246,7 +1263,7 @@
       "bumped": []
      },
      {
-      "key": "SW-265",
+      "key": "SW-325",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -1262,7 +1279,7 @@
       "bumped": []
      },
      {
-      "key": "SW-267",
+      "key": "SW-327",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -1278,7 +1295,7 @@
       "bumped": []
      },
      {
-      "key": "SW-268",
+      "key": "SW-328",
       "title": "Move bulk export to an async worker and object storage",
       "verdict": "new",
       "decision": "parked",
@@ -1294,7 +1311,7 @@
       "bumped": []
      },
      {
-      "key": "SW-269",
+      "key": "SW-329",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -1329,13 +1346,18 @@
       "n_accounts": 7,
       "evidence": [
        "Pendo: bulk_export completes 28% for Enterprise",
-       "Salesforce: lost OPP006 (Bulk export too slow)",
-       "Salesforce: lost OPP007 (Bulk export too slow)",
-       "Salesforce: lost OPP030 (Bulk export too slow)",
-       "Salesforce: lost OPP032 (Bulk export too slow)"
+       "Salesforce: lost OPP006, Greystone Adhesives, $173,736 (Bulk export too slow)",
+       "Salesforce: lost OPP007, Mid-market Customer 037, $36,698 (Bulk export too slow)",
+       "Salesforce: lost OPP030, SMB Customer 111, $19,464 (Bulk export too slow)",
+       "Salesforce: lost OPP032, Mid-market Customer 032, $48,210 (Bulk export too slow)",
+       "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
+       "Salesforce: renewal at risk OPP006, Greystone Adhesives, $173,736",
+       "Salesforce: renewal at risk OPP012, Dunmore Labs, $248,393",
+       "Salesforce: renewal at risk OPP023, Greystone Adhesives, $173,736",
+       "Salesforce: renewal at risk OPP034, Harlow Industrial, $165,580"
       ],
       "verdict": "new",
-      "key": "SW-231",
+      "key": "SW-266",
       "decision": "approved"
      },
      {
@@ -1352,16 +1374,16 @@
       "payback_months": 3.4,
       "n_accounts": 7,
       "evidence": [
-       "Salesforce: lost OPP008 (No supplier automation)",
-       "Salesforce: lost OPP011 (No supplier automation)",
-       "Salesforce: lost OPP015 (No supplier automation)",
-       "Salesforce: lost OPP023 (No supplier automation)",
-       "Salesforce: lost OPP029 (No supplier automation)",
-       "Salesforce: lost OPP035 (No supplier automation)",
-       "Salesforce: lost OPP036 (No supplier automation)"
+       "Salesforce: lost OPP008, Mid-market Customer 052, $54,807 (No supplier automation)",
+       "Salesforce: lost OPP011, SMB Customer 098, $12,216 (No supplier automation)",
+       "Salesforce: lost OPP015, Mid-market Customer 030, $57,696 (No supplier automation)",
+       "Salesforce: lost OPP023, Greystone Adhesives, $173,736 (No supplier automation)",
+       "Salesforce: lost OPP029, Mid-market Customer 055, $49,213 (No supplier automation)",
+       "Salesforce: lost OPP035, SMB Customer 125, $12,482 (No supplier automation)",
+       "Salesforce: lost OPP036, SMB Customer 127, $13,517 (No supplier automation)"
       ],
       "verdict": "new",
-      "key": "SW-232",
+      "key": "SW-272",
       "decision": "approved"
      },
      {
@@ -1381,7 +1403,7 @@
        "Pendo: dashboard sessions up 4%"
       ],
       "verdict": "new",
-      "key": "SW-233",
+      "key": "SW-278",
       "decision": "rejected"
      }
     ],
@@ -1389,8 +1411,8 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-271",
-      "title": "Phase 1 of SW-270",
+      "key": "SW-331",
+      "title": "Phase 1 of SW-330",
       "verdict": "phase split",
       "decision": "approved",
       "risk": 12,
@@ -1405,7 +1427,7 @@
       "bumped": []
      },
      {
-      "key": "SW-270",
+      "key": "SW-330",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -1421,7 +1443,7 @@
       "bumped": []
      },
      {
-      "key": "SW-272",
+      "key": "SW-332",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "parked",
@@ -1437,7 +1459,7 @@
       "bumped": []
      },
      {
-      "key": "SW-273",
+      "key": "SW-333",
       "title": "Move bulk export to an async worker and object storage",
       "verdict": "new",
       "decision": "parked",
@@ -1453,7 +1475,7 @@
       "bumped": []
      },
      {
-      "key": "SW-274",
+      "key": "SW-334",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "parked",
@@ -1488,7 +1510,9 @@
       "Rejected"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 1 (7 Sep 2026): Rejected by product lead: $0 across 0 accounts is below the bar. Returns only if the evidence grows materially."
+    ]
    },
    {
     "key": "SW-202",
@@ -1506,7 +1530,9 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 1 (7 Sep 2026): Parked by product lead: tech debt with no customer case yet; waits for capacity or platform review."
+    ]
    },
    {
     "key": "SW-203",
@@ -1524,7 +1550,9 @@
       "Rejected"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 1 (7 Sep 2026): Rejected by product lead: metric only, no customer or revenue case."
+    ]
    },
    {
     "key": "SW-204",
@@ -1542,7 +1570,9 @@
       "Rejected"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 2 (14 Sep 2026): Rejected by product lead: $0 across 0 accounts is below the bar. Returns only if the evidence grows materially."
+    ]
    },
    {
     "key": "SW-205",
@@ -1560,7 +1590,9 @@
       "Rejected"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 2 (14 Sep 2026): Rejected by product lead: metric only, no customer or revenue case."
+    ]
    },
    {
     "key": "SW-206",
@@ -1578,7 +1610,9 @@
       "Rejected"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 3 (21 Sep 2026): Rejected by product lead: $0 across 0 accounts is below the bar. Returns only if the evidence grows materially."
+    ]
    },
    {
     "key": "SW-207",
@@ -1596,7 +1630,9 @@
       "Rejected"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 3 (21 Sep 2026): Rejected by product lead: metric only, no customer or revenue case."
+    ]
    },
    {
     "key": "SW-208",
@@ -1614,7 +1650,9 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 4 (28 Sep 2026): Parked by product lead: 1 accounts and $193,158 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join."
+    ]
    },
    {
     "key": "SW-209",
@@ -1632,7 +1670,9 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 4 (28 Sep 2026): Parked by product lead: tech debt with no customer case yet; waits for capacity or platform review."
+    ]
    },
    {
     "key": "SW-210",
@@ -1650,7 +1690,9 @@
       "Rejected"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 4 (28 Sep 2026): Rejected by product lead: metric only, no customer or revenue case."
+    ]
    },
    {
     "key": "SW-211",
@@ -1668,7 +1710,9 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 5 (5 Oct 2026): Parked by product lead: 1 accounts and $193,158 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join."
+    ]
    },
    {
     "key": "SW-212",
@@ -1686,7 +1730,9 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 5 (5 Oct 2026): Parked by product lead: tech debt with no customer case yet; waits for capacity or platform review."
+    ]
    },
    {
     "key": "SW-213",
@@ -1704,7 +1750,9 @@
       "Rejected"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 5 (5 Oct 2026): Rejected by product lead: metric only, no customer or revenue case."
+    ]
    },
    {
     "key": "SW-214",
@@ -1738,12 +1786,180 @@
      ]
     ],
     "comments": [
-     "week 8, dev-team: PR opened",
-     "week 9, dev-team: Deployed to production, release 2026.9"
+     "Week 6 (12 Oct 2026): Approved by product lead: $366,894 at stake across 2 accounts, payback 3.0 months.",
+     "Week 6 (12 Oct 2026): 5 stories created: SW-215, SW-216, SW-217, SW-218, SW-219",
+     "Week 7 (19 Oct 2026): Build started by product engineering.",
+     "Week 8 (26 Oct 2026): Code complete; pull request opened for review.",
+     "Week 9 (2 Nov 2026): Deployed to production in release 2026.9. Revenue is measured from here."
     ]
    },
    {
     "key": "SW-215",
+    "summary": "Diagnose export failures from logs and Pendo sessions",
+    "status": "Done",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      9,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-216",
+    "summary": "Chunked export job with retries",
+    "status": "Done",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      9,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-217",
+    "summary": "Progress and resume for long exports",
+    "status": "Done",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      9,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-218",
+    "summary": "Per-document failure report",
+    "status": "Done",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      9,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-219",
+    "summary": "Load test at 10,000 sheets",
+    "status": "Done",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      9,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-220",
     "summary": "Refactor export job queue",
     "status": "Parked",
     "history": [
@@ -1758,10 +1974,12 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 6 (12 Oct 2026): Parked by product lead: tech debt with no customer case yet; waits for capacity or platform review."
+    ]
    },
    {
-    "key": "SW-216",
+    "key": "SW-221",
     "summary": "Theme switcher",
     "status": "Rejected",
     "history": [
@@ -1776,10 +1994,12 @@
       "Rejected"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 6 (12 Oct 2026): Rejected by product lead: metric only, no customer or revenue case."
+    ]
    },
    {
-    "key": "SW-217",
+    "key": "SW-222",
     "summary": "Chunked bulk export for large libraries",
     "status": "Done",
     "history": [
@@ -1810,12 +2030,180 @@
      ]
     ],
     "comments": [
-     "week 9, dev-team: PR opened",
-     "week 10, dev-team: Deployed to production, release 2026.10"
+     "Week 7 (19 Oct 2026): Approved by product lead: $596,792 at stake across 4 accounts, payback 1.8 months.",
+     "Week 7 (19 Oct 2026): 5 stories created: SW-223, SW-224, SW-225, SW-226, SW-227",
+     "Week 8 (26 Oct 2026): Build started by product engineering.",
+     "Week 9 (2 Nov 2026): Code complete; pull request opened for review.",
+     "Week 10 (9 Nov 2026): Deployed to production in release 2026.10. Revenue is measured from here."
     ]
    },
    {
-    "key": "SW-218",
+    "key": "SW-223",
+    "summary": "Diagnose export failures from logs and Pendo sessions",
+    "status": "Done",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      9,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      10,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-224",
+    "summary": "Chunked export job with retries",
+    "status": "Done",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      9,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      10,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-225",
+    "summary": "Progress and resume for long exports",
+    "status": "Done",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      9,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      10,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-226",
+    "summary": "Per-document failure report",
+    "status": "Done",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      9,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      10,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-227",
+    "summary": "Load test at 10,000 sheets",
+    "status": "Done",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      9,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      10,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-228",
     "summary": "Refactor export job queue",
     "status": "Parked",
     "history": [
@@ -1830,10 +2218,12 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 7 (19 Oct 2026): Parked by product lead: tech debt with no customer case yet; waits for capacity or platform review."
+    ]
    },
    {
-    "key": "SW-219",
+    "key": "SW-229",
     "summary": "Chunked bulk export for large libraries",
     "status": "Done",
     "history": [
@@ -1864,12 +2254,180 @@
      ]
     ],
     "comments": [
-     "week 10, dev-team: PR opened",
-     "week 11, dev-team: Deployed to production, release 2026.11"
+     "Week 8 (26 Oct 2026): Approved by product lead: $645,002 at stake across 5 accounts, payback 1.7 months.",
+     "Week 8 (26 Oct 2026): 5 stories created: SW-230, SW-231, SW-232, SW-233, SW-234",
+     "Week 9 (2 Nov 2026): Build started by product engineering.",
+     "Week 10 (9 Nov 2026): Code complete; pull request opened for review.",
+     "Week 11 (16 Nov 2026): Deployed to production in release 2026.11. Revenue is measured from here."
     ]
    },
    {
-    "key": "SW-220",
+    "key": "SW-230",
+    "summary": "Diagnose export failures from logs and Pendo sessions",
+    "status": "Done",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      9,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      10,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      11,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-231",
+    "summary": "Chunked export job with retries",
+    "status": "Done",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      9,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      10,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      11,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-232",
+    "summary": "Progress and resume for long exports",
+    "status": "Done",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      9,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      10,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      11,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-233",
+    "summary": "Per-document failure report",
+    "status": "Done",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      9,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      10,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      11,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-234",
+    "summary": "Load test at 10,000 sheets",
+    "status": "Done",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      9,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      10,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      11,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-235",
     "summary": "Automated supplier chase emails",
     "status": "Parked",
     "history": [
@@ -1884,10 +2442,12 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 8 (26 Oct 2026): Parked by product lead: 3 accounts and $161,716 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join."
+    ]
    },
    {
-    "key": "SW-221",
+    "key": "SW-236",
     "summary": "Refactor export job queue",
     "status": "Parked",
     "history": [
@@ -1902,10 +2462,12 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 8 (26 Oct 2026): Parked by product lead: tech debt with no customer case yet; waits for capacity or platform review."
+    ]
    },
    {
-    "key": "SW-222",
+    "key": "SW-237",
     "summary": "Theme switcher",
     "status": "Rejected",
     "history": [
@@ -1920,10 +2482,12 @@
       "Rejected"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 8 (26 Oct 2026): Rejected by product lead: metric only, no customer or revenue case."
+    ]
    },
    {
-    "key": "SW-223",
+    "key": "SW-238",
     "summary": "Chunked bulk export for large libraries",
     "status": "Done",
     "history": [
@@ -1954,12 +2518,180 @@
      ]
     ],
     "comments": [
-     "week 11, dev-team: PR opened",
-     "week 12, dev-team: Deployed to production, release 2026.12"
+     "Week 9 (2 Nov 2026): Approved by product lead: $645,002 at stake across 5 accounts, payback 1.7 months.",
+     "Week 9 (2 Nov 2026): 5 stories created: SW-239, SW-240, SW-241, SW-242, SW-243",
+     "Week 10 (9 Nov 2026): Build started by product engineering.",
+     "Week 11 (16 Nov 2026): Code complete; pull request opened for review.",
+     "Week 12 (23 Nov 2026): Deployed to production in release 2026.12. Revenue is measured from here."
     ]
    },
    {
-    "key": "SW-224",
+    "key": "SW-239",
+    "summary": "Diagnose export failures from logs and Pendo sessions",
+    "status": "Done",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      10,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      11,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      12,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-240",
+    "summary": "Chunked export job with retries",
+    "status": "Done",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      10,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      11,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      12,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-241",
+    "summary": "Progress and resume for long exports",
+    "status": "Done",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      10,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      11,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      12,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-242",
+    "summary": "Per-document failure report",
+    "status": "Done",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      10,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      11,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      12,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-243",
+    "summary": "Load test at 10,000 sheets",
+    "status": "Done",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      10,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      11,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      12,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-244",
     "summary": "Automated supplier chase emails",
     "status": "Parked",
     "history": [
@@ -1974,10 +2706,12 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 9 (2 Nov 2026): Parked by product lead: 3 accounts and $161,716 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join."
+    ]
    },
    {
-    "key": "SW-225",
+    "key": "SW-245",
     "summary": "Chunked bulk export for large libraries",
     "status": "In Review",
     "history": [
@@ -2003,800 +2737,195 @@
      ]
     ],
     "comments": [
-     "week 12, dev-team: PR opened"
+     "Week 10 (9 Nov 2026): Approved by product lead: $810,582 at stake across 6 accounts, payback 1.4 months.",
+     "Week 10 (9 Nov 2026): 5 stories created: SW-246, SW-247, SW-248, SW-249, SW-250",
+     "Week 11 (16 Nov 2026): Build started by product engineering.",
+     "Week 12 (23 Nov 2026): Code complete; pull request opened for review."
     ]
-   },
-   {
-    "key": "SW-226",
-    "summary": "Automated supplier chase emails",
-    "status": "Parked",
-    "history": [
-     [
-      10,
-      "created",
-      "Proposed"
-     ],
-     [
-      10,
-      "product-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-227",
-    "summary": "Theme switcher",
-    "status": "Rejected",
-    "history": [
-     [
-      10,
-      "created",
-      "Proposed"
-     ],
-     [
-      10,
-      "product-lead",
-      "Rejected"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-228",
-    "summary": "Chunked bulk export for large libraries",
-    "status": "In Progress",
-    "history": [
-     [
-      11,
-      "created",
-      "Proposed"
-     ],
-     [
-      11,
-      "product-lead",
-      "Approved"
-     ],
-     [
-      12,
-      "dev-team",
-      "In Progress"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-229",
-    "summary": "Automated supplier chase emails",
-    "status": "In Progress",
-    "history": [
-     [
-      11,
-      "created",
-      "Proposed"
-     ],
-     [
-      11,
-      "product-lead",
-      "Approved"
-     ],
-     [
-      12,
-      "dev-team",
-      "In Progress"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-230",
-    "summary": "Theme switcher",
-    "status": "Rejected",
-    "history": [
-     [
-      11,
-      "created",
-      "Proposed"
-     ],
-     [
-      11,
-      "product-lead",
-      "Rejected"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-231",
-    "summary": "Chunked bulk export for large libraries",
-    "status": "Approved",
-    "history": [
-     [
-      12,
-      "created",
-      "Proposed"
-     ],
-     [
-      12,
-      "product-lead",
-      "Approved"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-232",
-    "summary": "Automated supplier chase emails",
-    "status": "Approved",
-    "history": [
-     [
-      12,
-      "created",
-      "Proposed"
-     ],
-     [
-      12,
-      "product-lead",
-      "Approved"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-233",
-    "summary": "Theme switcher",
-    "status": "Rejected",
-    "history": [
-     [
-      12,
-      "created",
-      "Proposed"
-     ],
-     [
-      12,
-      "product-lead",
-      "Rejected"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-234",
-    "summary": "Replace the SDS PDF parser and its vulnerable library",
-    "status": "Done",
-    "history": [
-     [
-      1,
-      "created",
-      "Proposed"
-     ],
-     [
-      1,
-      "engineering-lead",
-      "Approved"
-     ],
-     [
-      2,
-      "platform-team",
-      "In Progress"
-     ],
-     [
-      6,
-      "platform-team",
-      "In Review"
-     ],
-     [
-      7,
-      "platform-team",
-      "Done"
-     ]
-    ],
-    "comments": [
-     "week 6, platform-team: Design implemented; PR opened",
-     "week 7, platform-team: Deployed, release 2026.7"
-    ]
-   },
-   {
-    "key": "SW-235",
-    "summary": "Upgrade from Python 3.8, past end of life",
-    "status": "Parked",
-    "history": [
-     [
-      1,
-      "created",
-      "Proposed"
-     ],
-     [
-      1,
-      "engineering-lead",
-      "Approved"
-     ],
-     [
-      3,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": [
-     "week 3, engineering-lead: Bumped for SW-238 (risk 6 vs 3)"
-    ]
-   },
-   {
-    "key": "SW-236",
-    "summary": "Replace the SDS PDF parser and its vulnerable library",
-    "status": "Done",
-    "history": [
-     [
-      2,
-      "created",
-      "Proposed"
-     ],
-     [
-      2,
-      "engineering-lead",
-      "Approved"
-     ],
-     [
-      7,
-      "platform-team",
-      "In Progress"
-     ],
-     [
-      11,
-      "platform-team",
-      "In Review"
-     ],
-     [
-      12,
-      "platform-team",
-      "Done"
-     ]
-    ],
-    "comments": [
-     "week 11, platform-team: Design implemented; PR opened",
-     "week 12, platform-team: Deployed, release 2026.12"
-    ]
-   },
-   {
-    "key": "SW-237",
-    "summary": "Upgrade from Python 3.8, past end of life",
-    "status": "Parked",
-    "history": [
-     [
-      2,
-      "created",
-      "Proposed"
-     ],
-     [
-      2,
-      "engineering-lead",
-      "Approved"
-     ],
-     [
-      3,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": [
-     "week 3, engineering-lead: Bumped for SW-238 (risk 6 vs 3)"
-    ]
-   },
-   {
-    "key": "SW-238",
-    "summary": "Replace the SDS PDF parser and its vulnerable library",
-    "status": "Approved",
-    "history": [
-     [
-      3,
-      "created",
-      "Proposed"
-     ],
-     [
-      3,
-      "engineering-lead",
-      "Approved"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-239",
-    "summary": "Upgrade from Python 3.8, past end of life",
-    "status": "Parked",
-    "history": [
-     [
-      3,
-      "created",
-      "Proposed"
-     ],
-     [
-      3,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-240",
-    "summary": "Replace the SDS PDF parser and its vulnerable library",
-    "status": "Parked",
-    "history": [
-     [
-      4,
-      "created",
-      "Proposed"
-     ],
-     [
-      4,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-241",
-    "summary": "Upgrade from Python 3.8, past end of life",
-    "status": "Parked",
-    "history": [
-     [
-      4,
-      "created",
-      "Proposed"
-     ],
-     [
-      4,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-242",
-    "summary": "Replace the SDS PDF parser and its vulnerable library",
-    "status": "Parked",
-    "history": [
-     [
-      5,
-      "created",
-      "Proposed"
-     ],
-     [
-      5,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-243",
-    "summary": "Upgrade from Python 3.8, past end of life",
-    "status": "Parked",
-    "history": [
-     [
-      5,
-      "created",
-      "Proposed"
-     ],
-     [
-      5,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-244",
-    "summary": "Replace the SDS PDF parser and its vulnerable library",
-    "status": "Parked",
-    "history": [
-     [
-      6,
-      "created",
-      "Proposed"
-     ],
-     [
-      6,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-245",
-    "summary": "Upgrade from Python 3.8, past end of life",
-    "status": "Parked",
-    "history": [
-     [
-      6,
-      "created",
-      "Proposed"
-     ],
-     [
-      6,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
    },
    {
     "key": "SW-246",
-    "summary": "Replace the SDS PDF parser and its vulnerable library",
-    "status": "Parked",
+    "summary": "Diagnose export failures from logs and Pendo sessions",
+    "status": "In Review",
     "history": [
      [
-      7,
+      10,
       "created",
       "Proposed"
      ],
      [
-      7,
-      "engineering-lead",
-      "Parked"
+      10,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      11,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Review"
      ]
     ],
     "comments": []
    },
    {
     "key": "SW-247",
-    "summary": "Partition the primary database by tenant",
-    "status": "Parked",
+    "summary": "Chunked export job with retries",
+    "status": "In Review",
     "history": [
      [
-      7,
+      10,
       "created",
       "Proposed"
      ],
      [
-      7,
-      "engineering-lead",
-      "Parked"
+      10,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      11,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Review"
      ]
     ],
     "comments": []
    },
    {
     "key": "SW-248",
-    "summary": "Move bulk export to an async worker and object storage",
-    "status": "Parked",
+    "summary": "Progress and resume for long exports",
+    "status": "In Review",
     "history": [
      [
-      7,
+      10,
       "created",
       "Proposed"
      ],
      [
-      7,
-      "engineering-lead",
-      "Parked"
+      10,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      11,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Review"
      ]
     ],
     "comments": []
    },
    {
     "key": "SW-249",
-    "summary": "Upgrade from Python 3.8, past end of life",
-    "status": "Parked",
+    "summary": "Per-document failure report",
+    "status": "In Review",
     "history": [
      [
-      7,
+      10,
       "created",
       "Proposed"
      ],
      [
-      7,
-      "engineering-lead",
-      "Parked"
+      10,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      11,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Review"
      ]
     ],
     "comments": []
    },
    {
     "key": "SW-250",
-    "summary": "Partition the primary database by tenant",
-    "status": "Parked",
+    "summary": "Load test at 10,000 sheets",
+    "status": "In Review",
     "history": [
      [
-      8,
+      10,
       "created",
       "Proposed"
      ],
      [
-      8,
-      "engineering-lead",
-      "Parked"
+      10,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      11,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Review"
      ]
     ],
-    "comments": [
-     "week 8: Escalated to CTO: risk 9 exceeds what the platform budget can absorb this quarter. Phase 1 (read replicas, 4 weeks) filed to cut outage risk now."
-    ]
+    "comments": []
    },
    {
     "key": "SW-251",
-    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
-    "status": "Approved",
+    "summary": "Automated supplier chase emails",
+    "status": "Parked",
     "history": [
      [
-      8,
+      10,
       "created",
       "Proposed"
      ],
      [
-      8,
-      "engineering-lead",
-      "Approved"
+      10,
+      "product-lead",
+      "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 10 (9 Nov 2026): Parked by product lead: 3 accounts and $161,716 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join."
+    ]
    },
    {
     "key": "SW-252",
-    "summary": "Replace the SDS PDF parser and its vulnerable library",
-    "status": "Parked",
+    "summary": "Theme switcher",
+    "status": "Rejected",
     "history": [
      [
-      8,
+      10,
       "created",
       "Proposed"
      ],
      [
-      8,
-      "engineering-lead",
-      "Parked"
+      10,
+      "product-lead",
+      "Rejected"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 10 (9 Nov 2026): Rejected by product lead: metric only, no customer or revenue case."
+    ]
    },
    {
     "key": "SW-253",
-    "summary": "Move bulk export to an async worker and object storage",
-    "status": "Parked",
-    "history": [
-     [
-      8,
-      "created",
-      "Proposed"
-     ],
-     [
-      8,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-254",
-    "summary": "Upgrade from Python 3.8, past end of life",
-    "status": "Parked",
-    "history": [
-     [
-      8,
-      "created",
-      "Proposed"
-     ],
-     [
-      8,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-255",
-    "summary": "Partition the primary database by tenant",
-    "status": "Parked",
-    "history": [
-     [
-      9,
-      "created",
-      "Proposed"
-     ],
-     [
-      9,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": [
-     "week 9: Escalated to CTO: risk 9 exceeds what the platform budget can absorb this quarter. Phase 1 (read replicas, 4 weeks) filed to cut outage risk now."
-    ]
-   },
-   {
-    "key": "SW-256",
-    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
-    "status": "Approved",
-    "history": [
-     [
-      9,
-      "created",
-      "Proposed"
-     ],
-     [
-      9,
-      "engineering-lead",
-      "Approved"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-257",
-    "summary": "Replace the SDS PDF parser and its vulnerable library",
-    "status": "Parked",
-    "history": [
-     [
-      9,
-      "created",
-      "Proposed"
-     ],
-     [
-      9,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-258",
-    "summary": "Move bulk export to an async worker and object storage",
-    "status": "Parked",
-    "history": [
-     [
-      9,
-      "created",
-      "Proposed"
-     ],
-     [
-      9,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-259",
-    "summary": "Upgrade from Python 3.8, past end of life",
-    "status": "Parked",
-    "history": [
-     [
-      9,
-      "created",
-      "Proposed"
-     ],
-     [
-      9,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-260",
-    "summary": "Partition the primary database by tenant",
-    "status": "Parked",
-    "history": [
-     [
-      10,
-      "created",
-      "Proposed"
-     ],
-     [
-      10,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": [
-     "week 10: Escalated to CTO: risk 9 exceeds what the platform budget can absorb this quarter. Phase 1 (read replicas, 4 weeks) filed to cut outage risk now."
-    ]
-   },
-   {
-    "key": "SW-261",
-    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
-    "status": "Approved",
-    "history": [
-     [
-      10,
-      "created",
-      "Proposed"
-     ],
-     [
-      10,
-      "engineering-lead",
-      "Approved"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-262",
-    "summary": "Replace the SDS PDF parser and its vulnerable library",
-    "status": "Parked",
-    "history": [
-     [
-      10,
-      "created",
-      "Proposed"
-     ],
-     [
-      10,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-263",
-    "summary": "Move bulk export to an async worker and object storage",
-    "status": "Parked",
-    "history": [
-     [
-      10,
-      "created",
-      "Proposed"
-     ],
-     [
-      10,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-264",
-    "summary": "Upgrade from Python 3.8, past end of life",
-    "status": "Parked",
-    "history": [
-     [
-      10,
-      "created",
-      "Proposed"
-     ],
-     [
-      10,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-265",
-    "summary": "Partition the primary database by tenant",
-    "status": "Parked",
-    "history": [
-     [
-      11,
-      "created",
-      "Proposed"
-     ],
-     [
-      11,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": [
-     "week 11: Escalated to CTO: risk 12 exceeds what the platform budget can absorb this quarter. Phase 1 (read replicas, 4 weeks) filed to cut outage risk now."
-    ]
-   },
-   {
-    "key": "SW-266",
-    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "summary": "Chunked bulk export for large libraries",
     "status": "In Progress",
     "history": [
      [
@@ -2806,21 +2935,48 @@
      ],
      [
       11,
-      "engineering-lead",
+      "product-lead",
       "Approved"
      ],
      [
       12,
-      "platform-team",
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": [
+     "Week 11 (16 Nov 2026): Approved by product lead: $984,318 at stake across 6 accounts, payback 1.1 months.",
+     "Week 11 (16 Nov 2026): 5 stories created: SW-254, SW-255, SW-256, SW-257, SW-258",
+     "Week 12 (23 Nov 2026): Build started by product engineering."
+    ]
+   },
+   {
+    "key": "SW-254",
+    "summary": "Diagnose export failures from logs and Pendo sessions",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
       "In Progress"
      ]
     ],
     "comments": []
    },
    {
-    "key": "SW-267",
-    "summary": "Replace the SDS PDF parser and its vulnerable library",
-    "status": "Parked",
+    "key": "SW-255",
+    "summary": "Chunked export job with retries",
+    "status": "In Progress",
     "history": [
      [
       11,
@@ -2829,71 +2985,251 @@
      ],
      [
       11,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-268",
-    "summary": "Move bulk export to an async worker and object storage",
-    "status": "Parked",
-    "history": [
-     [
-      11,
-      "created",
-      "Proposed"
-     ],
-     [
-      11,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-269",
-    "summary": "Upgrade from Python 3.8, past end of life",
-    "status": "Parked",
-    "history": [
-     [
-      11,
-      "created",
-      "Proposed"
-     ],
-     [
-      11,
-      "engineering-lead",
-      "Parked"
-     ]
-    ],
-    "comments": []
-   },
-   {
-    "key": "SW-270",
-    "summary": "Partition the primary database by tenant",
-    "status": "Parked",
-    "history": [
-     [
-      12,
-      "created",
-      "Proposed"
+      "product-lead",
+      "Approved"
      ],
      [
       12,
-      "engineering-lead",
-      "Parked"
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-256",
+    "summary": "Progress and resume for long exports",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-257",
+    "summary": "Per-document failure report",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-258",
+    "summary": "Load test at 10,000 sheets",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-259",
+    "summary": "Automated supplier chase emails",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
      ]
     ],
     "comments": [
-     "week 12: Escalated to CTO: risk 12 exceeds what the platform budget can absorb this quarter. Phase 1 (read replicas, 4 weeks) filed to cut outage risk now."
+     "Week 11 (16 Nov 2026): Approved by product lead: $360,150 at stake across 6 accounts, payback 3.5 months.",
+     "Week 11 (16 Nov 2026): 5 stories created: SW-260, SW-261, SW-262, SW-263, SW-264",
+     "Week 12 (23 Nov 2026): Build started by product engineering."
     ]
    },
    {
-    "key": "SW-271",
-    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "key": "SW-260",
+    "summary": "Supplier contacts and request queue",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-261",
+    "summary": "Request emails and sending service",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-262",
+    "summary": "Overdue reminders and escalation rules",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-263",
+    "summary": "Compliance review queue for flagged requests",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-264",
+    "summary": "Intake: attach returned SDS to the library",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-265",
+    "summary": "Theme switcher",
+    "status": "Rejected",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Rejected"
+     ]
+    ],
+    "comments": [
+     "Week 11 (16 Nov 2026): Rejected by product lead: metric only, no customer or revenue case."
+    ]
+   },
+   {
+    "key": "SW-266",
+    "summary": "Chunked bulk export for large libraries",
     "status": "Approved",
     "history": [
      [
@@ -2903,7 +3239,100 @@
      ],
      [
       12,
-      "engineering-lead",
+      "product-lead",
+      "Approved"
+     ]
+    ],
+    "comments": [
+     "Week 12 (23 Nov 2026): Approved by product lead: $1,232,711 at stake across 7 accounts, payback 0.9 months.",
+     "Week 12 (23 Nov 2026): 5 stories created: SW-267, SW-268, SW-269, SW-270, SW-271"
+    ]
+   },
+   {
+    "key": "SW-267",
+    "summary": "Diagnose export failures from logs and Pendo sessions",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "product-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-268",
+    "summary": "Chunked export job with retries",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "product-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-269",
+    "summary": "Progress and resume for long exports",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "product-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-270",
+    "summary": "Per-document failure report",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "product-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-271",
+    "summary": "Load test at 10,000 sheets",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "product-lead",
       "Approved"
      ]
     ],
@@ -2911,6 +3340,1321 @@
    },
    {
     "key": "SW-272",
+    "summary": "Automated supplier chase emails",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "product-lead",
+      "Approved"
+     ]
+    ],
+    "comments": [
+     "Week 12 (23 Nov 2026): Approved by product lead: $373,667 at stake across 7 accounts, payback 3.4 months.",
+     "Week 12 (23 Nov 2026): 5 stories created: SW-273, SW-274, SW-275, SW-276, SW-277"
+    ]
+   },
+   {
+    "key": "SW-273",
+    "summary": "Supplier contacts and request queue",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "product-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-274",
+    "summary": "Request emails and sending service",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "product-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-275",
+    "summary": "Overdue reminders and escalation rules",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "product-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-276",
+    "summary": "Compliance review queue for flagged requests",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "product-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-277",
+    "summary": "Intake: attach returned SDS to the library",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "product-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-278",
+    "summary": "Theme switcher",
+    "status": "Rejected",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "product-lead",
+      "Rejected"
+     ]
+    ],
+    "comments": [
+     "Week 12 (23 Nov 2026): Rejected by product lead: metric only, no customer or revenue case."
+    ]
+   },
+   {
+    "key": "SW-279",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      2,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      6,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      7,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": [
+     "Week 1 (7 Sep 2026): Approved by engineering lead: risk 6; 8 weeks fits the reserved platform budget (8 of 28.8 weeks committed).",
+     "Week 1 (7 Sep 2026): 3 stories created: SW-280, SW-281, SW-282",
+     "Week 2 (14 Sep 2026): Build started by the platform team.",
+     "Week 6 (12 Oct 2026): Design implemented; pull request opened for review.",
+     "Week 7 (19 Oct 2026): Deployed to production in release 2026.7."
+    ]
+   },
+   {
+    "key": "SW-280",
+    "summary": "Parser interface and new library behind a flag",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      2,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      6,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      7,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-281",
+    "summary": "Side-by-side comparison on every upload for a month",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      2,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      6,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      7,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-282",
+    "summary": "Cut over and retire pdfminer-2019",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      2,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      6,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      7,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-283",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      3,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 1 (7 Sep 2026): Approved by engineering lead: risk 3; 5 weeks fits the reserved platform budget (13 of 28.8 weeks committed).",
+     "Week 1 (7 Sep 2026): 3 stories created: SW-284, SW-285, SW-286",
+     "Week 3 (21 Sep 2026): Parked by engineering lead: bumped for SW-295, which carries more risk (6 against 3)."
+    ]
+   },
+   {
+    "key": "SW-284",
+    "summary": "CI and test suite on Python 3.12",
+    "status": "Approved",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-285",
+    "summary": "Upgrade blocked dependencies",
+    "status": "Approved",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-286",
+    "summary": "Roll out service by service",
+    "status": "Approved",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-287",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Done",
+    "history": [
+     [
+      2,
+      "created",
+      "Proposed"
+     ],
+     [
+      2,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      11,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      12,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": [
+     "Week 2 (14 Sep 2026): Approved by engineering lead: risk 6; 8 weeks fits the reserved platform budget (21 of 28.8 weeks committed).",
+     "Week 2 (14 Sep 2026): 3 stories created: SW-288, SW-289, SW-290",
+     "Week 7 (19 Oct 2026): Build started by the platform team.",
+     "Week 11 (16 Nov 2026): Design implemented; pull request opened for review.",
+     "Week 12 (23 Nov 2026): Deployed to production in release 2026.12."
+    ]
+   },
+   {
+    "key": "SW-288",
+    "summary": "Parser interface and new library behind a flag",
+    "status": "Done",
+    "history": [
+     [
+      2,
+      "created",
+      "Proposed"
+     ],
+     [
+      2,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      11,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      12,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-289",
+    "summary": "Side-by-side comparison on every upload for a month",
+    "status": "Done",
+    "history": [
+     [
+      2,
+      "created",
+      "Proposed"
+     ],
+     [
+      2,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      11,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      12,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-290",
+    "summary": "Cut over and retire pdfminer-2019",
+    "status": "Done",
+    "history": [
+     [
+      2,
+      "created",
+      "Proposed"
+     ],
+     [
+      2,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      11,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      12,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-291",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      2,
+      "created",
+      "Proposed"
+     ],
+     [
+      2,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      3,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 2 (14 Sep 2026): Approved by engineering lead: risk 3; 5 weeks fits the reserved platform budget (26 of 28.8 weeks committed).",
+     "Week 2 (14 Sep 2026): 3 stories created: SW-292, SW-293, SW-294",
+     "Week 3 (21 Sep 2026): Parked by engineering lead: bumped for SW-295, which carries more risk (6 against 3)."
+    ]
+   },
+   {
+    "key": "SW-292",
+    "summary": "CI and test suite on Python 3.12",
+    "status": "Approved",
+    "history": [
+     [
+      2,
+      "created",
+      "Proposed"
+     ],
+     [
+      2,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-293",
+    "summary": "Upgrade blocked dependencies",
+    "status": "Approved",
+    "history": [
+     [
+      2,
+      "created",
+      "Proposed"
+     ],
+     [
+      2,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-294",
+    "summary": "Roll out service by service",
+    "status": "Approved",
+    "history": [
+     [
+      2,
+      "created",
+      "Proposed"
+     ],
+     [
+      2,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-295",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Approved",
+    "history": [
+     [
+      3,
+      "created",
+      "Proposed"
+     ],
+     [
+      3,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": [
+     "Week 3 (21 Sep 2026): Approved by engineering lead: risk 6; 8 weeks fits the reserved platform budget (24 of 28.8 weeks committed).",
+     "Week 3 (21 Sep 2026): 3 stories created: SW-296, SW-297, SW-298"
+    ]
+   },
+   {
+    "key": "SW-296",
+    "summary": "Parser interface and new library behind a flag",
+    "status": "Approved",
+    "history": [
+     [
+      3,
+      "created",
+      "Proposed"
+     ],
+     [
+      3,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-297",
+    "summary": "Side-by-side comparison on every upload for a month",
+    "status": "Approved",
+    "history": [
+     [
+      3,
+      "created",
+      "Proposed"
+     ],
+     [
+      3,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-298",
+    "summary": "Cut over and retire pdfminer-2019",
+    "status": "Approved",
+    "history": [
+     [
+      3,
+      "created",
+      "Proposed"
+     ],
+     [
+      3,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-299",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      3,
+      "created",
+      "Proposed"
+     ],
+     [
+      3,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 3 (21 Sep 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-300",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      4,
+      "created",
+      "Proposed"
+     ],
+     [
+      4,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 4 (28 Sep 2026): Parked by engineering lead: risk 6, but 8 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-301",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      4,
+      "created",
+      "Proposed"
+     ],
+     [
+      4,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 4 (28 Sep 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-302",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      5,
+      "created",
+      "Proposed"
+     ],
+     [
+      5,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 5 (5 Oct 2026): Parked by engineering lead: risk 6, but 8 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-303",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      5,
+      "created",
+      "Proposed"
+     ],
+     [
+      5,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 5 (5 Oct 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-304",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 6 (12 Oct 2026): Parked by engineering lead: risk 6, but 8 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-305",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 6 (12 Oct 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-306",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 7 (19 Oct 2026): Parked by engineering lead: risk 6, but 8 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-307",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 7 (19 Oct 2026): Parked by engineering lead: risk 6, but 16 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-308",
+    "summary": "Move bulk export to an async worker and object storage",
+    "status": "Parked",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 7 (19 Oct 2026): Parked by engineering lead: risk 4, but 10 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-309",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 7 (19 Oct 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-310",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 8 (26 Oct 2026): Parked by engineering lead: risk 9, but 16 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
+     "Week 8 (26 Oct 2026): Escalated to CTO: risk 9 is too high to wait, and the full fix does not fit this quarter's platform budget. Phase 1 (read replicas, 4 weeks) filed as a story under this epic to cut outage risk now."
+    ]
+   },
+   {
+    "key": "SW-311",
+    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "status": "Approved",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": [
+     "Week 8 (26 Oct 2026): Approved by engineering lead: phase 1 of SW-310, 4 weeks."
+    ]
+   },
+   {
+    "key": "SW-312",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 8 (26 Oct 2026): Parked by engineering lead: risk 6, but 8 weeks does not fit the reserved platform budget (28 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-313",
+    "summary": "Move bulk export to an async worker and object storage",
+    "status": "Parked",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 8 (26 Oct 2026): Parked by engineering lead: risk 4, but 10 weeks does not fit the reserved platform budget (28 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-314",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 8 (26 Oct 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (28 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-315",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 9 (2 Nov 2026): Parked by engineering lead: risk 9, but 16 weeks does not fit the reserved platform budget (28 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
+     "Week 9 (2 Nov 2026): Escalated to CTO: risk 9 is too high to wait, and the full fix does not fit this quarter's platform budget. Phase 1 (read replicas, 4 weeks) filed as a story under this epic to cut outage risk now."
+    ]
+   },
+   {
+    "key": "SW-316",
+    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "status": "Approved",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": [
+     "Week 9 (2 Nov 2026): Approved by engineering lead: phase 1 of SW-315, 4 weeks."
+    ]
+   },
+   {
+    "key": "SW-317",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 9 (2 Nov 2026): Parked by engineering lead: risk 6, but 8 weeks does not fit the reserved platform budget (32 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-318",
+    "summary": "Move bulk export to an async worker and object storage",
+    "status": "Parked",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 9 (2 Nov 2026): Parked by engineering lead: risk 4, but 10 weeks does not fit the reserved platform budget (32 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-319",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 9 (2 Nov 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (32 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-320",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      10,
+      "created",
+      "Proposed"
+     ],
+     [
+      10,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 10 (9 Nov 2026): Parked by engineering lead: risk 9, but 16 weeks does not fit the reserved platform budget (32 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
+     "Week 10 (9 Nov 2026): Escalated to CTO: risk 9 is too high to wait, and the full fix does not fit this quarter's platform budget. Phase 1 (read replicas, 4 weeks) filed as a story under this epic to cut outage risk now."
+    ]
+   },
+   {
+    "key": "SW-321",
+    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "status": "Approved",
+    "history": [
+     [
+      10,
+      "created",
+      "Proposed"
+     ],
+     [
+      10,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": [
+     "Week 10 (9 Nov 2026): Approved by engineering lead: phase 1 of SW-320, 4 weeks."
+    ]
+   },
+   {
+    "key": "SW-322",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      10,
+      "created",
+      "Proposed"
+     ],
+     [
+      10,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 10 (9 Nov 2026): Parked by engineering lead: risk 6, but 8 weeks does not fit the reserved platform budget (36 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-323",
+    "summary": "Move bulk export to an async worker and object storage",
+    "status": "Parked",
+    "history": [
+     [
+      10,
+      "created",
+      "Proposed"
+     ],
+     [
+      10,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 10 (9 Nov 2026): Parked by engineering lead: risk 4, but 10 weeks does not fit the reserved platform budget (36 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-324",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      10,
+      "created",
+      "Proposed"
+     ],
+     [
+      10,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 10 (9 Nov 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (36 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-325",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 11 (16 Nov 2026): Parked by engineering lead: risk 12, but 16 weeks does not fit the reserved platform budget (36 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
+     "Week 11 (16 Nov 2026): Escalated to CTO: risk 12 is too high to wait, and the full fix does not fit this quarter's platform budget. Phase 1 (read replicas, 4 weeks) filed as a story under this epic to cut outage risk now."
+    ]
+   },
+   {
+    "key": "SW-326",
+    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "platform-team",
+      "In Progress"
+     ]
+    ],
+    "comments": [
+     "Week 11 (16 Nov 2026): Approved by engineering lead: phase 1 of SW-325, 4 weeks.",
+     "Week 12 (23 Nov 2026): Build started by the platform team."
+    ]
+   },
+   {
+    "key": "SW-327",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 11 (16 Nov 2026): Parked by engineering lead: risk 6, but 8 weeks does not fit the reserved platform budget (40 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-328",
+    "summary": "Move bulk export to an async worker and object storage",
+    "status": "Parked",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 11 (16 Nov 2026): Parked by engineering lead: risk 4, but 10 weeks does not fit the reserved platform budget (40 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-329",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 11 (16 Nov 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (40 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
+   },
+   {
+    "key": "SW-330",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "Week 12 (23 Nov 2026): Parked by engineering lead: risk 12, but 16 weeks does not fit the reserved platform budget (40 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
+     "Week 12 (23 Nov 2026): Escalated to CTO: risk 12 is too high to wait, and the full fix does not fit this quarter's platform budget. Phase 1 (read replicas, 4 weeks) filed as a story under this epic to cut outage risk now."
+    ]
+   },
+   {
+    "key": "SW-331",
+    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": [
+     "Week 12 (23 Nov 2026): Approved by engineering lead: phase 1 of SW-330, 4 weeks."
+    ]
+   },
+   {
+    "key": "SW-332",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Parked",
     "history": [
@@ -2925,10 +4669,12 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 12 (23 Nov 2026): Parked by engineering lead: risk 6, but 8 weeks does not fit the reserved platform budget (44 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
    },
    {
-    "key": "SW-273",
+    "key": "SW-333",
     "summary": "Move bulk export to an async worker and object storage",
     "status": "Parked",
     "history": [
@@ -2943,10 +4689,12 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 12 (23 Nov 2026): Parked by engineering lead: risk 4, but 10 weeks does not fit the reserved platform budget (44 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
    },
    {
-    "key": "SW-274",
+    "key": "SW-334",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Parked",
     "history": [
@@ -2961,7 +4709,9 @@
       "Parked"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 12 (23 Nov 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (44 of 28.8 weeks committed) and nothing lower-risk can be bumped."
+    ]
    }
   ]
  },
@@ -3037,7 +4787,7 @@
     "blocked": [],
     "platform": [
      {
-      "key": "SW-205",
+      "key": "SW-215",
       "title": "Replace the SDS PDF parser and its vulnerable library",
       "verdict": "new",
       "decision": "approved",
@@ -3053,7 +4803,7 @@
       "bumped": []
      },
      {
-      "key": "SW-206",
+      "key": "SW-219",
       "title": "Upgrade from Python 3.8, past end of life",
       "verdict": "new",
       "decision": "approved",
@@ -3084,11 +4834,11 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-205 (approved)"
+      "why": "matches SW-215 (approved)"
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-219 (approved)"
      }
     ],
     "blocked": [],
@@ -3108,11 +4858,11 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-205 (approved)"
+      "why": "matches SW-215 (approved)"
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-219 (approved)"
      }
     ],
     "blocked": [],
@@ -3135,7 +4885,8 @@
       "payback_months": 5.7,
       "n_accounts": 1,
       "evidence": [
-       "Pendo: bulk_export completes 27% for Enterprise"
+       "Pendo: bulk_export completes 27% for Enterprise",
+       "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158"
       ],
       "verdict": "resurfaced",
       "key": "SW-201",
@@ -3153,11 +4904,11 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-205 (approved)"
+      "why": "matches SW-215 (approved)"
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-219 (approved)"
      }
     ],
     "blocked": [],
@@ -3181,11 +4932,11 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-205 (approved)"
+      "why": "matches SW-215 (approved)"
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-219 (approved)"
      }
     ],
     "blocked": [],
@@ -3208,7 +4959,9 @@
       "payback_months": 3.0,
       "n_accounts": 2,
       "evidence": [
-       "Pendo: bulk_export completes 30% for Enterprise"
+       "Pendo: bulk_export completes 30% for Enterprise",
+       "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
+       "Salesforce: renewal at risk OPP006, Greystone Adhesives, $173,736"
       ],
       "verdict": "merged",
       "key": "SW-201",
@@ -3226,11 +4979,11 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-205 (approved)"
+      "why": "matches SW-215 (approved)"
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-219 (approved)"
      }
     ],
     "blocked": [],
@@ -3250,17 +5003,17 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-205 (shipped)"
+      "why": "matches SW-215 (shipped)"
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-219 (approved)"
      }
     ],
     "blocked": [],
     "platform": [
      {
-      "key": "SW-207",
+      "key": "SW-223",
       "title": "Partition the primary database by tenant",
       "verdict": "new",
       "decision": "parked",
@@ -3310,12 +5063,12 @@
       "payback_months": 7.8,
       "n_accounts": 3,
       "evidence": [
-       "Salesforce: lost OPP008 (No supplier automation)",
-       "Salesforce: lost OPP015 (No supplier automation)",
-       "Salesforce: lost OPP029 (No supplier automation)"
+       "Salesforce: lost OPP008, Mid-market Customer 052, $54,807 (No supplier automation)",
+       "Salesforce: lost OPP015, Mid-market Customer 030, $57,696 (No supplier automation)",
+       "Salesforce: lost OPP029, Mid-market Customer 055, $49,213 (No supplier automation)"
       ],
       "verdict": "new",
-      "key": "SW-204",
+      "key": "SW-209",
       "decision": "parked"
      }
     ],
@@ -3334,7 +5087,7 @@
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-205 (shipped)"
+      "why": "matches SW-215 (shipped)"
      },
      {
       "title": "Move bulk export to an async worker and object storage",
@@ -3342,14 +5095,14 @@
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-219 (approved)"
      }
     ],
     "blocked": [],
     "platform": [
      {
-      "key": "SW-208",
-      "title": "Phase 1 of SW-207",
+      "key": "SW-224",
+      "title": "Phase 1 of SW-223",
       "verdict": "phase split",
       "decision": "approved",
       "risk": 9,
@@ -3364,7 +5117,7 @@
       "bumped": []
      },
      {
-      "key": "SW-207",
+      "key": "SW-223",
       "title": "Partition the primary database by tenant",
       "verdict": "risk grew",
       "decision": "parked",
@@ -3391,15 +5144,15 @@
      },
      {
       "title": "Automated supplier chase emails",
-      "why": "matches SW-204 (parked at $161,716); evidence now $161,716"
+      "why": "matches SW-209 (parked at $161,716); evidence now $161,716"
      },
      {
       "title": "Partition the primary database by tenant",
-      "why": "matches SW-208 (approved)"
+      "why": "matches SW-224 (approved)"
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-205 (shipped)"
+      "why": "matches SW-215 (shipped)"
      },
      {
       "title": "Move bulk export to an async worker and object storage",
@@ -3407,7 +5160,7 @@
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-219 (approved)"
      }
     ],
     "blocked": [],
@@ -3423,7 +5176,7 @@
      },
      {
       "title": "Automated supplier chase emails",
-      "why": "matches SW-204 (parked at $161,716); evidence now $161,716"
+      "why": "matches SW-209 (parked at $161,716); evidence now $161,716"
      },
      {
       "title": "Theme switcher",
@@ -3431,11 +5184,11 @@
      },
      {
       "title": "Partition the primary database by tenant",
-      "why": "matches SW-208 (approved)"
+      "why": "matches SW-224 (approved)"
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-205 (shipped)"
+      "why": "matches SW-215 (shipped)"
      },
      {
       "title": "Move bulk export to an async worker and object storage",
@@ -3443,7 +5196,7 @@
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-206 (approved)"
+      "why": "matches SW-219 (approved)"
      }
     ],
     "blocked": [],
@@ -3466,15 +5219,15 @@
       "payback_months": 3.5,
       "n_accounts": 6,
       "evidence": [
-       "Salesforce: lost OPP008 (No supplier automation)",
-       "Salesforce: lost OPP011 (No supplier automation)",
-       "Salesforce: lost OPP015 (No supplier automation)",
-       "Salesforce: lost OPP023 (No supplier automation)",
-       "Salesforce: lost OPP029 (No supplier automation)",
-       "Salesforce: lost OPP035 (No supplier automation)"
+       "Salesforce: lost OPP008, Mid-market Customer 052, $54,807 (No supplier automation)",
+       "Salesforce: lost OPP011, SMB Customer 098, $12,216 (No supplier automation)",
+       "Salesforce: lost OPP015, Mid-market Customer 030, $57,696 (No supplier automation)",
+       "Salesforce: lost OPP023, Greystone Adhesives, $173,736 (No supplier automation)",
+       "Salesforce: lost OPP029, Mid-market Customer 055, $49,213 (No supplier automation)",
+       "Salesforce: lost OPP035, SMB Customer 125, $12,482 (No supplier automation)"
       ],
       "verdict": "merged",
-      "key": "SW-204",
+      "key": "SW-209",
       "decision": "approved"
      }
     ],
@@ -3489,11 +5242,11 @@
      },
      {
       "title": "Partition the primary database by tenant",
-      "why": "matches SW-208 (approved)"
+      "why": "matches SW-224 (approved)"
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-205 (shipped)"
+      "why": "matches SW-215 (shipped)"
      },
      {
       "title": "Move bulk export to an async worker and object storage",
@@ -3501,7 +5254,7 @@
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-206 (shipped)"
+      "why": "matches SW-219 (shipped)"
      }
     ],
     "blocked": [],
@@ -3517,7 +5270,7 @@
      },
      {
       "title": "Automated supplier chase emails",
-      "why": "matches SW-204 (approved at $360,150); evidence now $373,667"
+      "why": "matches SW-209 (approved at $360,150); evidence now $373,667"
      },
      {
       "title": "Theme switcher",
@@ -3525,11 +5278,11 @@
      },
      {
       "title": "Partition the primary database by tenant",
-      "why": "matches SW-208 (approved)"
+      "why": "matches SW-224 (approved)"
      },
      {
       "title": "Replace the SDS PDF parser and its vulnerable library",
-      "why": "matches SW-205 (shipped)"
+      "why": "matches SW-215 (shipped)"
      },
      {
       "title": "Move bulk export to an async worker and object storage",
@@ -3537,7 +5290,7 @@
      },
      {
       "title": "Upgrade from Python 3.8, past end of life",
-      "why": "matches SW-206 (shipped)"
+      "why": "matches SW-219 (shipped)"
      }
     ],
     "blocked": [],
@@ -3597,12 +5350,15 @@
      ]
     ],
     "comments": [
-     "week 4: resurfaced: evidence now $193,158\nExport in 500-sheet chunks with progress so Enterprise exports stop failing at step 3.\n\n*Why*\n- Pendo: bulk_export completes 27% for Enterprise\n\n*Bucket*: Reduced churn\n*Code*: src/export/bulk.py\n*Build*: $24,000  *Upkeep*: $3,600/yr  *Human role*: None\n*Customers behind it*: 1 accounts  *At stake*: $193,158  *Win-back*: $57,947  *Payback*: 5.7 months\n\n*Draft change*\n{code}\n- rows = export_all(library)\n+ for chunk in batched(library, 500):\n+     write_chunk(job, chunk)\n+     job.progress = chunk.index\n{code}",
-     "week 4, roadmap-bot: resurfaced",
-     "week 6: merged: evidence now $366,894\nExport in 500-sheet chunks with progress so Enterprise exports stop failing at step 3.\n\n*Why*\n- Pendo: bulk_export completes 30% for Enterprise\n\n*Bucket*: Reduced churn\n*Code*: src/export/bulk.py\n*Build*: $24,000  *Upkeep*: $3,600/yr  *Human role*: None\n*Customers behind it*: 2 accounts  *At stake*: $366,894  *Win-back*: $110,068  *Payback*: 3.0 months\n\n*Draft change*\n{code}\n- rows = export_all(library)\n+ for chunk in batched(library, 500):\n+     write_chunk(job, chunk)\n+     job.progress = chunk.index\n{code}",
-     "week 6, roadmap-bot: merged",
-     "week 8, dev-team: PR opened",
-     "week 9, dev-team: Deployed to production, release 2026.9"
+     "Week 1 (7 Sep 2026): Rejected by product lead: $0 across 0 accounts is below the bar. Returns only if the evidence grows materially.",
+     "Week 4 (28 Sep 2026): Returned for a new decision. Evidence grew since Week 1 (7 Sep 2026): $0 to $193,158 at stake, 0 to 1 accounts.\nNew evidence:\n- Pendo: bulk_export completes 27% for Enterprise\n- Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
+     "Week 4 (28 Sep 2026): Parked by product lead: 1 accounts and $193,158 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join.",
+     "Week 6 (12 Oct 2026): Re-opened with more evidence. Evidence grew since Week 4 (28 Sep 2026): $193,158 to $366,894 at stake, 1 to 2 accounts.\nNew evidence:\n- Pendo: bulk_export completes 30% for Enterprise\n- Salesforce: renewal at risk OPP006, Greystone Adhesives, $173,736",
+     "Week 6 (12 Oct 2026): Approved by product lead: $366,894 at stake across 2 accounts, payback 3.0 months.",
+     "Week 6 (12 Oct 2026): 5 stories created: SW-204, SW-205, SW-206, SW-207, SW-208",
+     "Week 7 (19 Oct 2026): Build started by product engineering.",
+     "Week 8 (26 Oct 2026): Code complete; pull request opened for review.",
+     "Week 9 (2 Nov 2026): Deployed to production in release 2026.9. Revenue is measured from here."
     ]
    },
    {
@@ -3632,8 +5388,9 @@
      ]
     ],
     "comments": [
-     "week 7: Platform lane, risk score 4. Design proposal:\n*Problem*\n- Monitoring: export p95 latency 6,421 ms and rising every week\n\n*Options*\nA: bigger thread pool (2 wks, buys a quarter). B: worker queue + S3 (10 wks). C: rewrite export as a separate service (20 wks).\n\n*Recommended migration*\nDual-write for two weeks behind a flag, move Enterprise tenants first, retire the old path.\n\n*Effort*: 10 engineer-weeks ($40,000)  *Upkeep*: $4,000/yr  *Owner*: Platform team\n*Revenue exposed to this risk*: $8,728",
-     "week 7, roadmap-bot: upgraded SW-202"
+     "Week 1 (7 Sep 2026): Parked by product lead: tech debt with no customer case yet; waits for capacity or platform review.",
+     "Week 7 (19 Oct 2026): Upgraded by the platform lane: the same code needs an architectural fix (risk 4). The description now holds the design proposal.",
+     "Week 7 (19 Oct 2026): Approved by engineering lead: risk 4; 10 weeks fits the reserved platform budget (23 of 28.8 weeks committed)."
     ]
    },
    {
@@ -3652,10 +5409,177 @@
       "Rejected"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 1 (7 Sep 2026): Rejected by product lead: metric only, no customer or revenue case."
+    ]
    },
    {
     "key": "SW-204",
+    "summary": "Diagnose export failures from logs and Pendo sessions",
+    "status": "Done",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      9,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-205",
+    "summary": "Chunked export job with retries",
+    "status": "Done",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      9,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-206",
+    "summary": "Progress and resume for long exports",
+    "status": "Done",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      9,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-207",
+    "summary": "Per-document failure report",
+    "status": "Done",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      9,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-208",
+    "summary": "Load test at 10,000 sheets",
+    "status": "Done",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "dev-team",
+      "In Progress"
+     ],
+     [
+      8,
+      "dev-team",
+      "In Review"
+     ],
+     [
+      9,
+      "dev-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-209",
     "summary": "Automated supplier chase emails",
     "status": "In Progress",
     "history": [
@@ -3686,12 +5610,130 @@
      ]
     ],
     "comments": [
-     "week 11: merged: evidence now $360,150\nWeekly reminders to suppliers with overdue sheets; flagged cases queue for compliance review.\n\n*Why*\n- Salesforce: lost OPP008 (No supplier automation)\n- Salesforce: lost OPP011 (No supplier automation)\n- Salesforce: lost OPP015 (No supplier automation)\n- Salesforce: lost OPP023 (No supplier automation)\n- Salesforce: lost OPP029 (No supplier automation)\n- Salesforce: lost OPP035 (No supplier automation)\n\n*Bucket*: New revenue\n*Code*: src/suppliers/requests.py\n*Build*: $16,000  *Upkeep*: $15,680/yr  *Human role*: Compliance ops reviews flagged emails, ~4 hrs/week\n*Customers behind it*: 6 accounts  *At stake*: $360,150  *Win-back*: $108,045  *Payback*: 3.5 months\n\n*Draft change*\n{code}\n+ @weekly\n+ def chase_overdue():\n+     for req in overdue(days=14):\n+         queue_for_review(req) if req.flagged else send_reminder(req.supplier)\n{code}",
-     "week 11, roadmap-bot: merged"
+     "Week 8 (26 Oct 2026): Parked by product lead: 3 accounts and $161,716 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join.",
+     "Week 11 (16 Nov 2026): Re-opened with more evidence. Evidence grew since Week 8 (26 Oct 2026): $161,716 to $360,150 at stake, 3 to 6 accounts.\nNew evidence:\n- Salesforce: lost OPP011, SMB Customer 098, $12,216 (No supplier automation)\n- Salesforce: lost OPP023, Greystone Adhesives, $173,736 (No supplier automation)\n- Salesforce: lost OPP035, SMB Customer 125, $12,482 (No supplier automation)",
+     "Week 11 (16 Nov 2026): Approved by product lead: $360,150 at stake across 6 accounts, payback 3.5 months.",
+     "Week 11 (16 Nov 2026): 5 stories created: SW-210, SW-211, SW-212, SW-213, SW-214",
+     "Week 12 (23 Nov 2026): Build started by product engineering."
     ]
    },
    {
-    "key": "SW-205",
+    "key": "SW-210",
+    "summary": "Supplier contacts and request queue",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-211",
+    "summary": "Request emails and sending service",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-212",
+    "summary": "Overdue reminders and escalation rules",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-213",
+    "summary": "Compliance review queue for flagged requests",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-214",
+    "summary": "Intake: attach returned SDS to the library",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "product-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "dev-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-215",
     "summary": "Replace the SDS PDF parser and its vulnerable library",
     "status": "Done",
     "history": [
@@ -3722,12 +5764,114 @@
      ]
     ],
     "comments": [
-     "week 6, platform-team: Design implemented; PR opened",
-     "week 7, platform-team: Deployed, release 2026.7"
+     "Week 1 (7 Sep 2026): Approved by engineering lead: risk 6; 8 weeks fits the reserved platform budget (8 of 28.8 weeks committed).",
+     "Week 1 (7 Sep 2026): 3 stories created: SW-216, SW-217, SW-218",
+     "Week 2 (14 Sep 2026): Build started by the platform team.",
+     "Week 6 (12 Oct 2026): Design implemented; pull request opened for review.",
+     "Week 7 (19 Oct 2026): Deployed to production in release 2026.7."
     ]
    },
    {
-    "key": "SW-206",
+    "key": "SW-216",
+    "summary": "Parser interface and new library behind a flag",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      2,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      6,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      7,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-217",
+    "summary": "Side-by-side comparison on every upload for a month",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      2,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      6,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      7,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-218",
+    "summary": "Cut over and retire pdfminer-2019",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      2,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      6,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      7,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-219",
     "summary": "Upgrade from Python 3.8, past end of life",
     "status": "Done",
     "history": [
@@ -3758,12 +5902,114 @@
      ]
     ],
     "comments": [
-     "week 10, platform-team: Design implemented; PR opened",
-     "week 11, platform-team: Deployed, release 2026.11"
+     "Week 1 (7 Sep 2026): Approved by engineering lead: risk 3; 5 weeks fits the reserved platform budget (13 of 28.8 weeks committed).",
+     "Week 1 (7 Sep 2026): 3 stories created: SW-220, SW-221, SW-222",
+     "Week 7 (19 Oct 2026): Build started by the platform team.",
+     "Week 10 (9 Nov 2026): Design implemented; pull request opened for review.",
+     "Week 11 (16 Nov 2026): Deployed to production in release 2026.11."
     ]
    },
    {
-    "key": "SW-207",
+    "key": "SW-220",
+    "summary": "CI and test suite on Python 3.12",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      10,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      11,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-221",
+    "summary": "Upgrade blocked dependencies",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      10,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      11,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-222",
+    "summary": "Roll out service by service",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      10,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      11,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-223",
     "summary": "Partition the primary database by tenant",
     "status": "Parked",
     "history": [
@@ -3789,13 +6035,14 @@
      ]
     ],
     "comments": [
-     "week 8: Platform lane, risk score 9. Design proposal:\n*Problem*\n- Incidents: 3 sev-2 outages on the primary database; billing: $2,130 per Enterprise tenant per month and rising\n\n*Options*\nA: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost).\n\n*Recommended migration*\nPartition the largest tables first; move Enterprise tenants in waves with rollback at each wave.\n\n*Effort*: 16 engineer-weeks ($64,000)  *Upkeep*: $9,600/yr  *Owner*: Platform team + DBA\n*Revenue exposed to this risk*: $52,371",
-     "week 8, roadmap-bot: risk grew",
-     "week 8: Escalated to CTO: risk 9 exceeds what the platform budget can absorb this quarter. Phase 1 (read replicas, 4 weeks) filed to cut outage risk now."
+     "Week 7 (19 Oct 2026): Parked by engineering lead: risk 6, but 16 weeks does not fit the reserved platform budget (13 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
+     "Week 8 (26 Oct 2026): Risk grew to 9; returned for a new decision.",
+     "Week 8 (26 Oct 2026): Parked by engineering lead: risk 9, but 16 weeks does not fit the reserved platform budget (23 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
+     "Week 8 (26 Oct 2026): Escalated to CTO: risk 9 is too high to wait, and the full fix does not fit this quarter's platform budget. Phase 1 (read replicas, 4 weeks) filed as a story under this epic to cut outage risk now."
     ]
    },
    {
-    "key": "SW-208",
+    "key": "SW-224",
     "summary": "Phase 1: partition the primary database by tenant (read replicas)",
     "status": "In Progress",
     "history": [
@@ -3815,7 +6062,10 @@
       "In Progress"
      ]
     ],
-    "comments": []
+    "comments": [
+     "Week 8 (26 Oct 2026): Approved by engineering lead: phase 1 of SW-223, 4 weeks.",
+     "Week 11 (16 Nov 2026): Build started by the platform team."
+    ]
    }
   ]
  }

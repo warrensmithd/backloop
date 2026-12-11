@@ -9,7 +9,9 @@ class FakeJira:
     def handle(self, m, path, json=None, **k):
         if m == "POST" and path == "issue":
             self.n += 1; key = f"SW-{self.n}"; f = json["fields"]
-            self.issues[key] = {"summary": f["summary"], "labels": f["labels"], "status": "Proposed"}; return {"key": key}
+            self.issues[key] = {"summary": f["summary"], "labels": f["labels"], "status": "Proposed",
+                                "type": f["issuetype"]["name"], "parent": f.get("parent", {}).get("key"), "priority": f.get("priority", {}).get("name")}
+            return {"key": key}
         if mt := re.fullmatch(r"issue/(SW-\d+)/properties/backloop", path):
             if m == "PUT": self.props[mt[1]] = json; return None
             if mt[1] not in self.props: raise KeyError("404")
@@ -22,7 +24,10 @@ class FakeJira:
         if mt := re.fullmatch(r"issue/(SW-\d+)/comment", path):
             self.comments.setdefault(mt[1], []).append(json); return None
         if (mt := re.fullmatch(r"issue/(SW-\d+)", path)) and m == "PUT":
-            self.issues[mt[1]]["description"] = json["fields"]["description"]; self.desc_updates = getattr(self, "desc_updates", 0) + 1; return None
+            fl = json["fields"]
+            if "description" in fl: self.issues[mt[1]]["description"] = fl["description"]; self.desc_updates = getattr(self, "desc_updates", 0) + 1
+            if "priority" in fl: self.issues[mt[1]]["priority"] = fl["priority"]["name"]
+            return None
         if path == "search/jql":
             lab = re.search(r'labels = "([^"]+)"', json["jql"])[1]
             return {"issues": [{"key": k, "fields": {"summary": v["summary"], "labels": v["labels"], "status": {"name": v["status"]}}}
@@ -37,3 +42,7 @@ def test_engine_runs_through_real_adapter():
     s2, r2, M, log2 = engine.run(True); engine.run_platform(M, log2, True)
     mock = sorted((i["summary"], i["status"]) for i in M.issues.values())
     assert real == mock and fake.comments and getattr(fake, 'desc_updates', 0) > 0
+    epics = {k for k, v in fake.issues.items() if v["type"] == "Epic"}
+    kids = [v for v in fake.issues.values() if v["parent"]]
+    assert epics and kids and all(v["parent"] in epics for v in kids)
+    assert {"High", "Low", "Medium"} <= {v["priority"] for v in fake.issues.values()}

@@ -7,6 +7,7 @@ RATE, WIN = 4000, 0.30   # loaded $ per engineer-week; win-back rate on lost rev
 load = lambda n: list(csv.DictReader(open(D / f"{n}.csv")))
 pendo, sf, acc = load("pendo_usage"), load("salesforce_opps"), load("accounts")
 tier = {a["account_id"]: a["tier"] for a in acc}
+name = {a["account_id"]: a["name"] for a in acc}
 for i, o in enumerate(sf): o["week"] = i % 12
 weeks = sorted({p["week"] for p in pendo})
 
@@ -51,13 +52,12 @@ def proposals(w, rnd):
         if len(breadth.get(o["loss_reason"], ())) < MIN_ACCOUNTS: continue
         if o["week"] <= w and o["stage"] == "Closed Lost" and o["loss_reason"] not in ("Price", "Budget freeze", "Chose competitor"):
             SRC.setdefault(o["loss_reason"], generic(o["loss_reason"]))
-            add(SRC[o["loss_reason"]], f"Salesforce: lost {o['opp_id']} ({o['loss_reason']})", int(o["amount"]), o["account_id"])
-    if "Chunked bulk export for large libraries" in P:
+            add(SRC[o["loss_reason"]], f"Salesforce: lost {o['opp_id']}, {name[o['account_id']]}, ${int(o['amount']):,} ({o['loss_reason']})", int(o["amount"]), o["account_id"])
+    if "Chunked bulk export for large libraries" in P:          # Enterprise renewals at risk, each named with its value
         for o in sf:
-            if o["week"] <= w and o["renewal_risk"] == "True" and o["tier"] == "Enterprise": P["Chunked bulk export for large libraries"]["accts"].add(o["account_id"])
-        P["Chunked bulk export for large libraries"]["n_accounts"] = len(P["Chunked bulk export for large libraries"]["accts"])
-        P["Chunked bulk export for large libraries"]["usd"] += sum(int(o["amount"]) for o in sf
-            if o["week"] <= w and o["renewal_risk"] == "True" and o["tier"] == "Enterprise")
+            if o["week"] <= w and o["renewal_risk"] == "True" and o["tier"] == "Enterprise":
+                add("Chunked bulk export for large libraries",
+                    f"Salesforce: renewal at risk {o['opp_id']}, {name[o['account_id']]}, ${int(o['amount']):,}", int(o["amount"]), o["account_id"])
     if rnd[w][0] < .5: add("Refactor export job queue", "Jira: export times out over 2,000 sheets")
     if rnd[w][1] < .6: add("Theme switcher", "Pendo: dashboard sessions up 4%")
     return list(P.values())
@@ -67,7 +67,7 @@ def cost(p):
     b, path, ew, up, hum, role = CAT[p["title"]]
     if b == "Metric only" and p["usd"] > 0: b = "New revenue"
     build = ew * RATE; upkeep = round(build * up) + hum; value = p["usd"] * WIN
-    return dict(bucket=b, path=path, build=build, upkeep=upkeep, human=role, value=value,
+    return dict(bucket=b, path=path, weeks=ew, build=build, upkeep=upkeep, human=role, value=value,
                 payback_months=round((build + upkeep) / value * 12, 1) if value else None)
 
 SYN = {"chase": "reminder", "nudge": "reminder", "follow": "reminder", "remind": "reminder", "vendor": "supplier",
@@ -98,20 +98,79 @@ def simulated_approver(p):
     if p["bucket"] == "Tech debt": return "parked"
     return "rejected" if p["usd"] < 100000 else "parked"
 
-from jira import MockJira
+from jira import MockJira, when
+EPIC_WEEKS = 4      # work this size or larger is an epic with stories, not one story
 from model import get_model, guard
 from arch import platform_proposals, design_doc, engineering_lead
+
+ASSUME = (f"*Assumptions*: ${RATE:,} per engineer-week, loaded. {WIN:.0%} of lost or at-risk revenue won back. "
+          "Payback = (build + first-year upkeep) / win-back. Revenue counts only after release.")
+
+def stories_block(p):
+    s = p.get("stories") or []
+    if not s: return ""
+    total = sum(x["weeks"] for x in s); est = p.get("weeks", 0)
+    lines = "\n".join(f"- {x['title']} ({x['weeks']:g} wks)" for x in s)
+    check = (f"*Estimate check*: the stories add to {total:g} weeks against the {est:g}-week estimate. "
+             + ("Re-estimate before approving." if est and abs(total - est) / est > .25 else "Within 25%."))
+    return f"\n\n*Planned stories*\n{lines}\n{check}"
 
 def describe(p):
     ev = "\n".join(f"- {e}" for e in dict.fromkeys(p["evidence"]))
     pb = f"{p['payback_months']} months" if p["payback_months"] else "no revenue case"
+    n = p.get("n_accounts", 0)
     return (f"{p.get('spec', '')}\n\n*Why*\n{ev}\n\n*Bucket*: {p['bucket']}\n*Code*: {p['path']}\n"
-            f"*Build*: ${p['build']:,}  *Upkeep*: ${p['upkeep']:,}/yr  *Human role*: {p['human']}\n"
-            f"*Customers behind it*: {p.get('n_accounts', 0)} accounts  *At stake*: ${p['usd']:,}  *Win-back*: ${p['value']:,.0f}  *Payback*: {pb}\n\n*Draft change*\n{{code}}\n{p.get('diff', '')}\n{{code}}")
+            f"*Build*: ${p['build']:,} ({p.get('weeks', 0):g} engineer-weeks)  *Upkeep*: ${p['upkeep']:,}/yr  *Human role*: {p['human']}\n"
+            f"*Customers behind it*: {n} {'account' if n == 1 else 'accounts'}  *At stake*: ${p['usd']:,}  *Win-back*: ${p['value']:,.0f}  *Payback*: {pb}"
+            + stories_block(p) + f"\n{ASSUME}\n\n*Draft change*\n{{code}}\n{p.get('diff', '') or 'No code change drafted.'}\n{{code}}")
+
+def priority(p):
+    if p.get("lane") == "Platform": return "High" if p.get("risk", 0) >= 6 else "Medium"
+    if p["bucket"] == "Metric only": return "Low"
+    return "High" if p["payback_months"] and p["payback_months"] < 3 else "Medium"
+
+def reason(p, d):
+    """The decision note written on the ticket: who decided, what, and on which numbers."""
+    n, usd = p.get("n_accounts", 0), p["usd"]
+    pb = f"payback {p['payback_months']} months" if p["payback_months"] else "no revenue case"
+    if d == "approved": return f"Approved by product lead: ${usd:,} at stake across {n} accounts, {pb}."
+    if p["bucket"] == "Metric only": return "Rejected by product lead: metric only, no customer or revenue case."
+    if p["bucket"] == "Tech debt": return "Parked by product lead: tech debt with no customer case yet; waits for capacity or platform review."
+    if d == "parked": return (f"Parked by product lead: {n} accounts and ${usd:,} at stake, below the approval bar "
+                              "($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join.")
+    return f"Rejected by product lead: ${usd:,} across {n} accounts is below the bar. Returns only if the evidence grows materially."
+
+def delta(p, last):
+    new = [x for x in dict.fromkeys(p["evidence"]) if x not in set(last.get("ev", []))]
+    head = (f"Evidence grew since {when(last['week'])}: ${last['usd']:,} to ${p['usd']:,} at stake, "
+            f"{last['accts']} to {p.get('n_accounts', 0)} accounts.") if last.get("week") else f"Evidence now ${p['usd']:,} at stake."
+    return head + ("\nNew evidence:\n" + "\n".join(f"- {x}" for x in new) if new else "")
+
+def spawn_stories(J, key, p, wk, by):
+    """On approval, an epic gets its stories as child tickets, ready to build."""
+    if J.get_fields(key).get("type") != "Epic" or J.get_fields(key).get("children"): return
+    kids = []
+    for i, s in enumerate(p.get("stories") or []):
+        c = J.create(s["title"], f"Part of {key}: {p['title']}.\n\n*Estimate*: {s['weeks']:g} engineer-weeks",
+                     ["ai-proposed-child", p["bucket"].lower().replace(" ", "-")],
+                     {"code_path": f"{p['path']}#story-{i + 1}", "usd_at_decision": 0, "weeks": s["weeks"], "epic": key},
+                     wk, issuetype="Story", parent=key, priority=priority(p))
+        J.transition(c, "Approved", wk, by=by); kids.append(c)
+    J.set_fields(key, children=kids)
+    if kids: J.comment(key, f"{len(kids)} stories created: " + ", ".join(kids), wk)
+
+def move(J, key, to, wk, by, note=""):
+    """Move a ticket and, if it is an epic, its stories with it."""
+    J.transition(key, to, wk, by=by, note=note)
+    for c in J.get_fields(key).get("children", []):
+        if J.status(c) != to and to in ("In Progress", "In Review", "Done"):
+            try: J.transition(c, to, wk, by=by)
+            except ValueError: pass
 
 def register(J):
     """The register is Jira: every ai-proposed ticket, its last decision and the money at that decision."""
     return [dict(title=i["summary"], path=i["fields"]["code_path"], usd=i["fields"]["usd_at_decision"], accts=i["fields"].get("accounts_at_decision", 0), lane=i["fields"].get("lane", "Product"),
+                 ev=i["fields"].get("evidence_at_decision", []), week=i["fields"].get("week_at_decision"),
                  status={"Done": "shipped", "In Progress": "approved", "In Review": "approved"}.get(i["status"], i["status"].lower()),
                  key=i["key"]) for i in J.search()]
 
@@ -123,16 +182,18 @@ def run(use_register, seed=7, jira=None):
         for key in list(build_queue):            # approved work moves through Jira to production
             st = J.status(key)
             nxt = {"Approved": "In Progress", "In Progress": "In Review", "In Review": "Done"}[st]
-            note = {"In Review": "PR opened", "Done": "Deployed to production, release 2026.%d" % wk}.get(nxt, "")
-            J.transition(key, nxt, wk, by="dev-team", note=note)
+            note = {"In Progress": "Build started by product engineering.", "In Review": "Code complete; pull request opened for review.",
+                    "Done": f"Deployed to production in release 2026.{wk}. Revenue is measured from here."}[nxt]
+            move(J, key, nxt, wk, by="dev-team", note=note)
             if nxt == "Done": build_queue.remove(key)
         R = register(J); wl = {"week": wk, "shown": [], "filtered": [], "blocked": []}; log.append(wl)
         for p in proposals(w, rnd):
             p.update(cost(p))
-            d = M.draft(p["path"], list(dict.fromkeys(p["evidence"])), bucket=p["bucket"])
+            d = M.draft(p["path"], list(dict.fromkeys(p["evidence"])), bucket=p["bucket"],
+                        want_stories=p["weeks"] >= EPIC_WEEKS, version=p.get("n_accounts", 0))
             g = guard(p["path"], d)
             if g != "ok": blocked += 1; wl["blocked"].append({"path": p["path"], "why": g}); continue
-            p["title"], p["spec"], p["diff"] = d["title"], d["spec"], d["diff"]
+            p["title"], p["spec"], p["diff"], p["stories"] = d["title"], d["spec"], d["diff"], d.get("stories", [])
             v = check(p, R) if use_register else "new"
             if v == "suppressed":
                 last = [r for r in R if r["path"] == p["path"] or same_title(r["title"], p["title"])][-1]
@@ -141,18 +202,23 @@ def run(use_register, seed=7, jira=None):
             shown += 1; rep += p["title"] in seen; seen.add(p["title"])
             prior = [r for r in R if r["path"] == p["path"] or same_title(r["title"], p["title"])] if use_register else []
             if prior and v in ("merged", "resurfaced"):   # reopen the same ticket, don't file a duplicate
-                key = prior[-1]["key"]; J.set_fields(key, usd_at_decision=p["usd"], accounts_at_decision=p.get("n_accounts", 0))
-                J.comment(key, f"{v}: evidence now ${p['usd']:,}\n" + describe(p), wk)
+                key = prior[-1]["key"]
                 J.update_description(key, describe(p))   # the ticket always shows the latest case
-                if J.status(key) != "Proposed": J.transition(key, "Proposed", wk, note=v)
+                J.set_priority(key, priority(p))
+                if J.status(key) != "Proposed":
+                    J.transition(key, "Proposed", wk, by="roadmap-bot",
+                                 note=("Returned for a new decision. " if v == "resurfaced" else "Re-opened with more evidence. ") + delta(p, prior[-1]))
             else:
                 key = J.create(p["title"], describe(p), ["ai-proposed", p["bucket"].lower().replace(" ", "-")],
-                               {"code_path": p["path"], "usd_at_decision": p["usd"], "accounts_at_decision": p.get("n_accounts", 0), "build": p["build"], "upkeep": p["upkeep"]}, wk)
+                               {"code_path": p["path"], "usd_at_decision": p["usd"], "build": p["build"], "upkeep": p["upkeep"], "weeks": p["weeks"]}, wk,
+                               issuetype="Epic" if p["weeks"] >= EPIC_WEEKS else "Story", priority=priority(p))
             d = simulated_approver(p)
             wl["shown"].append({k: p[k] for k in ("title", "bucket", "path", "spec", "diff", "build", "upkeep", "human", "usd", "value", "payback_months")} | {"n_accounts": p.get("n_accounts", 0)}
                                | {"evidence": list(dict.fromkeys(p["evidence"])), "verdict": v, "key": key, "decision": d})
-            J.transition(key, d.capitalize(), wk, by="product-lead")
-            if d == "approved": build_queue.append(key)
+            J.transition(key, d.capitalize(), wk, by="product-lead", note=reason(p, d))
+            J.set_fields(key, usd_at_decision=p["usd"], accounts_at_decision=p.get("n_accounts", 0),
+                         evidence_at_decision=list(dict.fromkeys(p["evidence"])), week_at_decision=wk)
+            if d == "approved": spawn_stories(J, key, p, wk, by="product-lead"); build_queue.append(key)
     return shown, rep, J, log
 
 def run_platform(J, log, use_register=True):
@@ -168,12 +234,12 @@ def run_platform(J, log, use_register=True):
         if active:
             active["left"] -= 1
             if active["left"] == 0 and J.status(active["key"]) == "In Progress":
-                J.transition(active["key"], "In Review", wk, by="platform-team", note="Design implemented; PR opened"); active["left"] = 1
+                move(J, active["key"], "In Review", wk, by="platform-team", note="Design implemented; pull request opened for review."); active["left"] = 1
             elif active["left"] == 0:
-                J.transition(active["key"], "Done", wk, by="platform-team", note=f"Deployed, release 2026.{wk}"); active = None
+                move(J, active["key"], "Done", wk, by="platform-team", note=f"Deployed to production in release 2026.{wk}."); active = None
         if not active and queue:
             active = queue.pop(0); active["left"] = math.ceil(active["weeks"] / crew)
-            J.transition(active["key"], "In Progress", wk, by="platform-team")
+            move(J, active["key"], "In Progress", wk, by="platform-team", note="Build started by the platform team.")
         # 2. new proposals, highest risk first
         R = register(J)
         for p in sorted(platform_proposals(wk, sf, tier), key=lambda x: -x["risk"]):
@@ -186,32 +252,45 @@ def run_platform(J, log, use_register=True):
                 key = last["key"]
                 if last["lane"] == "Platform" and p["risk"] <= J.get_fields(key).get("risk", 0):
                     wl["filtered"].append({"title": p["title"], "why": f"parked as {key}; risk unchanged"}); continue
-                J.comment(key, f"Platform lane, risk score {p['risk']}. Design proposal:\n" + design_doc(p), wk)
                 J.update_description(key, design_doc(p))
                 J.set_fields(key, lane="Platform", weeks=p["weeks"], risk=p["risk"])
                 verdict = f"upgraded {key}" if last["lane"] != "Platform" else "risk grew"
-                J.transition(key, "Proposed", wk, note=verdict)
+                J.transition(key, "Proposed", wk, by="roadmap-bot",
+                             note=(f"Upgraded by the platform lane: the same code needs an architectural fix (risk {p['risk']}). "
+                                   "The description now holds the design proposal." if verdict.startswith("upgraded")
+                                   else f"Risk grew to {p['risk']}; returned for a new decision."))
             else:
                 key = J.create(p["title"], design_doc(p), ["ai-proposed", "platform", "design-proposal"],
                                {"code_path": p["path"], "usd_at_decision": p["usd"], "build": p["build"], "upkeep": p["upkeep"],
-                                "lane": "Platform", "weeks": p["weeks"], "risk": p["risk"]}, wk)
+                                "lane": "Platform", "weeks": p["weeks"], "risk": p["risk"]}, wk,
+                               issuetype="Epic" if p["weeks"] >= EPIC_WEEKS else "Story", priority=priority(dict(p, lane="Platform")))
                 verdict = "new"
             d, bump = engineering_lead(p, committed, queue)
             for q in bump:
                 queue.remove(q); committed -= q["weeks"]
-                J.transition(q["key"], "Parked", wk, by="engineering-lead", note=f"Bumped for {key} (risk {p['risk']} vs {q['risk']})")
+                J.transition(q["key"], "Parked", wk, by="engineering-lead",
+                             note=f"Parked by engineering lead: bumped for {key}, which carries more risk ({p['risk']} against {q['risk']}).")
                 bumped.append((wk, q["key"], key))
-            J.transition(key, d.capitalize(), wk, by="engineering-lead")
+            J.transition(key, d.capitalize(), wk, by="engineering-lead",
+                         note=(f"Approved by engineering lead: risk {p['risk']}; {p['weeks']} weeks fits the reserved platform budget "
+                               f"({committed + p['weeks']:g} of {BUDGET:g} weeks committed)." if d == "approved" else
+                               f"Parked by engineering lead: risk {p['risk']}, but {p['weeks']} weeks does not fit the reserved platform budget "
+                               f"({committed:g} of {BUDGET:g} weeks committed) and nothing lower-risk can be bumped."))
+            if d == "approved": spawn_stories(J, key, dict(p, bucket="Platform risk"), wk, by="engineering-lead")
             if d == "parked" and p["risk"] >= 9 and not J.get_fields(key).get("escalated"):
                 # too big for the lane and too risky to wait: phase 1 now, the full fix escalated past the lane budget
                 J.set_fields(key, escalated=True)
-                J.comment(key, f"Escalated to CTO: risk {p['risk']} exceeds what the platform budget can absorb this quarter. "
-                               f"Phase 1 (read replicas, 4 weeks) filed to cut outage risk now.", wk)
-                ph = J.create(f"Phase 1: {p['title'].lower()} (read replicas)", "Interim step from the parent design: read replicas to take load off the primary.\n" + design_doc(p),
+                J.comment(key, f"Escalated to CTO: risk {p['risk']} is too high to wait, and the full fix does not fit this quarter's "
+                               "platform budget. Phase 1 (read replicas, 4 weeks) filed as a story under this epic to cut outage risk now.", wk)
+                ph = J.create(f"Phase 1: {p['title'].lower()} (read replicas)",
+                              f"Interim step from {key}: read replicas to take load off the primary database while the CTO decides on the full partition.\n\n"
+                              f"*Estimate*: 4 engineer-weeks ($16,000)\n*Risk addressed*: {p['evidence'][0]}",
                               ["ai-proposed", "platform", "phase-1"], {"code_path": p["path"] + "#phase1", "usd_at_decision": p["usd"], "build": 4 * 4000,
-                              "upkeep": 1600, "lane": "Platform", "weeks": 4, "risk": p["risk"], "parent": key}, wk)
+                              "upkeep": 1600, "lane": "Platform", "weeks": 4, "risk": p["risk"], "parent": key}, wk,
+                              issuetype="Story", parent=key if J.get_fields(key).get("type") == "Epic" else None, priority="High")
                 d1, b1 = engineering_lead(dict(p, weeks=4), committed, queue)
-                J.transition(ph, d1.capitalize(), wk, by="engineering-lead")
+                J.transition(ph, d1.capitalize(), wk, by="engineering-lead",
+                             note=f"{'Approved' if d1 == 'approved' else 'Parked'} by engineering lead: phase 1 of {key}, 4 weeks.")
                 if d1 == "approved": committed += 4; queue.insert(0, dict(key=ph, weeks=4, risk=p["risk"]))
                 wl["platform"].append({"key": ph, "title": f"Phase 1 of {key}", "verdict": "phase split", "decision": d1, "risk": p["risk"], "weeks": 4,
                                        "build": 16000, "usd": p["usd"], "evidence": p["evidence"], "options": "", "migration": "", "bumped": []})

@@ -2,6 +2,9 @@
 (create issue, transition, comment, search). A RealJira class would make the same calls over HTTP."""
 import json, re, datetime as dt
 from pathlib import Path
+START = dt.date(2026, 9, 7)      # week 1 of the simulated quarter
+def when(week): return f"Week {week} ({(START + dt.timedelta(weeks=week - 1)).strftime('%-d %b %Y')})"
+
 FLOW = {"Proposed": ["Approved", "Rejected", "Parked"], "Parked": ["Approved", "Rejected", "Proposed"],
         "Rejected": ["Proposed"], "Approved": ["In Progress", "Parked"], "In Progress": ["In Review"], "In Review": ["Done", "In Progress"], "Done": []}
 
@@ -10,20 +13,22 @@ class MockJira:
         self.path, self.project, self.n = Path(path), project, start
         self.issues = {} if reset or not self.path.exists() else json.loads(self.path.read_text())
     def _save(self): self.path.write_text(json.dumps(self.issues, indent=1))
-    def create(self, summary, description, labels, fields, week):
+    def create(self, summary, description, labels, fields, week, issuetype="Story", parent=None, priority="Medium"):
         self.n += 1; key = f"{self.project}-{self.n}"
-        self.issues[key] = dict(key=key, summary=summary, description=description, labels=labels, fields=fields,
+        self.issues[key] = dict(key=key, summary=summary, description=description, labels=labels, fields={**fields, "type": issuetype, "stage": "Proposed"},
+                                type=issuetype, parent=parent, priority=priority,
                                 status="Proposed", reporter="roadmap-bot", history=[(week, "created", "Proposed")], comments=[])
         self._save(); return key
+    def set_priority(self, key, name): self.issues[key]["priority"] = name; self._save()
     def transition(self, key, to, week, by="roadmap-bot", note=""):
         i = self.issues[key]
         if to not in FLOW[i["status"]]: raise ValueError(f"{key}: {i['status']} -> {to} not allowed")
-        i["history"].append((week, by, to)); i["status"] = to
-        if note: i["comments"].append(f"week {week}, {by}: {note}")
+        i["history"].append((week, by, to)); i["status"] = to; i["fields"]["stage"] = to
+        if note: i["comments"].append(f"{when(week)}: {note}")
         self._save()
     def set_fields(self, key, **f): self.issues[key]["fields"].update(f); self._save()
     def update_description(self, key, text): self.issues[key]["description"] = text; self._save()
-    def comment(self, key, text, week): self.issues[key]["comments"].append(f"week {week}: {text}"); self._save()
+    def comment(self, key, text, week): self.issues[key]["comments"].append(f"{when(week)}: {text}"); self._save()
     def status(self, key): return self.issues[key]["status"]
     def get_fields(self, key): return self.issues[key]["fields"]
     def search(self, label="ai-proposed"): return [i for i in self.issues.values() if label in i["labels"]]
@@ -77,20 +82,34 @@ class RealJira:
         return {"type": "doc", "version": 1, "content": content or [{"type": "paragraph", "content": [{"type": "text", "text": " "}]}]}
     def update_description(self, key, text):
         self._r("PUT", f"issue/{key}", json={"fields": {"description": self._adf(text)}})
-    def create(self, summary, description, labels, fields, week):
-        key = self._r("POST", "issue", json={"fields": {"project": {"key": self.project}, "issuetype": {"name": "Story"},
-              "summary": summary, "description": self._adf(description), "labels": labels}})["key"]
-        self._r("PUT", f"issue/{key}/properties/backloop", json={**fields, "created_week": week})
+    def create(self, summary, description, labels, fields, week, issuetype="Story", parent=None, priority="Medium"):
+        f = {"project": {"key": self.project}, "issuetype": {"name": issuetype}, "summary": summary,
+             "description": self._adf(description), "labels": labels, "priority": {"name": priority}}
+        if parent: f["parent"] = {"key": parent}
+        try: key = self._r("POST", "issue", json={"fields": f})["key"]
+        except Exception:
+            f.pop("priority", None)                      # some projects hide priority; file without it
+            if issuetype == "Epic" and not getattr(self, "_epic_ok", True): f["issuetype"] = {"name": "Story"}
+            key = self._r("POST", "issue", json={"fields": f})["key"]
+        self._r("PUT", f"issue/{key}/properties/backloop", json={**fields, "created_week": week, "type": issuetype, "stage": "Proposed"})
         return key
+    def set_priority(self, key, name):
+        try: self._r("PUT", f"issue/{key}", json={"fields": {"priority": {"name": name}}})
+        except Exception: pass
     def transition(self, key, to, week, by="roadmap-bot", note=""):
         name = self.MAP.get(to, to)
         t = [x for x in self._r("GET", f"issue/{key}/transitions")["transitions"] if x["to"]["name"].lower() == name.lower()]
-        if not t: raise ValueError(f"{key}: no transition to {name}; set RealJira.MAP to your workflow's names")
-        self._r("POST", f"issue/{key}/transitions", json={"transition": {"id": t[0]["id"]}})
-        if note: self.comment(key, f"{by}: {note}", week)
+        props = self.get_fields(key)
+        if t: self._r("POST", f"issue/{key}/transitions", json={"transition": {"id": t[0]["id"]}})
+        elif props.get("type") != "Epic":               # stories must follow the board; epics may have a simpler workflow
+            raise ValueError(f"{key}: no transition to {name}; set RealJira.MAP to your workflow's names")
+        self.set_fields(key, stage=to)                   # the decision is recorded even where Jira's workflow can't show it
+        if note: self.comment(key, note, week)
     def comment(self, key, text, week):
-        self._r("POST", f"issue/{key}/comment", json={"body": self._adf(f"[week {week}] {text}")})
+        self._r("POST", f"issue/{key}/comment", json={"body": self._adf(f"*{when(week)}*\n{text}")})
     def status(self, key):
+        stage = self.get_fields(key).get("stage")
+        if stage: return stage
         name = self._r("GET", f"issue/{key}?fields=status")["fields"]["status"]["name"]
         return {v.lower(): k for k, v in self.MAP.items()}.get(name.lower(), name)
     def get_fields(self, key):
@@ -108,6 +127,6 @@ class RealJira:
                 p = self._r("GET", f"issue/{i['key']}/properties/backloop")["value"]
                 inv = {v: k for k, v in self.MAP.items()}
                 out.append(dict(key=i["key"], summary=i["fields"]["summary"], labels=i["fields"]["labels"],
-                                status=inv.get(i["fields"]["status"]["name"], i["fields"]["status"]["name"]), fields=p))
+                                status=p.get("stage") or inv.get(i["fields"]["status"]["name"], i["fields"]["status"]["name"]), fields=p))
             start = r.get("nextPageToken")
             if not start: return out

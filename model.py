@@ -18,10 +18,24 @@ SCRIPTED = {
  "src/ui/theme.ts": ("Theme switcher", "Add a light and dark theme toggle.", "+ export const themes = ['light', 'dark']"),
 }
 
+# Offline story breakdowns for epics: (title, engineer-weeks). A live model writes its own.
+STORIES = {
+ "src/export/bulk.py": [("Diagnose export failures from logs and Pendo sessions", 1), ("Chunked export job with retries", 2),
+                        ("Progress and resume for long exports", 1.5), ("Per-document failure report", 1), ("Load test at 10,000 sheets", 0.5)],
+ "src/suppliers/requests.py": [("Supplier contacts and request queue", 1), ("Request emails and sending service", 1),
+                               ("Overdue reminders and escalation rules", 1), ("Compliance review queue for flagged requests", 0.5),
+                               ("Intake: attach returned SDS to the library", 1.5)],
+ "src/audit/log.py": [("Capture every field change on a sheet", 2), ("History view per sheet", 2),
+                      ("Approver sign-off record", 2), ("Audit export report", 2)],
+}
+
 class MockModel:
     name = "offline mock"
-    def draft(self, path, evidence, context="", bucket=""):
-        if path in SCRIPTED: return dict(zip(("title", "spec", "diff"), SCRIPTED[path]))
+    def draft(self, path, evidence, context="", bucket="", want_stories=False, version=0):
+        if path in SCRIPTED:
+            d = dict(zip(("title", "spec", "diff"), SCRIPTED[path]))
+            if want_stories: d["stories"] = [{"title": t, "weeks": w} for t, w in STORIES.get(path, [])]
+            return d
         area = path.strip("/").split("/")[-1].replace("_", " ")
         return dict(title=f"Investigate {area}", spec=f"Evidence points at {area}; scope a fix.", diff="")
 
@@ -29,12 +43,13 @@ class ClaudeModel:
     name = "Claude"
     def __init__(self, model=None):
         import anthropic; self.c = anthropic.Anthropic(); self.m = model or os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5"); self.cache = {}
-    def draft(self, path, evidence, context="", bucket=""):
-        if path in self.cache: return self.cache[path]          # one draft per idea, not one per week
-        self.cache[path] = d = self._draft(path, evidence, context, bucket)
-        return d
+    def draft(self, path, evidence, context="", bucket="", want_stories=False, version=0):
+        """One draft per idea, redrafted when its support changes (version = customers behind it)."""
+        k = (path, version)
+        if k not in self.cache: self.cache[k] = self._draft(path, evidence, context, bucket, want_stories)
+        return self.cache[k]
 
-    def _draft(self, path, evidence, context="", bucket=""):
+    def _draft(self, path, evidence, context="", bucket="", want_stories=False):
         kind = (f"\nWork type, set by the roadmap rules and not yours to change: {bucket}. Title it as that kind of work: "
                 "tech debt reads as internal engineering, metric only reads as a cosmetic tweak. "
                 "Do not make it sound bigger than the evidence.") if bucket else ""
@@ -42,7 +57,10 @@ class ClaudeModel:
                   f"Code area: {path}\nCurrent code:\n{context or '(not provided)'}\nEvidence:\n"
                   + "\n".join(f"- {e}" for e in evidence) + kind +
                   "\n\nReturn JSON only: {\"title\": short feature name as a PM would write it, "
-                  "\"spec\": two sentences, \"diff\": a minimal unified diff for that file, under 40 lines}. "
+                  "\"spec\": two or three sentences on the problem and the approach, \"diff\": a minimal unified diff for that file, under 40 lines"
+                  + (", \"stories\": the 3 to 6 stories this work really needs, each {\"title\": short, \"weeks\": engineer-weeks as a number}, "
+                     "covering every moving part (data, workflow, notifications, review, edge cases), not only the code in this file" if want_stories else "")
+                  + "}. Do not quote counts of deals, accounts or dollars in the title or spec: the ticket lists the evidence separately. "
                   "Do not estimate cost, value or priority.")
         try:
             r = self.c.messages.create(model=self.m, max_tokens=4000, messages=[{"role": "user", "content": prompt}])
@@ -51,11 +69,15 @@ class ClaudeModel:
             if not mt: raise ValueError(f"no JSON in reply (stop reason: {r.stop_reason}); starts: {t[:80]!r}")
             d = json.loads(mt.group(0))
             if not all(isinstance(d.get(k), str) for k in ("title", "spec", "diff")): raise ValueError("missing fields")
+            if want_stories:
+                s = d.get("stories")
+                if not isinstance(s, list) or not s: raise ValueError("no story breakdown")
+                d["stories"] = [{"title": str(x["title"])[:120], "weeks": float(x["weeks"])} for x in s[:8]]
             print(f"  drafted by {self.m}: {d['title']}")
             return d
         except Exception as e:                       # one bad reply should not stop a 12-week run
             print(f"  model draft failed for {path}: {type(e).__name__}: {str(e)[:160]}; using the scripted draft")
-            return MockModel().draft(path, evidence, context)
+            return MockModel().draft(path, evidence, context, bucket, want_stories)
 
 def get_model():
     return ClaudeModel() if os.environ.get("MODEL") == "claude" else MockModel()

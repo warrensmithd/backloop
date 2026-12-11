@@ -36,6 +36,10 @@ def check(J):
     p = J._r("GET", f"project/{J.project}"); print(f"Project {p['key']}: {p['name']} ({p.get('style', 'unknown')}-managed)")
     types = J._r("GET", f"project/{J.project}/statuses")
     story = [t for t in types if t["name"] == "Story"]
+    epic = [t for t in types if t["name"] == "Epic"]
+    print("Epics:", "available, statuses " + ", ".join(s["name"] for s in epic[0]["statuses"]) if epic else
+          "not available in this project; large ideas will be filed as stories with their planned stories listed")
+    J._epic_ok = bool(epic)
     if not story: sys.exit("No 'Story' issue type in this project. Use the Scrum template, or add Story under Project settings > Work types.")
     have = {s["name"] for s in story[0]["statuses"]}
     want = {J.MAP.get(n, n) for n in NEEDED}
@@ -61,7 +65,7 @@ def run(J):
     print(f"Open {os.environ['JIRA_URL'].rstrip('/')}/jira/software/projects/{J.project}/issues/?jql=labels%3Dai-proposed")
 
 def reset(J):
-    mine = J.search("ai-proposed") + J.search("kestrel-seed")
+    mine = J.search("ai-proposed-child") + J.search("ai-proposed") + J.search("kestrel-seed")   # stories before their epics
     if input(f"Delete {len(mine)} issues created by backloop in {J.project}? Type yes: ").strip() != "yes": return print("Nothing deleted.")
     for i in mine: J._r("DELETE", f"issue/{i['key']}"); print("deleted", i["key"])
 

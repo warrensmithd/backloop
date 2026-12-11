@@ -34,6 +34,14 @@ It is not recursive self-improvement. The model never changes; it improves the p
 
 Both lanes share one register in Jira. When a platform design touches code that a product ticket already covers, it upgrades that ticket rather than filing a duplicate.
 
+## How work is filed
+
+- Ideas of 4 or more engineer-weeks are **epics**; the model proposes 3 to 6 stories and code checks them against the estimate, flagging a gap over 25%. Stories are created only when the epic is approved, and move with it.
+- Smaller ideas are single stories.
+- Every decision is written on the ticket with who made it and the numbers it rested on; re-opened ideas get a comment showing only what changed.
+- Every dollar at stake has its own evidence line (deal or renewal, account, amount). Each ticket states its assumptions and a simulated date for each week.
+- Priority comes from payback (High under 3 months) or platform risk; metric-only ideas are Low.
+
 ## The split
 
 - **The model** writes the ticket title, a two-sentence spec and a draft code change from evidence that code has already gathered.

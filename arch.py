@@ -14,23 +14,23 @@ def series(metric, target, upto):
 
 # Each design: what triggers it (code decides), and the design text (model's job; scripted offline)
 DESIGNS = [
- dict(title="Move bulk export to an async worker and object storage", path="src/export/bulk.py",
+ dict(title="Move bulk export to an async worker and object storage", stories=[("Worker queue for export jobs", 4), ("Write export files to object storage", 3), ("Dual-write, migrate Enterprise tenants, retire old path", 3)], path="src/export/bulk.py",
       covers=["src/export/queue.py"], weeks=10, upkeep=0.10, owner="Platform team",
       trigger=lambda w: (s := series("p95_latency_ms", "src/export/bulk.py", w)) and s[-1] > 5500,
       why=lambda w: f"Monitoring: export p95 latency {series('p95_latency_ms','src/export/bulk.py',w)[-1]:,.0f} ms and rising every week",
       risk_usd=lambda w: 0, options="A: bigger thread pool (2 wks, buys a quarter). B: worker queue + S3 (10 wks). C: rewrite export as a separate service (20 wks).",
       migration="Dual-write for two weeks behind a flag, move Enterprise tenants first, retire the old path."),
- dict(title="Replace the SDS PDF parser and its vulnerable library", path="src/parsing/sds_pdf.py",
+ dict(title="Replace the SDS PDF parser and its vulnerable library", stories=[("Parser interface and new library behind a flag", 3), ("Side-by-side comparison on every upload for a month", 3), ("Cut over and retire pdfminer-2019", 2)], path="src/parsing/sds_pdf.py",
       covers=["lib/pdfminer-2019"], weeks=8, upkeep=0.10, owner="Platform team",
       trigger=lambda w: True,
       why=lambda w: f"Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate {series('error_rate_pct','src/parsing/sds_pdf.py',w)[-1]}%; git: most-changed file",
       risk_usd=lambda w: 0, options="A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
       migration="Run old and new parsers side by side on every upload for a month and compare outputs before cutting over."),
- dict(title="Upgrade from Python 3.8, past end of life", path="runtime/python3.8", covers=[], weeks=5, upkeep=0.0, owner="Platform team",
+ dict(title="Upgrade from Python 3.8, past end of life", stories=[("CI and test suite on Python 3.12", 1), ("Upgrade blocked dependencies", 2), ("Roll out service by service", 2)], path="runtime/python3.8", covers=[], weeks=5, upkeep=0.0, owner="Platform team",
       trigger=lambda w: True, why=lambda w: "Dependencies: Python 3.8 has been out of support for 14 months",
       risk_usd=lambda w: 0, options="A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
       migration="Upgrade CI first, then services one at a time, oldest dependencies last."),
- dict(title="Partition the primary database by tenant", path="db/primary", covers=[], weeks=16, upkeep=0.15, owner="Platform team + DBA",
+ dict(title="Partition the primary database by tenant", stories=[("Read replicas to take load off the primary (phase 1)", 4), ("Partition the largest tables by tenant", 6), ("Move Enterprise tenants in waves", 4), ("Rollback tooling for each wave", 2)], path="db/primary", covers=[], weeks=16, upkeep=0.15, owner="Platform team + DBA",
       trigger=lambda w: sum(series("sev2_count", "db/primary", w)) >= 2,
       why=lambda w: f"Incidents: {int(sum(series('sev2_count','db/primary',w)))} sev-2 outages on the primary database; billing: ${series('hosting_usd_per_enterprise_tenant','db/primary',w)[-1]:,.0f} per Enterprise tenant per month and rising",
       risk_usd=lambda w: 0, options="A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost).",
@@ -49,14 +49,16 @@ def platform_proposals(w, sf, tiers):
         risk = {"src/export/bulk.py": 4, "src/parsing/sds_pdf.py": 6, "runtime/python3.8": 3}.get(d["path"], 0) + 3 * incidents
         out.append(dict(risk=risk, title=d["title"], path=d["path"], covers=d["covers"], lane="Platform", bucket="Platform risk",
                         evidence=[d["why"](w)], usd=int(exposure), build=build, upkeep=round(build * d["upkeep"]),
-                        weeks=d["weeks"], human=d["owner"], options=d["options"], migration=d["migration"]))
+                        weeks=d["weeks"], human=d["owner"], options=d["options"], migration=d["migration"],
+                        stories=[{"title": t, "weeks": w} for t, w in d["stories"]]))
     return out
 
 def design_doc(p):
     return (f"*Problem*\n" + "\n".join(f"- {e}" for e in p["evidence"]) +
             f"\n\n*Options*\n{p['options']}\n\n*Recommended migration*\n{p['migration']}\n\n"
             f"*Effort*: {p['weeks']} engineer-weeks (${p['build']:,})  *Upkeep*: ${p['upkeep']:,}/yr  *Owner*: {p['human']}\n"
-            f"*Revenue exposed to this risk*: ${p['usd']:,}")
+            f"*Revenue exposed to this risk*: ${p['usd']:,}\n\n*Planned stories*\n" +
+            "\n".join(f"- {s['title']} ({s['weeks']:g} wks)" for s in p.get("stories", [])))
 
 BUDGET = CAPACITY_WEEKS * PLATFORM_SHARE
 def engineering_lead(p, committed, queue):
