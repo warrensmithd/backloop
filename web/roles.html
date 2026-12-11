@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How roles change with the loop</title>
+<meta name="claude:search" content="A role comparison for an AI roadmap loop: product manager, designer, engineer, engineering lead, a new loop owner and the CTO, each with what they did before, what they do with the loop, the gates they own, what they stop doing and the risk if the role is done badly. White table with role colours, like an organisation design slide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14171F;--mut:#4E5666;--line:#E1E4EA;--ppl:#B4500F;--code:#334155;--new:#0F7A4F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F4F5F7;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+h1,h2{font-family:'Space Grotesk',sans-serif;margin:0}
+.wrap{max-width:1500px;margin:0 auto;padding:40px 32px 48px;display:flex;flex-direction:column;gap:20px}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.lede{margin:8px 0 0;color:var(--mut);max-width:980px;font-size:17px}
+.scroll{overflow-x:auto}
+table{width:100%;min-width:1200px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:clip;font-size:14px}
+th,td{border-bottom:1px solid #E9EBF0;padding:13px 14px;text-align:left;vertical-align:top}
+thead th{background:#F8F9FB;font-size:12.5px;font-weight:700;color:var(--mut)}
+tbody tr:last-child>*{border-bottom:none}
+tbody th{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700}
+tbody th small{display:block;font:500 12.5px Inter,sans-serif;color:var(--mut);margin-top:3px}
+td.after{background:#FBFBFD}
+.g{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;font-size:12.5px;font-weight:600;background:#FFF8F2;border:1px solid #F2D3BC;border-radius:999px;padding:2px 9px 2px 3px;white-space:nowrap}
+.g.c{background:#F6F8FA;border-color:#D5DBE3}
+.g b{width:20px;height:20px;border-radius:999px;background:var(--ppl);color:#fff;font-size:11.5px;display:grid;place-items:center}
+.g.c b{background:var(--code)}
+.new{display:inline-block;font:700 11px Inter,sans-serif;color:#fff;background:var(--new);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:3px}
+.risk{color:#8A2A12}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.card h2{font-size:18px}.card p{margin:0}
+.big{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;line-height:1}
+.note{font-size:13px;color:var(--mut);margin:0}
+@media(max-width:900px){.foot{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="cap">
+<header>
+<h1>No role disappears. The work moves.</h1>
+<p class="lede">What each role did before the loop, what it does with it, and which of the nine gates it owns. The time freed from triage and spec writing goes to customers, review and judgment, and one new role keeps the rules honest.</p>
+</header>
+
+<div class="scroll"><table>
+<thead><tr>
+<th style="width:13%">Role</th><th style="width:18%">Before</th><th style="width:25%">With the loop</th><th style="width:13%">Gates owned</th><th style="width:14%">Stops doing</th><th style="width:17%">Risk if done badly</th>
+</tr></thead>
+<tbody>
+<tr><th>Product manager<small>Owns value and viability</small></th>
+<td>Pulls usage reports, mines lost-deal notes, de-duplicates requests, writes specs, argues priority.</td>
+<td class="after">Owns the evidence and the assumptions behind every ticket: the win-back rate, the approval bar, the buckets. Approves, parks or rejects with a written reason. Runs the outcome review against the forecast. Spends the freed time with customers.</td>
+<td><span class="g"><b>5</b>Approval</span><span class="g"><b>9</b>Outcome review</span></td>
+<td>First-pass triage and spec writing. In the run, the register absorbed 57 re-detections of ideas already decided.</td>
+<td class="risk">Becomes a rubber stamp for the model's drafts; approves on the dollar figure without reading the evidence.</td></tr>
+
+<tr><th>Designer<small>Owns usability</small></th>
+<td>Brought in after the spec to make it usable; mockups for a decided feature.</td>
+<td class="after">Runs the discovery gate on every product epic before a story exists: tests the riskiest assumption with the customers behind it, against a pass mark set in advance. Can change scope, as when an upload link replaced email replies.</td>
+<td><span class="g"><b>6</b>Discovery</span></td>
+<td>Polishing solutions nobody tested.</td>
+<td class="risk">Two weeks becomes theatre: tests only the model's solution and never an alternative.</td></tr>
+
+<tr><th>Engineer<small>Builds and reviews</small></th>
+<td>Estimates tickets written by someone else; implements specs.</td>
+<td class="after">Corrects the model's story breakdown, builds from the stories, reviews every change. The model's code is a sketch that says what it could not see, never merged as written.</td>
+<td><span class="g"><b>7</b>Code review</span></td>
+<td>Writing the first draft of routine scaffolding.</td>
+<td class="risk">Approves AI sketches without reading them; loses the context that writing the first draft used to give.</td></tr>
+
+<tr><th>Engineering lead<small>Owns feasibility</small></th>
+<td>Fights for time for tech debt and upgrades against the feature roadmap.</td>
+<td class="after">Runs a platform lane fed by its own signals (incidents, CVEs, hosting cost) with 30% of capacity reserved. Bumps, splits and escalates. Owns the release flag and the settling window.</td>
+<td><span class="g"><b>5</b>Platform approval</span><span class="g"><b>8</b>Flag and settle</span></td>
+<td>Making the case for platform work from scratch every quarter.</td>
+<td class="risk">Treats the 30% as a ceiling, and the next outage waits in the queue.</td></tr>
+
+<tr><th>Loop owner<span class="new">New</span><small>Owns the rules</small></th>
+<td>Did not exist.</td>
+<td class="after">Maintains the thresholds (three accounts, the 25% estimate check), the protected areas, the register, the model's instructions and fallbacks, the data feeds and the cost of running it. Checks that every ticket says who wrote it. Often product operations or a staff engineer.</td>
+<td><span class="g c"><b>1</b>Evidence</span><span class="g c"><b>2</b>Register</span><span class="g c"><b>3</b>Protected</span><span class="g c"><b>4</b>Estimate</span></td>
+<td>Not applicable.</td>
+<td class="risk">Becomes a hidden decision-maker. Rule changes need the same review as code changes.</td></tr>
+
+<tr><th>CTO and executives<small>Own strategy</small></th>
+<td>Approve a quarterly roadmap; hear about problems late.</td>
+<td class="after">Take escalations too big for a team's budget, like the database partition. Write strategy into the approval bar. Read the dashboard, and ask for the outcome reviews behind it.</td>
+<td><span class="g"><b>5</b>Escalations</span></td>
+<td>Approving feature lists.</td>
+<td class="risk">Treat forecasts on the dashboard as results before a single outcome review is in.</td></tr>
+</tbody>
+</table></div>
+
+<section class="foot">
+<div class="card"><h2>Where the hours go</h2><p>Out of triage, de-duplication, first-draft specs and scaffolding. Into customer time in discovery, review of evidence and code, and outcome reviews nobody had time for before.</p></div>
+<div class="card"><h2>Who owns the gates</h2><p><span class="big">5 of 9</span></p><p>gates are held by named people. The other four are code, and the loop owner answers for how they are set.</p></div>
+<div class="card"><h2>What this is not</h2><p>A plan to cut the product team. Cagan's split still holds: product owns value and viability, design owns usability, engineering owns feasibility. The loop changes how each gets its evidence.</p></div>
+</section>
+<p class="note">From a 12-week prototype run on a fictional company, Kestrel Compliance. Role changes describe the operating design, not a measured study.</p>
+</div>
+</body>
+</html>
