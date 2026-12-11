@@ -46,6 +46,8 @@ def check(J):
     want = {J.MAP.get(n, n) for n in NEEDED}
     gaps = sorted(want - have, key=str.lower)
     print("Story statuses:", ", ".join(sorted(have)))
+    if "Discovery" not in have | {s["name"] for s in (epic[0]["statuses"] if epic else [])}:
+        print("Tip: add a Discovery column to the board so epics show the discovery gate; decisions are recorded on the ticket either way.")
     print("All needed statuses present." if not gaps else "Missing statuses: " + ", ".join(gaps) + "\nAdd them as board columns, or map your names in RealJira.MAP in jira.py.")
     return not gaps
 

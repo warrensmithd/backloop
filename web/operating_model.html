@@ -31,6 +31,7 @@ h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
 .gate div strong{display:block;font-size:14px;color:var(--ink)}
 .arrow{position:absolute;top:50%;right:-28px;width:22px;height:2px;background:#9AA3B2}
 .arrow::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:8px solid #9AA3B2;border-right:0}
+.flow5{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 34px}
 .down{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;font-weight:600;margin:-4px 0}
 .down::before,.down::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,#9AA3B2 0 6px,transparent 6px 12px)}
 .loop{grid-column:1/-1;border:2px dashed #9AA3B2;border-radius:14px;padding:10px 16px;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center;justify-content:center;background:#fff}
@@ -49,15 +50,15 @@ h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
 .quote{border-left:3px solid var(--model);background:var(--modelbg);border-radius:0 10px 10px 0;padding:8px 10px;font-size:13.5px}
 .quote cite{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:4px}
 .ex{font-size:13px;background:#F6F8FA;border-radius:8px;padding:7px 9px;color:var(--ink)}
-@media(max-width:1000px){.flow{grid-template-columns:1fr 1fr}.arrow{display:none}.bottom{grid-template-columns:1fr}.cad{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.flow{grid-template-columns:1fr}h1{font-size:32px}}
+@media(max-width:1000px){.flow,.flow5{grid-template-columns:1fr 1fr}.arrow{display:none}.bottom{grid-template-columns:1fr}.cad{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.flow,.flow5{grid-template-columns:1fr}h1{font-size:32px}}
 </style>
 </head>
 <body>
 <div class="wrap" id="cap">
 <header>
 <h1>The model drafts. Code checks. People decide.</h1>
-<p class="lede">How the backloop roadmap loop runs, from signal to outcome review. Eight numbered gates stand between a model's draft and a customer, and four of them are people.</p>
+<p class="lede">How the backloop roadmap loop runs, from signal to outcome review. Nine numbered gates stand between a model's draft and a customer, and five of them are people.</p>
 </header>
 <div class="key"><span><i style="background:var(--model)"></i>Model: writes words and sketches</span><span><i style="background:var(--code)"></i>Code: rules, numbers and checks</span><span><i style="background:var(--ppl)"></i>People: decisions and sign-off</span></div>
 
@@ -87,21 +88,27 @@ h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
 
 <div class="down">then to a person</div>
 
+<div class="flow5">
 <div class="st ppl"><h3>5. Decide <span class="who">People</span></h3>
-<p>Approve, park or reject, with the reason written on the ticket. Approved epics get their stories.</p>
+<p>Approve, park or reject, with the reason written on the ticket.</p>
 <div class="gate"><b class="n">5</b><div><strong>Approval</strong>Product lead for revenue and churn; engineering lead for platform work, from a reserved 30% of capacity; CTO for anything too big.</div></div><span class="arrow" aria-hidden="true"></span></div>
 
-<div class="st ppl"><h3>6. Build <span class="who">People</span></h3>
-<p>Engineers build from the stories, a couple at a time. The model's code is a sketch, never merged as written.</p>
-<div class="gate"><b class="n">6</b><div><strong>Code review</strong>Every change is reviewed and tested by an engineer before release.</div></div><span class="arrow" aria-hidden="true"></span></div>
+<div class="st ppl"><h3>6. Discover <span class="who">People</span></h3>
+<p>Before any story exists, a designer tests the riskiest assumption the model wrote down, with the customers behind the idea.</p>
+<div class="gate"><b class="n">6</b><div><strong>Discovery</strong>Two weeks, a prototype, a pass mark set in advance. Supplier emails passed with changes: an upload link replaced email replies.</div></div><span class="arrow" aria-hidden="true"></span></div>
 
-<div class="st ppl"><h3>7. Release <span class="who">People</span></h3>
+<div class="st ppl"><h3>7. Build <span class="who">People</span></h3>
+<p>Stories are created only now. Two engineers per epic; build time follows the story weeks.</p>
+<div class="gate"><b class="n">7</b><div><strong>Code review</strong>Every change reviewed and tested by an engineer. The model's code is a sketch, never merged as written.</div></div><span class="arrow" aria-hidden="true"></span></div>
+
+<div class="st ppl"><h3>8. Release <span class="who">People</span></h3>
 <p>Shipped behind a feature flag, then left to settle. No new proposals touch that code meanwhile.</p>
-<div class="gate"><b class="n">7</b><div><strong>Flag and settle</strong>Release manager controls the flag; 6 weeks of settling before anyone judges it.</div></div><span class="arrow" aria-hidden="true"></span></div>
+<div class="gate"><b class="n">8</b><div><strong>Flag and settle</strong>Release manager controls the flag; 6 weeks of settling before anyone judges it.</div></div><span class="arrow" aria-hidden="true"></span></div>
 
-<div class="st ppl"><h3>8. Learn <span class="who">People</span></h3>
+<div class="st ppl"><h3>9. Learn <span class="who">People</span></h3>
 <p>Revenue, renewals and usage compared with the forecast at approval.</p>
-<div class="gate"><b class="n">8</b><div><strong>Outcome review</strong>Leads adjust the win-back rate, the approval bar and the buckets that over-promise.</div></div></div>
+<div class="gate"><b class="n">9</b><div><strong>Outcome review</strong>Leads adjust the win-back rate, the approval bar and the buckets that over-promise.</div></div></div>
+</div>
 
 <div class="loop"><b>The loop closes here:</b> every decision and outcome is written back to Jira, which is the register the next week's run reads first.</div>
 </section>
@@ -113,7 +120,7 @@ h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
 <li>Chooses the work type, or makes an idea sound bigger than its evidence</li>
 <li>Approves, parks or rejects anything</li>
 <li>Merges code, or touches pricing, billing, login or permissions</li>
-<li>Judges whether a release worked</li>
+<li>Runs the discovery test, or judges whether a release worked</li>
 </ul>
 <p class="note">Each of these is enforced in code or held by a named person, and every ticket shows which.</p>
 </div>
@@ -124,7 +131,7 @@ h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
 <div><em>Release</em><b>When ready</b><span>Behind a flag. Shipping and judging are separate steps.</span></div>
 <div><em>Measurement</em><b>6 weeks</b><span>Deals and renewals lag a release; judge it too early and you learn the wrong lesson.</span></div>
 </div>
-<p class="note">From a 12-week run on a fictional company, Kestrel Compliance, filed and decided in a live Jira board.</p>
+<p class="note">From a 12-week run on a fictional company, Kestrel Compliance, filed and decided in a live Jira board. Gates 6 to 9 are the operating design: the prototype records them in Jira, simulates the designer's findings and ships no code.</p>
 </div>
 </section>
 </div>

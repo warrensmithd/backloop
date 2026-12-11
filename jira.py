@@ -6,7 +6,7 @@ START = dt.date(2026, 9, 7)      # week 1 of the simulated quarter
 def when(week): return f"Week {week} ({(START + dt.timedelta(weeks=week - 1)).strftime('%-d %b %Y')})"
 
 FLOW = {"Proposed": ["Approved", "Rejected", "Parked"], "Parked": ["Approved", "Rejected", "Proposed"],
-        "Rejected": ["Proposed"], "Approved": ["In Progress", "Parked"], "In Progress": ["In Review"], "In Review": ["Done", "In Progress"], "Done": []}
+        "Rejected": ["Proposed"], "Approved": ["In Progress", "Parked", "Discovery"], "Discovery": ["In Progress", "Parked", "Rejected"], "In Progress": ["In Review"], "In Review": ["Done", "In Progress"], "Done": []}
 
 class MockJira:
     def __init__(self, path, project="SW", start=200, reset=True):

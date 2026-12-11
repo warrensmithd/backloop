@@ -40,7 +40,7 @@ td.loop{background:#FBFBFD}
 <div class="wrap" id="cap">
 <header>
 <h1>Feature factory, or evidence desk?</h1>
-<p class="lede">Marty Cagan's product operating model judged against an AI roadmap loop, row by row. The loop is strong on evidence, delivery and outcomes. It has nothing for usability or solution discovery, and those gaps decide which side of Cagan's line it lands on.</p>
+<p class="lede">Marty Cagan's product operating model judged against an AI roadmap loop, row by row. The loop is strong on evidence, delivery and outcomes. Its first version had nothing for usability or solution discovery; a discovery gate now covers both, thinly, and how far that gate is taken decides which side of Cagan's line it lands on.</p>
 </header>
 
 <section class="obj">
@@ -50,7 +50,7 @@ td.loop{background:#FBFBFD}
 <p>Every proposal starts as a problem with named evidence and a forecast outcome, and nothing ships without a person's yes. But the model also drafts a solution and a code sketch before anyone has tested one with a customer. That is the part an empowered team would push back on, and they would be right.</p></div>
 </section>
 
-<div class="tally"><span class="m fit">Fits: 4</span><span class="m par">Partial: 3</span><span class="m gap">Gap: 2</span></div>
+<div class="tally"><span class="m fit">Fits: 4</span><span class="m par">Partial: 5</span><span class="m gap">Gap: 0</span><span style="font-weight:500;color:var(--mut)">Both gaps in the first version were closed with a discovery gate.</span></div>
 
 <div class="scroll"><table>
 <thead><tr><th style="width:15%">Dimension</th><th style="width:24%">Empowered product team (Cagan)</th><th style="width:20%">Feature team (Cagan's contrast)</th><th style="width:41%">Backloop: prototype and operating design</th></tr></thead>
@@ -64,11 +64,11 @@ td.loop{background:#FBFBFD}
 <tr><th>Viability risk</th><td>Owned by the product manager.</td><td>Owned by the requester.</td>
 <td class="loop"><span class="m par">Partial</span><br>Build cost, upkeep, the human role it creates and payback on every ticket; pricing, billing and permissions are off limits. Legal, go-to-market and sales readiness are not checked.</td></tr>
 <tr><th>Usability risk</th><td>Owned by the designer.</td><td>Owned by the designer.</td>
-<td class="loop"><span class="m gap">Gap</span><br>No designer and no user testing anywhere in the loop. Nothing checks whether customers can actually use what gets built.</td></tr>
+<td class="loop"><span class="m par">Partial</span><br>Was a gap. Now a designer tests a prototype of every product epic with the customers behind it before any story exists. One test of one assumption, not full usability work; in the prototype the designer's findings are simulated.</td></tr>
 <tr><th>Feasibility risk</th><td>Owned by the tech lead.</td><td>Owned by engineers.</td>
 <td class="loop"><span class="m fit">Fits</span><br>The model's story breakdown is checked against the estimate (it put supplier emails at 7 weeks, not 4); a platform lane with its own budget carries the architecture work; in the operating design, engineers review every change.</td></tr>
 <tr><th>Discovery</th><td>Rapidly test solutions before building, to waste as little as possible.</td><td>Largely skipped; build what was asked.</td>
-<td class="loop"><span class="m gap">Gap</span><br>The loop discovers problems, not solutions. It goes from evidence to a drafted build with no prototype or experiment in between.</td></tr>
+<td class="loop"><span class="m par">Partial</span><br>Was a gap. The model writes the riskiest assumption, a two-week test and a pass mark; a designer runs it before build. It changed scope for supplier emails (an upload link replaced email replies). It tests the model's solution, not alternatives to it.</td></tr>
 <tr><th>Delivery</th><td>Small, frequent, reliable releases, instrumented and monitored.</td><td>Releases tied to roadmap dates.</td>
 <td class="loop"><span class="m fit">Fits</span><br>Epics split into stories built a couple at a time, released behind a feature flag, then six weeks of settling with no new proposals on that code.</td></tr>
 <tr><th>Outcomes over output</th><td>Judged on outcomes, not features shipped.</td><td><q>All about output.</q></td>
@@ -82,7 +82,7 @@ td.loop{background:#FBFBFD}
 <div class="card" style="--c:#B42318"><h2>Where it threatens it</h2>
 <ul><li>A feature factory at machine speed, if the gates are treated as paperwork.</li><li>Solution-first drafts can anchor a team on the model's first idea.</li><li>Product managers drift from discovering to approving.</li><li>Without strategy, the loudest lost deals set the roadmap.</li></ul></div>
 <div class="card" style="--c:#1F4FD1"><h2>What keeps it on Cagan's side of the line</h2>
-<ul><li>A discovery gate for epics: a designer tests a prototype before approval turns into build.</li><li>Strategy written into the approval bar, not just revenue thresholds.</li><li>The product manager owns the evidence and the assumptions, not just the yes.</li><li>Outcome reviews that can kill a bucket that keeps over-promising.</li></ul></div>
+<ul><li><strong>Built:</strong> a discovery gate for epics, where a designer tests a prototype before approval turns into build.</li><li>Test more than one solution, not just the model's first idea.</li><li>Strategy written into the approval bar, not just revenue thresholds.</li><li>The product manager owns the evidence and the assumptions, not just the yes.</li><li>Outcome reviews that can kill a bucket that keeps over-promising.</li></ul></div>
 </section>
 
 <p class="src">Cagan's positions as published by SVPG: <a href="https://svpg.com/product-vs-feature-teams">Product vs. Feature Teams</a>, <a href="https://svpg.com/the-product-operating-model-an-introduction">The Product Operating Model: An Introduction</a> and <a href="https://svpg.com/product-risk-taxonomies">Product Risk Taxonomies</a>. The backloop column describes a prototype run on a fictional company, Kestrel Compliance. Code review, flagged release and outcome review are part of its operating design: the prototype records them in Jira but does not ship code.</p>

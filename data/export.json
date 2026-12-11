@@ -3,11 +3,11 @@
  "settle_weeks": 6,
  "rate": 4000,
  "win": 0.3,
- "weeks": 12,
+ "weeks": 14,
  "summary": {
   "filtered": 57,
-  "settling": 4,
-  "repeats_stopped": 53,
+  "settling": 1,
+  "repeats_stopped": 56,
   "shown": 7,
   "platform": 6
  },
@@ -45,6 +45,14 @@
     "title": "Chunked bulk export for large libraries",
     "priority": "Medium",
     "decision": "approved",
+    "discovery_plan": {
+     "hypothesis": "Enterprise admins prefer a partial export with a failure report to an all-or-nothing export.",
+     "test": "Prototype of the progress and failure report, reviewed with the admins at the renewal-risk accounts.",
+     "success": "Both accounts say a partial export with a report would unblock their audit."
+    },
+    "discovery_result": "Passed",
+    "discovery_finding": "Both admins said a partial export with a failure report would unblock their audits; one asked to be emailed when it finishes, which is already in scope.",
+    "discovery_week": 8,
     "children": [
      "SW-204",
      "SW-205",
@@ -52,7 +60,7 @@
      "SW-207",
      "SW-208"
     ],
-    "done_week": 9
+    "done_week": 12
    },
    "children": [
     {
@@ -92,10 +100,12 @@
     "Week 4 (28 Sep 2026): Parked by product lead: 1 account and $193,158 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join.",
     "Week 6 (12 Oct 2026): Re-opened with more evidence. Evidence grew since Week 4 (28 Sep 2026): $193,158 to $366,894 at stake, 1 account to 2 accounts.\nNew evidence:\n- Pendo: bulk_export completes 30% for Enterprise\n- Salesforce: renewal at risk OPP006, Greystone Adhesives, $173,736",
     "Week 6 (12 Oct 2026): Approved by product lead: $366,894 at stake across 2 accounts, payback 3.0 months.",
-    "Week 6 (12 Oct 2026): 5 stories created: SW-204, SW-205, SW-206, SW-207, SW-208",
-    "Week 7 (19 Oct 2026): Build started by product engineering.",
-    "Week 8 (26 Oct 2026): Code complete; pull request opened for review.",
-    "Week 9 (2 Nov 2026): Deployed to production in release 2026.9, behind a feature flag. Settling until Week 15 (14 Dec 2026): no new proposals on this code, and the outcome review then compares revenue, renewals and usage with the forecast."
+    "Week 6 (12 Oct 2026): Discovery started: a designer tests the riskiest assumption with the customers behind it for 2 weeks. Nothing is built and no stories are created until it passes. Assumption: Enterprise admins prefer a partial export with a failure report to an all-or-nothing export.",
+    "Week 8 (26 Oct 2026): Discovery passed (designer, simulated in this prototype): prototype tested with Fairhaven Paints, Greystone Adhesives. Both admins said a partial export with a failure report would unblock their audits; one asked to be emailed when it finishes, which is already in scope.",
+    "Week 8 (26 Oct 2026): 5 stories created: SW-204, SW-205, SW-206, SW-207, SW-208",
+    "Week 8 (26 Oct 2026): Build started by product engineering: 6 engineer-weeks of stories, two engineers.",
+    "Week 11 (16 Nov 2026): Code complete; pull request opened for review.",
+    "Week 12 (23 Nov 2026): Deployed to production in release 2026.12, behind a feature flag. Settling until Week 18 (4 Jan 2027): no new proposals on this code, and the outcome review then compares revenue, renewals and usage with the forecast."
    ]
   },
   {
@@ -129,6 +139,7 @@
     "title": "Move bulk export to an async worker and object storage",
     "priority": "Medium",
     "decision": "approved",
+    "discovery_plan": null,
     "lane": "Platform",
     "risk": 4
    },
@@ -169,7 +180,8 @@
     "drafted_by": "offline script (no model)",
     "title": "Theme switcher",
     "priority": "Low",
-    "decision": "rejected"
+    "decision": "rejected",
+    "discovery_plan": null
    },
    "children": [],
    "comments": [
@@ -187,7 +199,7 @@
     "usd_at_decision": 360150,
     "build": 16000,
     "upkeep": 15680,
-    "weeks": 4,
+    "weeks": 5.0,
     "type": "Epic",
     "stage": "In Progress",
     "accounts_at_decision": 6,
@@ -206,43 +218,52 @@
     "value": 108045,
     "payback": 3.5,
     "weeks_rules": null,
-    "stories_total": 5.0,
+    "stories_total": 6.0,
     "spec": "Weekly reminders to suppliers with overdue sheets; flagged cases queue for compliance review.",
     "drafted_by": "offline script (no model)",
     "title": "Automated supplier chase emails",
     "priority": "Medium",
     "decision": "approved",
+    "discovery_plan": {
+     "hypothesis": "Compliance teams will let Sheetwise chase suppliers for them if they can see and stop every request.",
+     "test": "Clickable prototype of the request queue and reminder settings, walked through with three of the accounts behind it.",
+     "success": "Two of three would switch on automated chasing for their own suppliers."
+    },
+    "discovery_result": "Passed with changes",
+    "discovery_finding": "Two of three compliance managers wanted suppliers to upload returned sheets through a secure link rather than reply by email, and found 7-day reminders pushy; the default is now 10 days.",
+    "discovery_week": 13,
     "children": [
      "SW-210",
      "SW-211",
      "SW-212",
      "SW-213",
-     "SW-214"
+     "SW-214",
+     "SW-215"
     ]
    },
    "children": [
     {
      "key": "SW-210",
      "title": "Supplier contacts and request queue",
-     "status": "In Progress",
+     "status": "Done",
      "weeks": 1
     },
     {
      "key": "SW-211",
      "title": "Request emails and sending service",
-     "status": "In Progress",
+     "status": "Done",
      "weeks": 1
     },
     {
      "key": "SW-212",
      "title": "Overdue reminders and escalation rules",
-     "status": "Approved",
+     "status": "In Progress",
      "weeks": 1
     },
     {
      "key": "SW-213",
      "title": "Compliance review queue for flagged requests",
-     "status": "Approved",
+     "status": "In Progress",
      "weeks": 0.5
     },
     {
@@ -250,18 +271,26 @@
      "title": "Intake: attach returned SDS to the library",
      "status": "Approved",
      "weeks": 1.5
+    },
+    {
+     "key": "SW-215",
+     "title": "Supplier upload link for returned sheets",
+     "status": "Approved",
+     "weeks": 1.0
     }
    ],
    "comments": [
     "Week 8 (26 Oct 2026): Parked by product lead: 3 accounts and $161,716 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join.",
     "Week 11 (16 Nov 2026): Re-opened with more evidence. Evidence grew since Week 8 (26 Oct 2026): $161,716 to $360,150 at stake, 3 accounts to 6 accounts.\nNew evidence:\n- Salesforce: lost OPP011, SMB Customer 098, $12,216 (No supplier automation)\n- Salesforce: lost OPP023, Greystone Adhesives, $173,736 (No supplier automation)\n- Salesforce: lost OPP035, SMB Customer 125, $12,482 (No supplier automation)",
     "Week 11 (16 Nov 2026): Approved by product lead: $360,150 at stake across 6 accounts, payback 3.5 months.",
-    "Week 11 (16 Nov 2026): 5 stories created: SW-210, SW-211, SW-212, SW-213, SW-214",
-    "Week 12 (23 Nov 2026): Build started by product engineering."
+    "Week 11 (16 Nov 2026): Discovery started: a designer tests the riskiest assumption with the customers behind it for 2 weeks. Nothing is built and no stories are created until it passes. Assumption: Compliance teams will let Sheetwise chase suppliers for them if they can see and stop every request.",
+    "Week 13 (30 Nov 2026): Discovery passed with changes (designer, simulated in this prototype): prototype tested with Greystone Adhesives, Mid-market Customer 030, Mid-market Customer 052. Two of three compliance managers wanted suppliers to upload returned sheets through a secure link rather than reply by email, and found 7-day reminders pushy; the default is now 10 days. Scope change: 1 story added, +1 engineer-week.",
+    "Week 13 (30 Nov 2026): 6 stories created: SW-210, SW-211, SW-212, SW-213, SW-214, SW-215",
+    "Week 13 (30 Nov 2026): Build started by product engineering: 5 engineer-weeks of stories, two engineers."
    ]
   },
   {
-   "key": "SW-215",
+   "key": "SW-216",
    "title": "Replace the SDS PDF parser and its vulnerable library",
    "status": "Done",
    "type": "Epic",
@@ -290,27 +319,27 @@
     "priority": "High",
     "stories_total": 8,
     "children": [
-     "SW-216",
      "SW-217",
-     "SW-218"
+     "SW-218",
+     "SW-219"
     ],
     "done_week": 7
    },
    "children": [
     {
-     "key": "SW-216",
+     "key": "SW-217",
      "title": "Parser interface and new library behind a flag",
      "status": "Done",
      "weeks": 3
     },
     {
-     "key": "SW-217",
+     "key": "SW-218",
      "title": "Side-by-side comparison on every upload for a month",
      "status": "Done",
      "weeks": 3
     },
     {
-     "key": "SW-218",
+     "key": "SW-219",
      "title": "Cut over and retire pdfminer-2019",
      "status": "Done",
      "weeks": 2
@@ -318,14 +347,14 @@
    ],
    "comments": [
     "Week 1 (7 Sep 2026): Approved by engineering lead: risk 6; 8 weeks fits the reserved platform budget (8 of 28.8 weeks committed).",
-    "Week 1 (7 Sep 2026): 3 stories created: SW-216, SW-217, SW-218",
+    "Week 1 (7 Sep 2026): 3 stories created: SW-217, SW-218, SW-219",
     "Week 2 (14 Sep 2026): Build started by the platform team.",
     "Week 6 (12 Oct 2026): Design implemented; pull request opened for review.",
     "Week 7 (19 Oct 2026): Deployed to production in release 2026.7. Settling until Week 13 (30 Nov 2026); the outcome review then checks the risk it was meant to remove."
    ]
   },
   {
-   "key": "SW-219",
+   "key": "SW-220",
    "title": "Upgrade from Python 3.8, past end of life",
    "status": "Done",
    "type": "Epic",
@@ -354,27 +383,27 @@
     "priority": "Medium",
     "stories_total": 5,
     "children": [
-     "SW-220",
      "SW-221",
-     "SW-222"
+     "SW-222",
+     "SW-223"
     ],
     "done_week": 11
    },
    "children": [
     {
-     "key": "SW-220",
+     "key": "SW-221",
      "title": "CI and test suite on Python 3.12",
      "status": "Done",
      "weeks": 1
     },
     {
-     "key": "SW-221",
+     "key": "SW-222",
      "title": "Upgrade blocked dependencies",
      "status": "Done",
      "weeks": 2
     },
     {
-     "key": "SW-222",
+     "key": "SW-223",
      "title": "Roll out service by service",
      "status": "Done",
      "weeks": 2
@@ -382,14 +411,14 @@
    ],
    "comments": [
     "Week 1 (7 Sep 2026): Approved by engineering lead: risk 3; 5 weeks fits the reserved platform budget (13 of 28.8 weeks committed).",
-    "Week 1 (7 Sep 2026): 3 stories created: SW-220, SW-221, SW-222",
+    "Week 1 (7 Sep 2026): 3 stories created: SW-221, SW-222, SW-223",
     "Week 7 (19 Oct 2026): Build started by the platform team.",
     "Week 10 (9 Nov 2026): Design implemented; pull request opened for review.",
     "Week 11 (16 Nov 2026): Deployed to production in release 2026.11. Settling until Week 17 (28 Dec 2026); the outcome review then checks the risk it was meant to remove."
    ]
   },
   {
-   "key": "SW-223",
+   "key": "SW-224",
    "title": "Partition the primary database by tenant",
    "status": "Parked",
    "type": "Epic",
@@ -428,7 +457,7 @@
    ]
   },
   {
-   "key": "SW-224",
+   "key": "SW-225",
    "title": "Phase 1: partition the primary database by tenant (read replicas)",
    "status": "In Progress",
    "type": "Story",
@@ -441,7 +470,7 @@
     "lane": "Platform",
     "weeks": 4,
     "risk": 9,
-    "parent": "SW-223",
+    "parent": "SW-224",
     "first_week": 8,
     "week_at_decision": 8,
     "bucket": "Platform risk",
@@ -449,7 +478,7 @@
      "Incidents: 3 sev-2 outages on the primary database; billing: $2,130 per Enterprise tenant per month and rising"
     ],
     "human": "Platform team + DBA",
-    "title": "Phase 1 of SW-223",
+    "title": "Phase 1 of SW-224",
     "spec": "Read replicas to take load off the primary database while the CTO decides on the full partition.",
     "drafted_by": "design template (platform lane)",
     "priority": "High",
@@ -458,7 +487,7 @@
    },
    "children": [],
    "comments": [
-    "Week 8 (26 Oct 2026): Approved by engineering lead: phase 1 of SW-223, 4 weeks.",
+    "Week 8 (26 Oct 2026): Approved by engineering lead: phase 1 of SW-224, 4 weeks.",
     "Week 11 (16 Nov 2026): Build started by the platform team."
    ]
   }

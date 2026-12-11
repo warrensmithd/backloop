@@ -75,7 +75,7 @@ input[type=number]{font:600 16px Inter,sans-serif;width:140px;min-height:40px;pa
 <div class="scroll"><table>
 <thead><tr>
 <th style="width:23%">Idea</th><th style="width:11%">Type</th><th style="width:12%">Proposed and shipped</th>
-<th style="width:14%"><span style="display:inline-flex;align-items:center">Stage, of 6<button class="info" id="si" aria-label="What the six stages mean">i</button></span></th>
+<th style="width:14%"><span style="display:inline-flex;align-items:center">Stage, of 7<button class="info" id="si" aria-label="What the six stages mean">i</button></span></th>
 <th style="width:12%">Engineer-weeks, done of estimate</th><th style="width:11%">Customers behind it</th>
 <th style="width:8%;text-align:right">At stake</th><th style="width:9%;text-align:right">Forecast win-back</th>
 </tr></thead>
@@ -120,10 +120,11 @@ input[type=number]{font:600 16px Inter,sans-serif;width:140px;min-height:40px;pa
 </div>
 
 <div class="ov" id="ovS"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sT">
-<div class="head"><h3 id="sT">The six stages of an idea</h3><button class="x" data-close aria-label="Close">✕</button></div>
+<div class="head"><h3 id="sT">The seven stages of an idea</h3><button class="x" data-close aria-label="Close">✕</button></div>
 <ol>
 <li><strong>Proposed.</strong> The loop found evidence, wrote the ticket and filed it in Jira.</li>
-<li><strong>Approved.</strong> The product or engineering lead said yes. Epics get their stories at this point.</li>
+<li><strong>Approved.</strong> The product or engineering lead said yes.</li>
+<li><strong>Discovery.</strong> For product epics, a designer tests the riskiest assumption with the customers behind it for two weeks. Stories are created only when it passes.</li>
 <li><strong>Building.</strong> Engineers are working on it, a couple of stories at a time.</li>
 <li><strong>In review.</strong> The code is written and being checked before release.</li>
 <li><strong>Shipped.</strong> Live behind a feature flag, and settling. Revenue is not judged yet.</li>
@@ -146,9 +147,9 @@ const START = new Date(D.start + 'T12:00:00');
 const dt = w => { const d = new Date(START); d.setDate(d.getDate() + (w - 1) * 7); return d; };
 const day = w => dt(w).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const qtr = w => { const d = dt(w); return 'Q' + (Math.floor(d.getMonth() / 3) + 1) + ' ' + String(d.getFullYear()).slice(2); };
-const STAGES = ['Proposed', 'Approved', 'In Progress', 'In Review', 'Done', 'Earning'];
+const STAGES = ['Proposed', 'Approved', 'Discovery', 'In Progress', 'In Review', 'Done', 'Earning'];
 const LABEL = { 'In Progress': 'Building', 'Done': 'Shipped' };
-const CHIP = { Proposed: ['#EEF0F4', '#3A4150'], Approved: ['#E3EAFB', '#163A9C'], 'In Progress': ['#1F4FD1', '#fff'], 'In Review': ['#1F4FD1', '#fff'], Done: ['#14171F', '#fff'], Earning: ['#0F7A4F', '#fff'], Parked: ['#FCEBDD', '#8A3B0A'], Rejected: ['#EEF0F4', '#5B6372'], Escalated: ['#B4500F', '#fff'] };
+const CHIP = { Proposed: ['#EEF0F4', '#3A4150'], Approved: ['#E3EAFB', '#163A9C'], 'In Progress': ['#1F4FD1', '#fff'], 'In Review': ['#1F4FD1', '#fff'], Done: ['#14171F', '#fff'], Earning: ['#0F7A4F', '#fff'], Discovery: ['#F1E8FD', '#5B21B6'], Parked: ['#FCEBDD', '#8A3B0A'], Rejected: ['#EEF0F4', '#5B6372'], Escalated: ['#B4500F', '#fff'] };
 const S = { q: 'All', plan: 'rec', sim: false, tgt: null };
 const lastWeek = D.weeks;
 $('asof').textContent = `As of week ${lastWeek} (${day(lastWeek)})`;
@@ -163,7 +164,7 @@ const T = D.tickets.map(t => {
   const n = f.accounts_at_decision || 0, plat = (f.lane || t.lane) === 'Platform';
   const when = t.status === 'Done' ? (f.done_week ? `Shipped week ${f.done_week} · ${day(f.done_week)}` : 'Shipped') :
     st === 'Escalated' ? 'Awaiting CTO' : t.status === 'Rejected' ? `Rejected week ${f.week_at_decision}` :
-    t.status === 'Parked' ? 'Waiting for evidence or budget' : ['Approved', 'In Progress', 'In Review'].includes(t.status) ? 'In the build queue' : 'Awaiting decision';
+    t.status === 'Parked' ? 'Waiting for evidence or budget' : t.status === 'Discovery' ? 'In discovery with customers' : ['Approved', 'Discovery', 'In Progress', 'In Review'].includes(t.status) ? 'In the build queue' : 'Awaiting decision';
   const trail = (t.comments || []).map(c => { const m = c.match(/^(Week \d+ \([^)]+\)): ([\s\S]*)$/); return m ? { when: m[1], text: m[2] } : { when: '', text: c }; });
   return { ...t, f, st, si, kids, est, doneW, n, plat, when, trail, first: f.first_week || f.week_at_decision || 1,
     value: plat ? 0 : (f.value || 0), stake: f.usd_at_decision || 0,
@@ -171,16 +172,16 @@ const T = D.tickets.map(t => {
 });
 
 function kpis() {
-  const prod = T.filter(t => !t.plat), live = t => ['Approved', 'In Progress', 'In Review', 'Done'].includes(t.status);
+  const prod = T.filter(t => !t.plat), live = t => ['Approved', 'Discovery', 'In Progress', 'In Review', 'Done'].includes(t.status);
   const committed = T.filter(live).reduce((a, t) => a + t.est, 0);
   const shippedV = prod.filter(t => t.status === 'Done').reduce((a, t) => a + t.value, 0);
-  const flightV = prod.filter(t => ['Approved', 'In Progress', 'In Review'].includes(t.status)).reduce((a, t) => a + t.value, 0);
+  const flightV = prod.filter(t => ['Approved', 'Discovery', 'In Progress', 'In Review'].includes(t.status)).reduce((a, t) => a + t.value, 0);
   const due = T.filter(t => t.settleUntil).sort((a, b) => a.settleUntil - b.settleUntil)[0];
   const s = D.summary || {};
   $('kpis').innerHTML = [
     ['Ideas filed in Jira', `${T.length} <small>+ ${T.reduce((a, t) => a + t.kids.length, 0)} stories</small>`, `${T.filter(t => t.type === 'Epic').length} epics. Without the register, the same ideas would have been re-filed ${s.repeats_stopped ?? '—'} times`],
     ['Forecast win-back, shipped', k(shippedV), due ? `Not yet judged: first outcome review ${day(due.settleUntil)}` : 'No releases yet'],
-    ['Forecast win-back, in the build', k(flightV), `${pl(prod.filter(t => ['Approved', 'In Progress', 'In Review'].includes(t.status)).length, 'product idea')} approved or building`],
+    ['Forecast win-back, in the build', k(flightV), `${pl(prod.filter(t => ['Approved', 'Discovery', 'In Progress', 'In Review'].includes(t.status)).length, 'product idea')} approved or building`],
     ['Engineer-weeks committed', `${Math.round(committed)}`, `Costed at the larger of the rule estimate and the story breakdown`]
   ].map(([l, b, s]) => `<div class="card"><div class="lbl">${l}</div><div class="big num">${b}</div><div class="mut" style="font-size:14px">${s}</div></div>`).join('');
 }
@@ -191,7 +192,7 @@ function table() {
   const rows = (S.q === 'All' ? T : T.filter(t => qtr(t.first) === S.q)).slice().sort((a, b) => a.first - b.first);
   $('rows').innerHTML = rows.map(t => {
     const c = CHIP[t.st] || CHIP.Proposed, reach = t.si >= 0 ? t.si : 0;
-    const segs = STAGES.map((_, j) => `<i style="background:${t.st === 'Rejected' ? '#E1E4EA' : j <= reach && (t.si >= 0 || j === 0) ? (j >= 4 ? '#0F7A4F' : '#1F4FD1') : '#E1E4EA'}"></i>`).join('');
+    const segs = STAGES.map((_, j) => `<i style="background:${t.st === 'Rejected' ? '#E1E4EA' : j <= reach && (t.si >= 0 || j === 0) ? (j >= 5 ? '#0F7A4F' : '#1F4FD1') : '#E1E4EA'}"></i>`).join('');
     const stage = t.si >= 0 ? `${t.si + 1} · ${LABEL[t.st] || t.st}` : t.st;
     const raised = t.f.weeks_rules ? `<span class="flag">Raised from ${t.f.weeks_rules} wks</span>` : '';
     const storyTxt = t.kids.length ? `${t.kids.filter(x => x.status === 'Done').length} of ${t.kids.length} stories done` : '';
@@ -209,7 +210,7 @@ function table() {
 
 const TEAM = 4;   // engineers shared by the product and platform lanes
 function plan() {
-  const open = T.filter(t => ['Approved', 'In Progress', 'In Review'].includes(t.status));
+  const open = T.filter(t => ['Approved', 'Discovery', 'In Progress', 'In Review'].includes(t.status));
   const esc8 = T.filter(t => t.st === 'Escalated');
   const left = t => t.kids.length ? t.kids.filter(x => x.status !== 'Done').reduce((a, x) => a + (x.weeks || 0), 0) : t.est;
   const perWeek = t => t.value / Math.max(left(t), .5);
@@ -276,6 +277,7 @@ function idea(key) {
   ${f.spec ? `<p style="margin:0;font-size:15px">${esc(f.spec)}</p>` : ''}
   <div><div class="lbl" style="margin-bottom:6px">Evidence at the last decision</div><ul class="ev">${(f.evidence_at_decision || []).map(e => `<li>${esc(e)}</li>`).join('') || '<li>None</li>'}</ul></div>
   ${!t.plat ? `<div class="note"><strong style="color:var(--ink)">Cost:</strong> ${usd(f.build || 0)} to build (${+(+(f.weeks || 0)).toFixed(1)} engineer-weeks${f.weeks_rules ? `, raised from the rule estimate of ${f.weeks_rules}` : ''}), ${usd(f.upkeep || 0)} a year to run. <strong style="color:var(--ink)">Human role:</strong> ${esc(f.human || 'None')}.</div>` : ''}
+  ${f.discovery_plan ? `<div><div class="lbl" style="margin-bottom:6px">Discovery</div><ul class="ev"><li><b>Riskiest assumption:</b> ${esc(f.discovery_plan.hypothesis)}</li><li><b>Test:</b> ${esc(f.discovery_plan.test)}</li><li><b>Build only if:</b> ${esc(f.discovery_plan.success)}</li>${f.discovery_result ? `<li><b>Result, ${esc(f.discovery_result.toLowerCase())}:</b> ${esc(f.discovery_finding)} <span class="note">(designer's findings simulated in this prototype)</span></li>` : '<li><b>Result:</b> test in progress</li>'}</ul></div>` : ''}
   ${t.kids.length ? `<div><div class="lbl" style="margin-bottom:6px">Stories (${t.kids.length}, ${+t.kids.reduce((a, x) => a + (x.weeks || 0), 0).toFixed(1)} engineer-weeks)</div><ul class="ev">${t.kids.map(x => `<li><span class="key">${x.key}</span> ${esc(x.title)} · ${x.weeks} wks · <b>${LABEL[x.status] || x.status}</b></li>`).join('')}</ul></div>` : ''}
   <div><div class="lbl" style="margin-bottom:8px">Decision trail</div><div class="trail">${t.trail.map(x => `<div><b>${esc(x.when)}</b>${esc(x.text).replace(/\n/g, '<br>')}</div>`).join('') || '<div>No decisions yet.</div>'}</div></div>
   ${t.settleUntil ? `<div class="note"><strong style="color:var(--ink)">Outcome review:</strong> ${day(t.settleUntil)}, ${D.settle_weeks} weeks after release.</div>` : ''}

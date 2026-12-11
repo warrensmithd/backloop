@@ -43,6 +43,8 @@ Both lanes share one register in Jira. When a platform design touches code that 
 - Priority comes from payback (High under 3 months) or platform risk; metric-only ideas are Low.
 - When the stories add to more than 25% over the rule estimate, cost and payback use the larger figure, and the ticket shows both.
 - A severe usage problem with no revenue evidence yet is parked, not rejected.
+- **Discovery gate:** approved product epics go to Discovery for 2 weeks before any story exists. The model drafts the riskiest assumption, a test and a pass mark; a designer runs it with the customers behind the idea (simulated in this prototype) and can change the scope. Platform and tech-debt work skip it.
+- Build time follows the story weeks (two engineers per epic); stories finish in order. Signals stop after week 12 and work in flight runs on for two more weeks.
 
 ## Cadence
 

@@ -66,3 +66,27 @@ def test_diff_check_flags_inconsistent_header():
     assert E.diff_check("a.py", "--- /dev/null\n+++ b/a.py\n@@ -0,0 +1,3 @@\n+x") == ""
 def test_plural():
     assert E.pl(1, "account") == "1 account" and E.pl(6, "account") == "6 accounts" and E.pl(1.5, "wk") == "1.5 wks"
+
+def _run():
+    s, r, J, log = E.run(True); E.run_platform(J, log, True); return J
+def test_no_stories_before_discovery_passes():
+    J = _run()
+    sup = [i for i in J.issues.values() if i["summary"].startswith("Automated supplier")][0]
+    disc = [h for h in sup["history"] if h[2] == "Discovery"][0][0]
+    kids = [J.issues[k] for k in sup["fields"]["children"]]
+    assert kids and all(k["history"][0][0] >= disc + E.DISCOVERY_WEEKS for k in kids)
+def test_discovery_can_change_scope():
+    J = _run()
+    sup = [i for i in J.issues.values() if i["summary"].startswith("Automated supplier")][0]
+    titles = [J.issues[k]["summary"] for k in sup["fields"]["children"]]
+    assert "Supplier upload link for returned sheets" in titles and sup["fields"]["discovery_result"] == "Passed with changes"
+def test_platform_and_tech_debt_skip_discovery():
+    J = _run()
+    for i in J.issues.values():
+        if i["fields"].get("lane") == "Platform" or i["fields"].get("bucket") == "Tech debt":
+            assert all(h[2] != "Discovery" for h in i["history"])
+def test_build_time_follows_story_weeks():
+    J = _run()
+    b = [i for i in J.issues.values() if i["summary"].startswith("Chunked bulk")][0]
+    start = [h[0] for h in b["history"] if h[2] == "In Progress"][0]; rev = [h[0] for h in b["history"] if h[2] == "In Review"][0]
+    assert rev - start >= b["fields"]["weeks"] / E.PARALLEL - 1

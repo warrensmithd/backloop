@@ -19,6 +19,19 @@ SCRIPTED = {
 }
 
 # Offline story breakdowns for epics: (title, engineer-weeks). A live model writes its own.
+# Offline discovery plans for epics: what a designer should test before anything is built.
+DISCOVERY = {
+ "src/suppliers/requests.py": {"hypothesis": "Compliance teams will let Sheetwise chase suppliers for them if they can see and stop every request.",
+                               "test": "Clickable prototype of the request queue and reminder settings, walked through with three of the accounts behind it.",
+                               "success": "Two of three would switch on automated chasing for their own suppliers."},
+ "src/export/bulk.py": {"hypothesis": "Enterprise admins prefer a partial export with a failure report to an all-or-nothing export.",
+                        "test": "Prototype of the progress and failure report, reviewed with the admins at the renewal-risk accounts.",
+                        "success": "Both accounts say a partial export with a report would unblock their audit."},
+ "src/audit/log.py": {"hypothesis": "Auditors need who changed a sheet and when, not a full field-by-field diff.",
+                      "test": "Paper prototype of the history view with two customers' quality leads.",
+                      "success": "Both can answer an auditor's question from the view in under a minute."},
+}
+
 STORIES = {
  "src/export/bulk.py": [("Diagnose export failures from logs and Pendo sessions", 1), ("Chunked export job with retries", 2),
                         ("Progress and resume for long exports", 1.5), ("Per-document failure report", 1), ("Load test at 10,000 sheets", 0.5)],
@@ -34,7 +47,9 @@ class MockModel:
     def draft(self, path, evidence, context="", bucket="", want_stories=False, version=0):
         if path in SCRIPTED:
             d = dict(zip(("title", "spec", "diff"), SCRIPTED[path])); d["by"] = "offline script (no model)"
-            if want_stories: d["stories"] = [{"title": t, "weeks": w} for t, w in STORIES.get(path, [])]
+            if want_stories:
+                d["stories"] = [{"title": t, "weeks": w} for t, w in STORIES.get(path, [])]
+                if path in DISCOVERY: d["discovery"] = dict(DISCOVERY[path])
             return d
         area = path.strip("/").split("/")[-1].replace("_", " ")
         return dict(title=f"Investigate {area}", spec=f"Evidence points at {area}; scope a fix.", diff="", by="offline script (no model)")
@@ -62,7 +77,10 @@ class ClaudeModel:
                   "\n\nReturn JSON only: {\"title\": short feature name as a PM would write it, "
                   "\"spec\": two or three sentences on the problem and the approach, \"diff\": a minimal unified diff for that file, under 40 lines"
                   + (", \"stories\": the 3 to 6 stories this work really needs, each {\"title\": under 60 characters, \"detail\": one sentence of scope, \"weeks\": engineer-weeks as a number}, "
-                     "covering every moving part (data, workflow, notifications, review, edge cases), not only the code in this file" if want_stories else "")
+                     "covering every moving part (data, workflow, notifications, review, edge cases), not only the code in this file, "
+                     "and \"discovery\": {\"hypothesis\": the riskiest assumption about whether customers want and can use this, "
+                     "\"test\": a cheap prototype or test a designer could run with the customers behind it in two weeks, "
+                     "\"success\": what result would justify building it}" if want_stories else "")
                   + "}. Do not quote counts of deals, accounts or dollars in the title or spec: the ticket lists the evidence separately. "
                   "Do not estimate cost, value or priority.")
         try:
@@ -79,6 +97,8 @@ class ClaudeModel:
                 if not isinstance(s, list) or not s: raise ValueError("no story breakdown")
                 short = lambda t: t if len(t) <= 80 else t[:80].rsplit(" ", 1)[0] + "..."
                 d["stories"] = [{"title": short(str(x["title"])), "detail": str(x.get("detail", ""))[:400], "weeks": float(x["weeks"])} for x in s[:8]]
+                dz = d.get("discovery")
+                d["discovery"] = {k: str(dz.get(k, ""))[:400] for k in ("hypothesis", "test", "success")} if isinstance(dz, dict) else None
             d["by"] = self.m
             print(f"  drafted by {self.m}: {d['title']}")
             return d

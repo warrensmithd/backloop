@@ -109,6 +109,18 @@ def simulated_approver(p):
 from jira import MockJira, when
 EPIC_WEEKS = 4      # work this size or larger is an epic with stories, not one story
 SETTLE = 6          # weeks a release runs before its outcome is judged; no new proposals on that code meanwhile
+RUNOUT = 2          # weeks after the last signal week in which approved work keeps moving
+DISCOVERY_WEEKS = 2 # a designer tests the riskiest assumption before an approved product epic is built
+
+# What the designer found. A person's job: simulated here, and labelled so on the ticket.
+FINDINGS = {
+ "src/suppliers/requests.py": ("Passed with changes",
+    "Two of three compliance managers wanted suppliers to upload returned sheets through a secure link rather than reply by email, "
+    "and found 7-day reminders pushy; the default is now 10 days.",
+    [{"title": "Supplier upload link for returned sheets", "weeks": 1.0, "detail": "A secure link where the supplier uploads the sheet, replacing email attachments."}]),
+ "src/export/bulk.py": ("Passed",
+    "Both admins said a partial export with a failure report would unblock their audits; one asked to be emailed when it finishes, which is already in scope.", []),
+}
 from model import get_model, guard
 from arch import platform_proposals, design_doc, engineering_lead
 
@@ -124,6 +136,14 @@ def stories_block(p):
              + ("Over 25% apart, so cost and payback use the larger figure." if est and abs(total - est) / est > .25 else "Within 25%."))
     return f"\n\n*Planned stories*\n{lines}\n{check}"
 
+def discovery_block(p):
+    z = p.get("discovery")
+    if not z: return ""
+    return (f"\n\n*Discovery plan* (run by a designer before anything is built)\n- Riskiest assumption: {z['hypothesis']}\n"
+            f"- Test: {z['test']}\n- Build only if: {z['success']}")
+
+def needs_discovery(p): return p.get("weeks", 0) >= EPIC_WEEKS and p["bucket"] in ("New revenue", "Reduced churn")
+
 def describe(p):
     ev = "\n".join(f"- {e}" for e in dict.fromkeys(p["evidence"]))
     pb = f"{p['payback_months']} months" if p["payback_months"] else "no revenue case"
@@ -133,7 +153,7 @@ def describe(p):
             + (f", raised from the rule estimate of {pl(p['weeks_rules'], 'week')} to match the story breakdown" if p.get("weeks_rules") else "") + ")"
             + f"  *Upkeep*: ${p['upkeep']:,}/yr  *Human role*: {p['human']}\n"
             f"*Customers behind it*: {pl(n, 'account')}  *At stake*: ${p['usd']:,}  *Win-back*: ${p['value']:,.0f}  *Payback*: {pb}"
-            + stories_block(p) + (f"\n*Draft check*: {p['diff_note']}" if p.get("diff_note") else "") + f"\n{ASSUME}\n*Written by*: {p.get('drafted_by') or 'unknown'}. Numbers, bucket and decision are set by code, never the model.\n\n*Draft change*\n{{code}}\n{p.get('diff', '') or 'No code change drafted.'}\n{{code}}")
+            + stories_block(p) + discovery_block(p) + (f"\n*Draft check*: {p['diff_note']}" if p.get("diff_note") else "") + f"\n{ASSUME}\n*Written by*: {p.get('drafted_by') or 'unknown'}. Numbers, bucket and decision are set by code, never the model.\n\n*Draft change*\n{{code}}\n{p.get('diff', '') or 'No code change drafted.'}\n{{code}}")
 
 def diff_check(path, diff):
     """Code's sanity check on the model's draft change."""
@@ -182,7 +202,22 @@ def spawn_stories(J, key, p, wk, by):
     J.set_fields(key, children=kids)
     if kids: J.comment(key, f"{len(kids)} stories created: " + ", ".join(kids), wk)
 
-PARALLEL = 2   # stories a team works on at once inside one epic
+PARALLEL = 2   # stories a team works on at once inside one epic, and engineer-weeks burned per calendar week
+
+def finish_stories(J, key, done_weeks, wk):
+    """Stories finish in order as engineer-weeks are burned; the next ones start as engineers free up."""
+    kids, total = J.get_fields(key).get("children", []), 0
+    started = 0
+    for c in kids:
+        total += J.get_fields(c).get("weeks", 0)
+        st = J.status(c)
+        if total <= done_weeks and st != "Done":
+            for step in ("In Progress", "In Review", "Done"):
+                if J.status(c) in (step, "Done"): continue
+                J.transition(c, step, wk, by="dev-team")
+        elif st not in ("Done",) and started < PARALLEL:
+            if st == "Approved": J.transition(c, "In Progress", wk, by="dev-team")
+            started += 1
 
 def move(J, key, to, wk, by, note=""):
     """Move a ticket and its stories. Stories start a couple at a time, not all at once."""
@@ -200,31 +235,50 @@ def register(J):
     """The register is Jira: every ai-proposed ticket, its last decision and the money at that decision."""
     return [dict(title=i["summary"], path=i["fields"]["code_path"], usd=i["fields"]["usd_at_decision"], accts=i["fields"].get("accounts_at_decision", 0), lane=i["fields"].get("lane", "Product"),
                  ev=i["fields"].get("evidence_at_decision", []), week=i["fields"].get("week_at_decision"), done_week=i["fields"].get("done_week"),
-                 status={"Done": "shipped", "In Progress": "approved", "In Review": "approved"}.get(i["status"], i["status"].lower()),
+                 status={"Done": "shipped", "In Progress": "approved", "In Review": "approved", "Discovery": "approved"}.get(i["status"], i["status"].lower()),
                  key=i["key"]) for i in J.search()]
 
 def run(use_register, seed=7, jira=None):
     random.seed(seed); rnd = [(random.random(), random.random()) for _ in range(12)]
     global LAST_MODEL
-    J = jira or MockJira(D / "jira_live.json"); M = get_model(); LAST_MODEL = M; blocked = 0; log = []; seen, shown, rep, build_queue = set(), 0, 0, []
-    for w in range(12):
+    J = jira or MockJira(D / "jira_live.json"); M = get_model(); LAST_MODEL = M; blocked = 0; log = []; seen, shown, rep, build_queue, discovery, build = set(), 0, 0, [], [], {}
+    for w in range(12 + RUNOUT):              # signals stop after week 12; work in flight keeps moving
         wk = w + 1
+        for item in list(discovery):            # designer testing before build
+            if wk < item["until"]: continue
+            key, p = item["key"], item["p"]; discovery.remove(item)
+            verdict, finding, extra = FINDINGS.get(p["path"], ("Passed", "Customers behind it confirmed the problem and the prototype; no scope change.", []))
+            who = ", ".join(sorted(name[a] for a in p.get("accts", set()))[:3]) or "customers behind it"
+            p["stories"] = list(p.get("stories") or []) + extra
+            added = sum(x["weeks"] for x in extra)
+            note = (f"Discovery {verdict.lower()} (designer, simulated in this prototype): prototype tested with {who}. {finding}"
+                    + (f" Scope change: {len(extra)} {'story' if len(extra) == 1 else 'stories'} added, +{pl(added, 'engineer-week')}." if extra else ""))
+            J.comment(key, note, wk)
+            if added: J.set_fields(key, weeks=p["weeks"] + added, stories_total=sum(x["weeks"] for x in p["stories"]))
+            J.set_fields(key, discovery_result=verdict, discovery_finding=finding, discovery_week=wk)
+            spawn_stories(J, key, p, wk, by="designer"); build_queue.append(key)
         for key in list(build_queue):            # approved work moves through Jira to production
             st = J.status(key)
-            nxt = {"Approved": "In Progress", "In Progress": "In Review", "In Review": "Done"}[st]
-            note = {"In Progress": "Build started by product engineering.", "In Review": "Code complete; pull request opened for review.",
+            if st == "In Progress":                # two engineers burn down the stories in order
+                done = build[key] = build.get(key, 0) + PARALLEL
+                finish_stories(J, key, done, wk)
+                if done < J.get_fields(key).get("weeks", 0): continue
+            nxt = {"Approved": "In Progress", "Discovery": "In Progress", "In Progress": "In Review", "In Review": "Done"}[st]
+            note = {"In Progress": f"Build started by product engineering: {pl(J.get_fields(key).get('weeks', 0), 'engineer-week')} of stories, two engineers.",
+                    "In Review": "Code complete; pull request opened for review.",
                     "Done": (f"Deployed to production in release 2026.{wk}, behind a feature flag. Settling until {when(wk + SETTLE)}: "
                              "no new proposals on this code, and the outcome review then compares revenue, renewals and usage with the forecast.")}[nxt]
             move(J, key, nxt, wk, by="dev-team", note=note)
             if nxt == "Done": build_queue.remove(key); J.set_fields(key, done_week=wk)
         R = register(J); wl = {"week": wk, "shown": [], "filtered": [], "blocked": []}; log.append(wl)
-        for p in proposals(w, rnd):
+        for p in (proposals(w, rnd) if w < 12 else []):
             p.update(cost(p))
             d = M.draft(p["path"], list(dict.fromkeys(p["evidence"])), bucket=p["bucket"],
                         want_stories=p["weeks"] >= EPIC_WEEKS, version=p.get("n_accounts", 0))
             g = guard(p["path"], d)
             if g != "ok": blocked += 1; wl["blocked"].append({"path": p["path"], "why": g}); continue
             p["title"], p["spec"], p["diff"], p["stories"] = d["title"], d["spec"], d["diff"], d.get("stories", [])
+            p["discovery"] = d.get("discovery") if needs_discovery(p) else None
             p["drafted_by"] = d.get("by", "")
             total = sum(x["weeks"] for x in p["stories"])
             if total > p["weeks"] * 1.25:                         # trust the fuller breakdown, not the rule of thumb
@@ -259,8 +313,14 @@ def run(use_register, seed=7, jira=None):
                          first_week=J.get_fields(key).get("first_week", wk), bucket=p["bucket"], human=p["human"],
                          value=round(p["value"]), payback=p["payback_months"], build=p["build"], upkeep=p["upkeep"],
                          weeks=p["weeks"], weeks_rules=p.get("weeks_rules"), stories_total=sum(x["weeks"] for x in p.get("stories") or []),
-                         spec=p.get("spec", ""), drafted_by=p.get("drafted_by", ""), title=p["title"], priority=priority(p), decision=d)
-            if d == "approved": spawn_stories(J, key, p, wk, by="product-lead"); build_queue.append(key)
+                         spec=p.get("spec", ""), drafted_by=p.get("drafted_by", ""), title=p["title"], priority=priority(p), decision=d,
+                         discovery_plan=p.get("discovery"))
+            if d == "approved" and p.get("discovery") and not J.get_fields(key).get("discovery_result"):
+                J.transition(key, "Discovery", wk, by="designer",
+                             note=f"Discovery started: a designer tests the riskiest assumption with the customers behind it for {DISCOVERY_WEEKS} weeks. "
+                                  f"Nothing is built and no stories are created until it passes. Assumption: {p['discovery']['hypothesis']}")
+                discovery.append({"key": key, "p": p, "until": wk + DISCOVERY_WEEKS})
+            elif d == "approved": spawn_stories(J, key, p, wk, by="product-lead"); build_queue.append(key)
     return shown, rep, J, log
 
 def run_platform(J, log, use_register=True):
@@ -368,7 +428,7 @@ def export(J, summary=None):
         kids = [{"key": c, "title": J.summary(c), "status": J.status(c), "weeks": J.get_fields(c).get("weeks", 0)} for c in f.get("children", [])]
         out.append({"key": key, "title": i["summary"], "status": i["status"], "type": f.get("type", "Story"),
                     "lane": f.get("lane", "Product"), "fields": f, "children": kids, "comments": J.comments(key)})
-    return {"start": str(__import__("jira").START), "settle_weeks": SETTLE, "rate": RATE, "win": WIN, "weeks": 12,
+    return {"start": str(__import__("jira").START), "settle_weeks": SETTLE, "rate": RATE, "win": WIN, "weeks": 12 + RUNOUT,
             "summary": summary or {}, "tickets": out}
 
 if __name__ == "__main__":
