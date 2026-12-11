@@ -17,7 +17,7 @@ It is not recursive self-improvement. The model never changes; it improves the p
 | Guard that blocks pricing, billing, login and permissions changes | Real code, tested |
 | Platform lane: risk scoring, reserved budget, bumping, phase split, escalation | Real code, tested; risk weights are assumptions |
 | Engineering signals (monitoring, dependencies, git churn, incidents, hosting cost) | Synthetic data |
-| Jira filing and workflow | Mock by default; Jira Cloud adapter included, not yet run against a live site |
+| Jira filing and workflow | Mock by default; Jira Cloud adapter tested against a stand-in API, not yet against a live site |
 | Ticket text and draft code | Scripted by default; live Claude option included, not yet run here |
 | Approval decisions in the benchmark | Simulated by fixed rules, not a person |
 | Build and deploy | Simulated as Jira transitions; no code is merged |
@@ -82,7 +82,14 @@ Two changes got it there. Every ticket now shows how many customer accounts are 
     python -m pytest              # register, comeback rule and guard tests
     MODEL=claude python engine.py # live model (needs ANTHROPIC_API_KEY)
 
-For live Jira, set JIRA_URL, JIRA_EMAIL, JIRA_TOKEN and JIRA_PROJECT, and pass `jira=RealJira()` to `run()`. Use a sandbox project.
+For live Jira, put JIRA_URL, JIRA_EMAIL, JIRA_TOKEN and JIRA_PROJECT in a `.env` file (never committed), then:
+
+    python run_live.py check   # credentials, project and statuses
+    python run_live.py seed    # synthetic Kestrel backlog
+    python run_live.py run     # 12 weeks, both lanes, in Jira
+    python run_live.py reset   # delete what backloop created
+
+Use a sandbox project. `test_realjira.py` runs the full engine through the live adapter against a stand-in Jira API.
 
 ## Assumptions
 

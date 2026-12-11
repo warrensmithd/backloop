@@ -24,6 +24,7 @@ class MockJira:
     def set_fields(self, key, **f): self.issues[key]["fields"].update(f); self._save()
     def comment(self, key, text, week): self.issues[key]["comments"].append(f"week {week}: {text}"); self._save()
     def status(self, key): return self.issues[key]["status"]
+    def get_fields(self, key): return self.issues[key]["fields"]
     def search(self, label="ai-proposed"): return [i for i in self.issues.values() if label in i["labels"]]
 
 
@@ -57,7 +58,12 @@ class RealJira:
         if note: self.comment(key, f"{by}: {note}", week)
     def comment(self, key, text, week):
         self._r("POST", f"issue/{key}/comment", json={"body": self._adf(f"[week {week}] {text}")})
-    def status(self, key): return self._r("GET", f"issue/{key}?fields=status")["fields"]["status"]["name"]
+    def status(self, key):
+        name = self._r("GET", f"issue/{key}?fields=status")["fields"]["status"]["name"]
+        return {v.lower(): k for k, v in self.MAP.items()}.get(name.lower(), name)
+    def get_fields(self, key):
+        try: return self._r("GET", f"issue/{key}/properties/backloop")["value"]
+        except Exception: return {}
     def set_fields(self, key, **fields):
         cur = self._r("GET", f"issue/{key}/properties/backloop")["value"]; cur.update(fields)
         self._r("PUT", f"issue/{key}/properties/backloop", json=cur)

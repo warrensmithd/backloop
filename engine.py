@@ -183,7 +183,7 @@ def run_platform(J, log, use_register=True):
                 if last["lane"] == "Platform" and last["status"] != "parked" or last["status"] in ("approved", "shipped", "in progress", "in review", "done"):
                     wl["filtered"].append({"title": p["title"], "why": f"matches {last['key']} ({last['status']})"}); continue
                 key = last["key"]
-                if last["lane"] == "Platform" and p["risk"] <= J.issues[key]["fields"].get("risk", 0) if hasattr(J, "issues") else False:
+                if last["lane"] == "Platform" and p["risk"] <= J.get_fields(key).get("risk", 0):
                     wl["filtered"].append({"title": p["title"], "why": f"parked as {key}; risk unchanged"}); continue
                 J.comment(key, f"Platform lane, risk score {p['risk']}. Design proposal:\n" + design_doc(p), wk)
                 J.set_fields(key, lane="Platform", weeks=p["weeks"], risk=p["risk"])
@@ -200,7 +200,7 @@ def run_platform(J, log, use_register=True):
                 J.transition(q["key"], "Parked", wk, by="engineering-lead", note=f"Bumped for {key} (risk {p['risk']} vs {q['risk']})")
                 bumped.append((wk, q["key"], key))
             J.transition(key, d.capitalize(), wk, by="engineering-lead")
-            if d == "parked" and p["risk"] >= 9 and not J.issues.get(key, {}).get("fields", {}).get("escalated"):
+            if d == "parked" and p["risk"] >= 9 and not J.get_fields(key).get("escalated"):
                 # too big for the lane and too risky to wait: phase 1 now, the full fix escalated past the lane budget
                 J.set_fields(key, escalated=True)
                 J.comment(key, f"Escalated to CTO: risk {p['risk']} exceeds what the platform budget can absorb this quarter. "
