@@ -33,11 +33,11 @@ class MockModel:
     name = "offline mock"
     def draft(self, path, evidence, context="", bucket="", want_stories=False, version=0):
         if path in SCRIPTED:
-            d = dict(zip(("title", "spec", "diff"), SCRIPTED[path]))
+            d = dict(zip(("title", "spec", "diff"), SCRIPTED[path])); d["by"] = "offline script (no model)"
             if want_stories: d["stories"] = [{"title": t, "weeks": w} for t, w in STORIES.get(path, [])]
             return d
         area = path.strip("/").split("/")[-1].replace("_", " ")
-        return dict(title=f"Investigate {area}", spec=f"Evidence points at {area}; scope a fix.", diff="")
+        return dict(title=f"Investigate {area}", spec=f"Evidence points at {area}; scope a fix.", diff="", by="offline script (no model)")
 
 class ClaudeModel:
     name = "Claude"
@@ -45,13 +45,16 @@ class ClaudeModel:
         import anthropic; self.c = anthropic.Anthropic(); self.m = model or os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5"); self.cache = {}
     def draft(self, path, evidence, context="", bucket="", want_stories=False, version=0):
         """One draft per idea, redrafted when its support changes (version = customers behind it)."""
-        k = (path, version)
+        k = (path, version // 2)                                    # redraft only when support moves by 2+ customers
+        if ("__stop__", 0) in self.cache:
+            d = MockModel().draft(path, evidence, context, bucket, want_stories); d["by"] = "offline script, because the model account is out of credit"; return d
         if k not in self.cache: self.cache[k] = self._draft(path, evidence, context, bucket, want_stories)
         return self.cache[k]
 
     def _draft(self, path, evidence, context="", bucket="", want_stories=False):
         kind = (f"\nWork type, set by the roadmap rules and not yours to change: {bucket}. Title it as that kind of work: "
                 "tech debt reads as internal engineering, metric only reads as a cosmetic tweak. "
+                "Do not put the work type itself in the title; the ticket already carries it as a label. "
                 "Do not make it sound bigger than the evidence.") if bucket else ""
         prompt = (f"You are drafting a Jira story for Sheetwise, a safety data sheet library.\n"
                   f"Code area: {path}\nCurrent code:\n{context or '(not provided)'}\nEvidence:\n"
@@ -73,11 +76,15 @@ class ClaudeModel:
                 s = d.get("stories")
                 if not isinstance(s, list) or not s: raise ValueError("no story breakdown")
                 d["stories"] = [{"title": str(x["title"])[:120], "weeks": float(x["weeks"])} for x in s[:8]]
+            d["by"] = self.m
             print(f"  drafted by {self.m}: {d['title']}")
             return d
         except Exception as e:                       # one bad reply should not stop a 12-week run
             print(f"  model draft failed for {path}: {type(e).__name__}: {str(e)[:160]}; using the scripted draft")
-            return MockModel().draft(path, evidence, context, bucket, want_stories)
+            d = MockModel().draft(path, evidence, context, bucket, want_stories)
+            d["by"] = f"offline script, because the model call failed ({type(e).__name__})"
+            if "credit balance" in str(e): self.cache[("__stop__", 0)] = True   # stop calling once credit is gone
+            return d
 
 def get_model():
     return ClaudeModel() if os.environ.get("MODEL") == "claude" else MockModel()

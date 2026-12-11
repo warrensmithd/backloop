@@ -122,7 +122,7 @@ def describe(p):
     return (f"{p.get('spec', '')}\n\n*Why*\n{ev}\n\n*Bucket*: {p['bucket']}\n*Code*: {p['path']}\n"
             f"*Build*: ${p['build']:,} ({p.get('weeks', 0):g} engineer-weeks)  *Upkeep*: ${p['upkeep']:,}/yr  *Human role*: {p['human']}\n"
             f"*Customers behind it*: {n} {'account' if n == 1 else 'accounts'}  *At stake*: ${p['usd']:,}  *Win-back*: ${p['value']:,.0f}  *Payback*: {pb}"
-            + stories_block(p) + f"\n{ASSUME}\n\n*Draft change*\n{{code}}\n{p.get('diff', '') or 'No code change drafted.'}\n{{code}}")
+            + stories_block(p) + f"\n{ASSUME}\n*Written by*: {p.get('drafted_by') or 'unknown'}. Numbers, bucket and decision are set by code, never the model.\n\n*Draft change*\n{{code}}\n{p.get('diff', '') or 'No code change drafted.'}\n{{code}}")
 
 def priority(p):
     if p.get("lane") == "Platform": return "High" if p.get("risk", 0) >= 6 else "Medium"
@@ -194,6 +194,7 @@ def run(use_register, seed=7, jira=None):
             g = guard(p["path"], d)
             if g != "ok": blocked += 1; wl["blocked"].append({"path": p["path"], "why": g}); continue
             p["title"], p["spec"], p["diff"], p["stories"] = d["title"], d["spec"], d["diff"], d.get("stories", [])
+            p["drafted_by"] = d.get("by", "")
             v = check(p, R) if use_register else "new"
             if v == "suppressed":
                 last = [r for r in R if r["path"] == p["path"] or same_title(r["title"], p["title"])][-1]
