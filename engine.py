@@ -62,6 +62,8 @@ def proposals(w, rnd):
     if rnd[w][1] < .6: add("Theme switcher", "Pendo: dashboard sessions up 4%")
     return list(P.values())
 
+def usd(n): return f"${int(round(n)):,}"
+
 def pl(n, word): return f"{n:g} {word}" + ("" if n == 1 else "s")
 
 def cost(p, weeks=None):
@@ -253,8 +255,13 @@ def run(use_register, seed=7, jira=None):
             added = sum(x["weeks"] for x in extra)
             note = (f"Discovery {verdict.lower()} (designer, simulated in this prototype): prototype tested with {who}. {finding}"
                     + (f" Scope change: {len(extra)} {'story' if len(extra) == 1 else 'stories'} added, +{pl(added, 'engineer-week')}." if extra else ""))
+            if added:                               # scope grew: re-cost on the new size, keep the approval-time payback on record
+                title = next(t for t, c in CAT.items() if c[1] == p["path"])
+                p.update(cost(p | {"title": title}, weeks=p["weeks"] + added))
+                J.set_fields(key, weeks=p["weeks"], build=p["build"], upkeep=p["upkeep"], payback_now=p["payback_months"],
+                             stories_total=sum(x["weeks"] for x in p["stories"]))
+                note += f" Re-costed at {pl(p['weeks'], 'week')}: {usd(p['build'])} to build, payback now {p['payback_months']} months."
             J.comment(key, note, wk)
-            if added: J.set_fields(key, weeks=p["weeks"] + added, stories_total=sum(x["weeks"] for x in p["stories"]))
             J.set_fields(key, discovery_result=verdict, discovery_finding=finding, discovery_week=wk)
             spawn_stories(J, key, p, wk, by="designer"); build_queue.append(key)
         for key in list(build_queue):            # approved work moves through Jira to production
