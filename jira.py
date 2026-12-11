@@ -3,7 +3,7 @@
 import json, datetime as dt
 from pathlib import Path
 FLOW = {"Proposed": ["Approved", "Rejected", "Parked"], "Parked": ["Approved", "Rejected", "Proposed"],
-        "Rejected": ["Proposed"], "Approved": ["In Progress"], "In Progress": ["In Review"], "In Review": ["Done", "In Progress"], "Done": []}
+        "Rejected": ["Proposed"], "Approved": ["In Progress", "Parked"], "In Progress": ["In Review"], "In Review": ["Done", "In Progress"], "Done": []}
 
 class MockJira:
     def __init__(self, path, project="SW", start=200, reset=True):

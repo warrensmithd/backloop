@@ -75,6 +75,7 @@ def simulated_approver(p):
 
 from jira import MockJira
 from model import get_model, guard
+from arch import platform_proposals, design_doc, engineering_lead
 
 def describe(p):
     ev = "\n".join(f"- {e}" for e in dict.fromkeys(p["evidence"]))
@@ -85,7 +86,7 @@ def describe(p):
 
 def register(J):
     """The register is Jira: every ai-proposed ticket, its last decision and the money at that decision."""
-    return [dict(title=i["summary"], path=i["fields"]["code_path"], usd=i["fields"]["usd_at_decision"],
+    return [dict(title=i["summary"], path=i["fields"]["code_path"], usd=i["fields"]["usd_at_decision"], lane=i["fields"].get("lane", "Product"),
                  status={"Done": "shipped", "In Progress": "approved", "In Review": "approved"}.get(i["status"], i["status"].lower()),
                  key=i["key"]) for i in J.search()]
 
@@ -128,11 +129,81 @@ def run(use_register, seed=7, jira=None):
             if d == "approved": build_queue.append(key)
     return shown, rep, J, log
 
+def run_platform(J, log, use_register=True):
+    """Platform lane over the same 12 weeks and Jira. Approved designs queue, start one at a time,
+    and move through In Progress, In Review and Done. A bigger risk can bump queued work."""
+    import math
+    from arch import BUDGET
+    queue, active, committed, shown, bumped = [], None, 0, 0, []
+    crew = 8 * 0.30                                       # engineers on the platform lane
+    for w in range(12):
+        wk = w + 1; wl = log[w]; wl.setdefault("platform", [])
+        # 1. progress the active job, then start the next queued one
+        if active:
+            active["left"] -= 1
+            if active["left"] == 0 and J.status(active["key"]) == "In Progress":
+                J.transition(active["key"], "In Review", wk, by="platform-team", note="Design implemented; PR opened"); active["left"] = 1
+            elif active["left"] == 0:
+                J.transition(active["key"], "Done", wk, by="platform-team", note=f"Deployed, release 2026.{wk}"); active = None
+        if not active and queue:
+            active = queue.pop(0); active["left"] = math.ceil(active["weeks"] / crew)
+            J.transition(active["key"], "In Progress", wk, by="platform-team")
+        # 2. new proposals, highest risk first
+        R = register(J)
+        for p in sorted(platform_proposals(wk, sf, tier), key=lambda x: -x["risk"]):
+            paths = [p["path"]] + p["covers"]
+            prior = [r for r in R if r["path"] in paths or same_title(r["title"], p["title"])]
+            if use_register and prior:
+                last = prior[-1]
+                if last["lane"] == "Platform" and last["status"] != "parked" or last["status"] in ("approved", "shipped", "in progress", "in review", "done"):
+                    wl["filtered"].append({"title": p["title"], "why": f"matches {last['key']} ({last['status']})"}); continue
+                key = last["key"]
+                if last["lane"] == "Platform" and p["risk"] <= J.issues[key]["fields"].get("risk", 0) if hasattr(J, "issues") else False:
+                    wl["filtered"].append({"title": p["title"], "why": f"parked as {key}; risk unchanged"}); continue
+                J.comment(key, f"Platform lane, risk score {p['risk']}. Design proposal:\n" + design_doc(p), wk)
+                J.set_fields(key, lane="Platform", weeks=p["weeks"], risk=p["risk"])
+                verdict = f"upgraded {key}" if last["lane"] != "Platform" else "risk grew"
+                J.transition(key, "Proposed", wk, note=verdict)
+            else:
+                key = J.create(p["title"], design_doc(p), ["ai-proposed", "platform", "design-proposal"],
+                               {"code_path": p["path"], "usd_at_decision": p["usd"], "build": p["build"], "upkeep": p["upkeep"],
+                                "lane": "Platform", "weeks": p["weeks"], "risk": p["risk"]}, wk)
+                verdict = "new"
+            d, bump = engineering_lead(p, committed, queue)
+            for q in bump:
+                queue.remove(q); committed -= q["weeks"]
+                J.transition(q["key"], "Parked", wk, by="engineering-lead", note=f"Bumped for {key} (risk {p['risk']} vs {q['risk']})")
+                bumped.append((wk, q["key"], key))
+            J.transition(key, d.capitalize(), wk, by="engineering-lead")
+            if d == "parked" and p["risk"] >= 9 and not J.issues.get(key, {}).get("fields", {}).get("escalated"):
+                # too big for the lane and too risky to wait: phase 1 now, the full fix escalated past the lane budget
+                J.set_fields(key, escalated=True)
+                J.comment(key, f"Escalated to CTO: risk {p['risk']} exceeds what the platform budget can absorb this quarter. "
+                               f"Phase 1 (read replicas, 4 weeks) filed to cut outage risk now.", wk)
+                ph = J.create(f"Phase 1: {p['title'].lower()} (read replicas)", "Interim step from the parent design: read replicas to take load off the primary.\n" + design_doc(p),
+                              ["ai-proposed", "platform", "phase-1"], {"code_path": p["path"] + "#phase1", "usd_at_decision": p["usd"], "build": 4 * 4000,
+                              "upkeep": 1600, "lane": "Platform", "weeks": 4, "risk": p["risk"], "parent": key}, wk)
+                d1, b1 = engineering_lead(dict(p, weeks=4), committed, queue)
+                J.transition(ph, d1.capitalize(), wk, by="engineering-lead")
+                if d1 == "approved": committed += 4; queue.insert(0, dict(key=ph, weeks=4, risk=p["risk"]))
+                wl["platform"].append({"key": ph, "title": f"Phase 1 of {key}", "verdict": "phase split", "decision": d1, "risk": p["risk"], "weeks": 4,
+                                       "build": 16000, "usd": p["usd"], "evidence": p["evidence"], "options": "", "migration": "", "bumped": []})
+            if d == "approved":
+                committed += p["weeks"]; queue.append(dict(key=key, weeks=p["weeks"], risk=p["risk"]))
+                queue.sort(key=lambda q: -q["risk"])
+            shown += 1
+            wl["platform"].append({"key": key, "title": p["title"], "verdict": verdict, "decision": d, "risk": p["risk"], "weeks": p["weeks"],
+                                   "build": p["build"], "usd": p["usd"], "evidence": p["evidence"], "options": p["options"],
+                                   "migration": p["migration"], "bumped": [q["key"] for q in bump]})
+    return shown, committed, bumped
+
 if __name__ == "__main__":
     import json
     out = {}
     for use in (False, True):
         s, r, J, log = run(use)
+        ps, used, bumped = run_platform(J, log, use)
+        print(f"  platform lane: {ps} decisions, {used} engineer-weeks committed, bumps: {bumped}")
         out["with" if use else "without"] = {"shown": s, "repeats": r, "log": log,
             "tickets": [{k: i[k] for k in ("key", "summary", "status", "history", "comments")} for i in J.issues.values()]}
         print(f"{'With' if use else 'Without'} register: {s} shown, {r} repeats ({r/s:.0%}), {len(J.issues)} Jira tickets")

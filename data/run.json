@@ -65,7 +65,41 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-245",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "approved",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.3%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-246",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "approved",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 2,
@@ -110,7 +144,41 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-247",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "approved",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.33%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-248",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "approved",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 3,
@@ -174,7 +242,44 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-249",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "approved",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.2%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": [
+       "SW-246",
+       "SW-248"
+      ]
+     },
+     {
+      "key": "SW-250",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 4,
@@ -257,7 +362,41 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-251",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.66%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-252",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 5,
@@ -341,7 +480,41 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-253",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.59%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-254",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 6,
@@ -427,7 +600,41 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-255",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.56%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-256",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 7,
@@ -514,7 +721,73 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-257",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 3.03%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-258",
+      "title": "Partition the primary database by tenant",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 6,
+      "weeks": 16,
+      "build": 64000,
+      "usd": 34914,
+      "evidence": [
+       "Incidents: 2 sev-2 outages on the primary database; billing: $2,095 per Enterprise tenant per month and rising"
+      ],
+      "options": "A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost).",
+      "migration": "Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
+      "bumped": []
+     },
+     {
+      "key": "SW-259",
+      "title": "Move bulk export to an async worker and object storage",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 4,
+      "weeks": 10,
+      "build": 40000,
+      "usd": 8728,
+      "evidence": [
+       "Monitoring: export p95 latency 6,421 ms and rising every week"
+      ],
+      "options": "A: bigger thread pool (2 wks, buys a quarter). B: worker queue + S3 (10 wks). C: rewrite export as a separate service (20 wks).",
+      "migration": "Dual-write for two weeks behind a flag, move Enterprise tenants first, retire the old path.",
+      "bumped": []
+     },
+     {
+      "key": "SW-260",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 8,
@@ -622,7 +895,89 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-262",
+      "title": "Phase 1 of SW-261",
+      "verdict": "phase split",
+      "decision": "approved",
+      "risk": 9,
+      "weeks": 4,
+      "build": 16000,
+      "usd": 52371,
+      "evidence": [
+       "Incidents: 3 sev-2 outages on the primary database; billing: $2,130 per Enterprise tenant per month and rising"
+      ],
+      "options": "",
+      "migration": "",
+      "bumped": []
+     },
+     {
+      "key": "SW-261",
+      "title": "Partition the primary database by tenant",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 9,
+      "weeks": 16,
+      "build": 64000,
+      "usd": 52371,
+      "evidence": [
+       "Incidents: 3 sev-2 outages on the primary database; billing: $2,130 per Enterprise tenant per month and rising"
+      ],
+      "options": "A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost).",
+      "migration": "Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
+      "bumped": []
+     },
+     {
+      "key": "SW-263",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.89%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-264",
+      "title": "Move bulk export to an async worker and object storage",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 4,
+      "weeks": 10,
+      "build": 40000,
+      "usd": 8728,
+      "evidence": [
+       "Monitoring: export p95 latency 6,311 ms and rising every week"
+      ],
+      "options": "A: bigger thread pool (2 wks, buys a quarter). B: worker queue + S3 (10 wks). C: rewrite export as a separate service (20 wks).",
+      "migration": "Dual-write for two weeks behind a flag, move Enterprise tenants first, retire the old path.",
+      "bumped": []
+     },
+     {
+      "key": "SW-265",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 9,
@@ -693,7 +1048,89 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-267",
+      "title": "Phase 1 of SW-266",
+      "verdict": "phase split",
+      "decision": "approved",
+      "risk": 9,
+      "weeks": 4,
+      "build": 16000,
+      "usd": 52371,
+      "evidence": [
+       "Incidents: 3 sev-2 outages on the primary database; billing: $2,165 per Enterprise tenant per month and rising"
+      ],
+      "options": "",
+      "migration": "",
+      "bumped": []
+     },
+     {
+      "key": "SW-266",
+      "title": "Partition the primary database by tenant",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 9,
+      "weeks": 16,
+      "build": 64000,
+      "usd": 52371,
+      "evidence": [
+       "Incidents: 3 sev-2 outages on the primary database; billing: $2,165 per Enterprise tenant per month and rising"
+      ],
+      "options": "A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost).",
+      "migration": "Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
+      "bumped": []
+     },
+     {
+      "key": "SW-268",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 3.15%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-269",
+      "title": "Move bulk export to an async worker and object storage",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 4,
+      "weeks": 10,
+      "build": 40000,
+      "usd": 8728,
+      "evidence": [
+       "Monitoring: export p95 latency 6,256 ms and rising every week"
+      ],
+      "options": "A: bigger thread pool (2 wks, buys a quarter). B: worker queue + S3 (10 wks). C: rewrite export as a separate service (20 wks).",
+      "migration": "Dual-write for two weeks behind a flag, move Enterprise tenants first, retire the old path.",
+      "bumped": []
+     },
+     {
+      "key": "SW-270",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 10,
@@ -783,7 +1220,89 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-272",
+      "title": "Phase 1 of SW-271",
+      "verdict": "phase split",
+      "decision": "approved",
+      "risk": 9,
+      "weeks": 4,
+      "build": 16000,
+      "usd": 52371,
+      "evidence": [
+       "Incidents: 3 sev-2 outages on the primary database; billing: $2,200 per Enterprise tenant per month and rising"
+      ],
+      "options": "",
+      "migration": "",
+      "bumped": []
+     },
+     {
+      "key": "SW-271",
+      "title": "Partition the primary database by tenant",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 9,
+      "weeks": 16,
+      "build": 64000,
+      "usd": 52371,
+      "evidence": [
+       "Incidents: 3 sev-2 outages on the primary database; billing: $2,200 per Enterprise tenant per month and rising"
+      ],
+      "options": "A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost).",
+      "migration": "Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
+      "bumped": []
+     },
+     {
+      "key": "SW-273",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 3.11%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-274",
+      "title": "Move bulk export to an async worker and object storage",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 4,
+      "weeks": 10,
+      "build": 40000,
+      "usd": 8728,
+      "evidence": [
+       "Monitoring: export p95 latency 6,684 ms and rising every week"
+      ],
+      "options": "A: bigger thread pool (2 wks, buys a quarter). B: worker queue + S3 (10 wks). C: rewrite export as a separate service (20 wks).",
+      "migration": "Dual-write for two weeks behind a flag, move Enterprise tenants first, retire the old path.",
+      "bumped": []
+     },
+     {
+      "key": "SW-275",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 11,
@@ -876,7 +1395,89 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-277",
+      "title": "Phase 1 of SW-276",
+      "verdict": "phase split",
+      "decision": "approved",
+      "risk": 12,
+      "weeks": 4,
+      "build": 16000,
+      "usd": 69828,
+      "evidence": [
+       "Incidents: 4 sev-2 outages on the primary database; billing: $2,235 per Enterprise tenant per month and rising"
+      ],
+      "options": "",
+      "migration": "",
+      "bumped": []
+     },
+     {
+      "key": "SW-276",
+      "title": "Partition the primary database by tenant",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 12,
+      "weeks": 16,
+      "build": 64000,
+      "usd": 69828,
+      "evidence": [
+       "Incidents: 4 sev-2 outages on the primary database; billing: $2,235 per Enterprise tenant per month and rising"
+      ],
+      "options": "A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost).",
+      "migration": "Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
+      "bumped": []
+     },
+     {
+      "key": "SW-278",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 3.41%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-279",
+      "title": "Move bulk export to an async worker and object storage",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 4,
+      "weeks": 10,
+      "build": 40000,
+      "usd": 8728,
+      "evidence": [
+       "Monitoring: export p95 latency 7,720 ms and rising every week"
+      ],
+      "options": "A: bigger thread pool (2 wks, buys a quarter). B: worker queue + S3 (10 wks). C: rewrite export as a separate service (20 wks).",
+      "migration": "Dual-write for two weeks behind a flag, move Enterprise tenants first, retire the old path.",
+      "bumped": []
+     },
+     {
+      "key": "SW-280",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 12,
@@ -970,7 +1571,89 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-282",
+      "title": "Phase 1 of SW-281",
+      "verdict": "phase split",
+      "decision": "approved",
+      "risk": 12,
+      "weeks": 4,
+      "build": 16000,
+      "usd": 69828,
+      "evidence": [
+       "Incidents: 4 sev-2 outages on the primary database; billing: $2,270 per Enterprise tenant per month and rising"
+      ],
+      "options": "",
+      "migration": "",
+      "bumped": []
+     },
+     {
+      "key": "SW-281",
+      "title": "Partition the primary database by tenant",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 12,
+      "weeks": 16,
+      "build": 64000,
+      "usd": 69828,
+      "evidence": [
+       "Incidents: 4 sev-2 outages on the primary database; billing: $2,270 per Enterprise tenant per month and rising"
+      ],
+      "options": "A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost).",
+      "migration": "Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
+      "bumped": []
+     },
+     {
+      "key": "SW-283",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 3.67%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-284",
+      "title": "Move bulk export to an async worker and object storage",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 4,
+      "weeks": 10,
+      "build": 40000,
+      "usd": 8728,
+      "evidence": [
+       "Monitoring: export p95 latency 7,262 ms and rising every week"
+      ],
+      "options": "A: bigger thread pool (2 wks, buys a quarter). B: worker queue + S3 (10 wks). C: rewrite export as a separate service (20 wks).",
+      "migration": "Dual-write for two weeks behind a flag, move Enterprise tenants first, retire the old path.",
+      "bumped": []
+     },
+     {
+      "key": "SW-285",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    }
   ],
   "tickets": [
@@ -1859,6 +2542,809 @@
      ]
     ],
     "comments": []
+   },
+   {
+    "key": "SW-245",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      2,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      6,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      7,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": [
+     "week 6, platform-team: Design implemented; PR opened",
+     "week 7, platform-team: Deployed, release 2026.7"
+    ]
+   },
+   {
+    "key": "SW-246",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      3,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "week 3, engineering-lead: Bumped for SW-249 (risk 6 vs 3)"
+    ]
+   },
+   {
+    "key": "SW-247",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Done",
+    "history": [
+     [
+      2,
+      "created",
+      "Proposed"
+     ],
+     [
+      2,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      11,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      12,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": [
+     "week 11, platform-team: Design implemented; PR opened",
+     "week 12, platform-team: Deployed, release 2026.12"
+    ]
+   },
+   {
+    "key": "SW-248",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      2,
+      "created",
+      "Proposed"
+     ],
+     [
+      2,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      3,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "week 3, engineering-lead: Bumped for SW-249 (risk 6 vs 3)"
+    ]
+   },
+   {
+    "key": "SW-249",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Approved",
+    "history": [
+     [
+      3,
+      "created",
+      "Proposed"
+     ],
+     [
+      3,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-250",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      3,
+      "created",
+      "Proposed"
+     ],
+     [
+      3,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-251",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      4,
+      "created",
+      "Proposed"
+     ],
+     [
+      4,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-252",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      4,
+      "created",
+      "Proposed"
+     ],
+     [
+      4,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-253",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      5,
+      "created",
+      "Proposed"
+     ],
+     [
+      5,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-254",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      5,
+      "created",
+      "Proposed"
+     ],
+     [
+      5,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-255",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-256",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      6,
+      "created",
+      "Proposed"
+     ],
+     [
+      6,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-257",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-258",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-259",
+    "summary": "Move bulk export to an async worker and object storage",
+    "status": "Parked",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-260",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-261",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "week 8: Escalated to CTO: risk 9 exceeds what the platform budget can absorb this quarter. Phase 1 (read replicas, 4 weeks) filed to cut outage risk now."
+    ]
+   },
+   {
+    "key": "SW-262",
+    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "status": "Approved",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-263",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-264",
+    "summary": "Move bulk export to an async worker and object storage",
+    "status": "Parked",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-265",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-266",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "week 9: Escalated to CTO: risk 9 exceeds what the platform budget can absorb this quarter. Phase 1 (read replicas, 4 weeks) filed to cut outage risk now."
+    ]
+   },
+   {
+    "key": "SW-267",
+    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "status": "Approved",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-268",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-269",
+    "summary": "Move bulk export to an async worker and object storage",
+    "status": "Parked",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-270",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      9,
+      "created",
+      "Proposed"
+     ],
+     [
+      9,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-271",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      10,
+      "created",
+      "Proposed"
+     ],
+     [
+      10,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "week 10: Escalated to CTO: risk 9 exceeds what the platform budget can absorb this quarter. Phase 1 (read replicas, 4 weeks) filed to cut outage risk now."
+    ]
+   },
+   {
+    "key": "SW-272",
+    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "status": "Approved",
+    "history": [
+     [
+      10,
+      "created",
+      "Proposed"
+     ],
+     [
+      10,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-273",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      10,
+      "created",
+      "Proposed"
+     ],
+     [
+      10,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-274",
+    "summary": "Move bulk export to an async worker and object storage",
+    "status": "Parked",
+    "history": [
+     [
+      10,
+      "created",
+      "Proposed"
+     ],
+     [
+      10,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-275",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      10,
+      "created",
+      "Proposed"
+     ],
+     [
+      10,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-276",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "week 11: Escalated to CTO: risk 12 exceeds what the platform budget can absorb this quarter. Phase 1 (read replicas, 4 weeks) filed to cut outage risk now."
+    ]
+   },
+   {
+    "key": "SW-277",
+    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "status": "In Progress",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      12,
+      "platform-team",
+      "In Progress"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-278",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-279",
+    "summary": "Move bulk export to an async worker and object storage",
+    "status": "Parked",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-280",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      11,
+      "created",
+      "Proposed"
+     ],
+     [
+      11,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-281",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "week 12: Escalated to CTO: risk 12 exceeds what the platform budget can absorb this quarter. Phase 1 (read replicas, 4 weeks) filed to cut outage risk now."
+    ]
+   },
+   {
+    "key": "SW-282",
+    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "status": "Approved",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "engineering-lead",
+      "Approved"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-283",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Parked",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-284",
+    "summary": "Move bulk export to an async worker and object storage",
+    "status": "Parked",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-285",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Parked",
+    "history": [
+     [
+      12,
+      "created",
+      "Proposed"
+     ],
+     [
+      12,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": []
    }
   ]
  },
@@ -1928,7 +3414,41 @@
      }
     ],
     "filtered": [],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-206",
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "verdict": "new",
+      "decision": "approved",
+      "risk": 6,
+      "weeks": 8,
+      "build": 32000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.3%; git: most-changed file"
+      ],
+      "options": "A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost).",
+      "migration": "Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
+      "bumped": []
+     },
+     {
+      "key": "SW-207",
+      "title": "Upgrade from Python 3.8, past end of life",
+      "verdict": "new",
+      "decision": "approved",
+      "risk": 3,
+      "weeks": 5,
+      "build": 20000,
+      "usd": 8728,
+      "evidence": [
+       "Dependencies: Python 3.8 has been out of support for 14 months"
+      ],
+      "options": "A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk).",
+      "migration": "Upgrade CI first, then services one at a time, oldest dependencies last.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 2,
@@ -1941,9 +3461,18 @@
      {
       "title": "Theme switcher",
       "why": "matches SW-203 (rejected at $0); evidence now $0"
+     },
+     {
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "why": "matches SW-206 (approved)"
+     },
+     {
+      "title": "Upgrade from Python 3.8, past end of life",
+      "why": "matches SW-207 (approved)"
      }
     ],
-    "blocked": []
+    "blocked": [],
+    "platform": []
    },
    {
     "week": 3,
@@ -1976,9 +3505,18 @@
      {
       "title": "Theme switcher",
       "why": "matches SW-203 (rejected at $0); evidence now $0"
+     },
+     {
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "why": "matches SW-206 (approved)"
+     },
+     {
+      "title": "Upgrade from Python 3.8, past end of life",
+      "why": "matches SW-207 (approved)"
      }
     ],
-    "blocked": []
+    "blocked": [],
+    "platform": []
    },
    {
     "week": 4,
@@ -2015,9 +3553,18 @@
      {
       "title": "Theme switcher",
       "why": "matches SW-203 (rejected at $0); evidence now $0"
+     },
+     {
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "why": "matches SW-206 (approved)"
+     },
+     {
+      "title": "Upgrade from Python 3.8, past end of life",
+      "why": "matches SW-207 (approved)"
      }
     ],
-    "blocked": []
+    "blocked": [],
+    "platform": []
    },
    {
     "week": 5,
@@ -2038,9 +3585,18 @@
      {
       "title": "Theme switcher",
       "why": "matches SW-203 (rejected at $0); evidence now $0"
+     },
+     {
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "why": "matches SW-206 (approved)"
+     },
+     {
+      "title": "Upgrade from Python 3.8, past end of life",
+      "why": "matches SW-207 (approved)"
      }
     ],
-    "blocked": []
+    "blocked": [],
+    "platform": []
    },
    {
     "week": 6,
@@ -2079,9 +3635,18 @@
      {
       "title": "Theme switcher",
       "why": "matches SW-203 (rejected at $0); evidence now $0"
+     },
+     {
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "why": "matches SW-206 (approved)"
+     },
+     {
+      "title": "Upgrade from Python 3.8, past end of life",
+      "why": "matches SW-207 (approved)"
      }
     ],
-    "blocked": []
+    "blocked": [],
+    "platform": []
    },
    {
     "week": 7,
@@ -2118,9 +3683,51 @@
      {
       "title": "Refactor export job queue",
       "why": "matches SW-202 (parked at $0); evidence now $0"
+     },
+     {
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "why": "matches SW-206 (shipped)"
+     },
+     {
+      "title": "Upgrade from Python 3.8, past end of life",
+      "why": "matches SW-207 (approved)"
      }
     ],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-208",
+      "title": "Partition the primary database by tenant",
+      "verdict": "new",
+      "decision": "parked",
+      "risk": 6,
+      "weeks": 16,
+      "build": 64000,
+      "usd": 34914,
+      "evidence": [
+       "Incidents: 2 sev-2 outages on the primary database; billing: $2,095 per Enterprise tenant per month and rising"
+      ],
+      "options": "A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost).",
+      "migration": "Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
+      "bumped": []
+     },
+     {
+      "key": "SW-202",
+      "title": "Move bulk export to an async worker and object storage",
+      "verdict": "upgraded SW-202",
+      "decision": "approved",
+      "risk": 4,
+      "weeks": 10,
+      "build": 40000,
+      "usd": 8728,
+      "evidence": [
+       "Monitoring: export p95 latency 6,421 ms and rising every week"
+      ],
+      "options": "A: bigger thread pool (2 wks, buys a quarter). B: worker queue + S3 (10 wks). C: rewrite export as a separate service (20 wks).",
+      "migration": "Dual-write for two weeks behind a flag, move Enterprise tenants first, retire the old path.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 8,
@@ -2163,9 +3770,55 @@
      {
       "title": "Theme switcher",
       "why": "matches SW-203 (rejected at $0); evidence now $0"
+     },
+     {
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "why": "matches SW-206 (shipped)"
+     },
+     {
+      "title": "Move bulk export to an async worker and object storage",
+      "why": "matches SW-202 (approved)"
+     },
+     {
+      "title": "Upgrade from Python 3.8, past end of life",
+      "why": "matches SW-207 (approved)"
      }
     ],
-    "blocked": []
+    "blocked": [],
+    "platform": [
+     {
+      "key": "SW-209",
+      "title": "Phase 1 of SW-208",
+      "verdict": "phase split",
+      "decision": "approved",
+      "risk": 9,
+      "weeks": 4,
+      "build": 16000,
+      "usd": 52371,
+      "evidence": [
+       "Incidents: 3 sev-2 outages on the primary database; billing: $2,130 per Enterprise tenant per month and rising"
+      ],
+      "options": "",
+      "migration": "",
+      "bumped": []
+     },
+     {
+      "key": "SW-208",
+      "title": "Partition the primary database by tenant",
+      "verdict": "risk grew",
+      "decision": "parked",
+      "risk": 9,
+      "weeks": 16,
+      "build": 64000,
+      "usd": 52371,
+      "evidence": [
+       "Incidents: 3 sev-2 outages on the primary database; billing: $2,130 per Enterprise tenant per month and rising"
+      ],
+      "options": "A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost).",
+      "migration": "Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
+      "bumped": []
+     }
+    ]
    },
    {
     "week": 9,
@@ -2182,9 +3835,26 @@
      {
       "title": "Change history for every sheet",
       "why": "matches SW-205 (rejected at $32,847); evidence now $44,015"
+     },
+     {
+      "title": "Partition the primary database by tenant",
+      "why": "matches SW-209 (approved)"
+     },
+     {
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "why": "matches SW-206 (shipped)"
+     },
+     {
+      "title": "Move bulk export to an async worker and object storage",
+      "why": "matches SW-202 (approved)"
+     },
+     {
+      "title": "Upgrade from Python 3.8, past end of life",
+      "why": "matches SW-207 (approved)"
      }
     ],
-    "blocked": []
+    "blocked": [],
+    "platform": []
    },
    {
     "week": 10,
@@ -2205,9 +3875,26 @@
      {
       "title": "Theme switcher",
       "why": "matches SW-203 (rejected at $0); evidence now $0"
+     },
+     {
+      "title": "Partition the primary database by tenant",
+      "why": "matches SW-209 (approved)"
+     },
+     {
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "why": "matches SW-206 (shipped)"
+     },
+     {
+      "title": "Move bulk export to an async worker and object storage",
+      "why": "matches SW-202 (approved)"
+     },
+     {
+      "title": "Upgrade from Python 3.8, past end of life",
+      "why": "matches SW-207 (approved)"
      }
     ],
-    "blocked": []
+    "blocked": [],
+    "platform": []
    },
    {
     "week": 11,
@@ -2249,9 +3936,26 @@
      {
       "title": "Theme switcher",
       "why": "matches SW-203 (rejected at $0); evidence now $0"
+     },
+     {
+      "title": "Partition the primary database by tenant",
+      "why": "matches SW-209 (approved)"
+     },
+     {
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "why": "matches SW-206 (shipped)"
+     },
+     {
+      "title": "Move bulk export to an async worker and object storage",
+      "why": "matches SW-202 (approved)"
+     },
+     {
+      "title": "Upgrade from Python 3.8, past end of life",
+      "why": "matches SW-207 (shipped)"
      }
     ],
-    "blocked": []
+    "blocked": [],
+    "platform": []
    },
    {
     "week": 12,
@@ -2272,9 +3976,26 @@
      {
       "title": "Theme switcher",
       "why": "matches SW-203 (rejected at $0); evidence now $0"
+     },
+     {
+      "title": "Partition the primary database by tenant",
+      "why": "matches SW-209 (approved)"
+     },
+     {
+      "title": "Replace the SDS PDF parser and its vulnerable library",
+      "why": "matches SW-206 (shipped)"
+     },
+     {
+      "title": "Move bulk export to an async worker and object storage",
+      "why": "matches SW-202 (approved)"
+     },
+     {
+      "title": "Upgrade from Python 3.8, past end of life",
+      "why": "matches SW-207 (shipped)"
      }
     ],
-    "blocked": []
+    "blocked": [],
+    "platform": []
    }
   ],
   "tickets": [
@@ -2341,7 +4062,7 @@
    {
     "key": "SW-202",
     "summary": "Refactor export job queue",
-    "status": "Parked",
+    "status": "Approved",
     "history": [
      [
       1,
@@ -2352,9 +4073,22 @@
       1,
       "product-lead",
       "Parked"
+     ],
+     [
+      7,
+      "roadmap-bot",
+      "Proposed"
+     ],
+     [
+      7,
+      "engineering-lead",
+      "Approved"
      ]
     ],
-    "comments": []
+    "comments": [
+     "week 7: Platform lane, risk score 4. Design proposal:\n*Problem*\n- Monitoring: export p95 latency 6,421 ms and rising every week\n\n*Options*\nA: bigger thread pool (2 wks, buys a quarter). B: worker queue + S3 (10 wks). C: rewrite export as a separate service (20 wks).\n\n*Recommended migration*\nDual-write for two weeks behind a flag, move Enterprise tenants first, retire the old path.\n\n*Effort*: 10 engineer-weeks ($40,000)  *Upkeep*: $4,000/yr  *Owner*: Platform team\n*Revenue exposed to this risk*: $8,728",
+     "week 7, roadmap-bot: upgraded SW-202"
+    ]
    },
    {
     "key": "SW-203",
@@ -2436,6 +4170,133 @@
       7,
       "product-lead",
       "Rejected"
+     ]
+    ],
+    "comments": []
+   },
+   {
+    "key": "SW-206",
+    "summary": "Replace the SDS PDF parser and its vulnerable library",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      2,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      6,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      7,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": [
+     "week 6, platform-team: Design implemented; PR opened",
+     "week 7, platform-team: Deployed, release 2026.7"
+    ]
+   },
+   {
+    "key": "SW-207",
+    "summary": "Upgrade from Python 3.8, past end of life",
+    "status": "Done",
+    "history": [
+     [
+      1,
+      "created",
+      "Proposed"
+     ],
+     [
+      1,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      7,
+      "platform-team",
+      "In Progress"
+     ],
+     [
+      10,
+      "platform-team",
+      "In Review"
+     ],
+     [
+      11,
+      "platform-team",
+      "Done"
+     ]
+    ],
+    "comments": [
+     "week 10, platform-team: Design implemented; PR opened",
+     "week 11, platform-team: Deployed, release 2026.11"
+    ]
+   },
+   {
+    "key": "SW-208",
+    "summary": "Partition the primary database by tenant",
+    "status": "Parked",
+    "history": [
+     [
+      7,
+      "created",
+      "Proposed"
+     ],
+     [
+      7,
+      "engineering-lead",
+      "Parked"
+     ],
+     [
+      8,
+      "roadmap-bot",
+      "Proposed"
+     ],
+     [
+      8,
+      "engineering-lead",
+      "Parked"
+     ]
+    ],
+    "comments": [
+     "week 8: Platform lane, risk score 9. Design proposal:\n*Problem*\n- Incidents: 3 sev-2 outages on the primary database; billing: $2,130 per Enterprise tenant per month and rising\n\n*Options*\nA: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost).\n\n*Recommended migration*\nPartition the largest tables first; move Enterprise tenants in waves with rollback at each wave.\n\n*Effort*: 16 engineer-weeks ($64,000)  *Upkeep*: $9,600/yr  *Owner*: Platform team + DBA\n*Revenue exposed to this risk*: $52,371",
+     "week 8, roadmap-bot: risk grew",
+     "week 8: Escalated to CTO: risk 9 exceeds what the platform budget can absorb this quarter. Phase 1 (read replicas, 4 weeks) filed to cut outage risk now."
+    ]
+   },
+   {
+    "key": "SW-209",
+    "summary": "Phase 1: partition the primary database by tenant (read replicas)",
+    "status": "In Progress",
+    "history": [
+     [
+      8,
+      "created",
+      "Proposed"
+     ],
+     [
+      8,
+      "engineering-lead",
+      "Approved"
+     ],
+     [
+      11,
+      "platform-team",
+      "In Progress"
      ]
     ],
     "comments": []
