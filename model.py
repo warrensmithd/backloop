@@ -61,7 +61,7 @@ class ClaudeModel:
                   + "\n".join(f"- {e}" for e in evidence) + kind +
                   "\n\nReturn JSON only: {\"title\": short feature name as a PM would write it, "
                   "\"spec\": two or three sentences on the problem and the approach, \"diff\": a minimal unified diff for that file, under 40 lines"
-                  + (", \"stories\": the 3 to 6 stories this work really needs, each {\"title\": short, \"weeks\": engineer-weeks as a number}, "
+                  + (", \"stories\": the 3 to 6 stories this work really needs, each {\"title\": under 60 characters, \"detail\": one sentence of scope, \"weeks\": engineer-weeks as a number}, "
                      "covering every moving part (data, workflow, notifications, review, edge cases), not only the code in this file" if want_stories else "")
                   + "}. Do not quote counts of deals, accounts or dollars in the title or spec: the ticket lists the evidence separately. "
                   "Do not estimate cost, value or priority.")
@@ -75,7 +75,8 @@ class ClaudeModel:
             if want_stories:
                 s = d.get("stories")
                 if not isinstance(s, list) or not s: raise ValueError("no story breakdown")
-                d["stories"] = [{"title": str(x["title"])[:120], "weeks": float(x["weeks"])} for x in s[:8]]
+                short = lambda t: t if len(t) <= 80 else t[:80].rsplit(" ", 1)[0] + "..."
+                d["stories"] = [{"title": short(str(x["title"])), "detail": str(x.get("detail", ""))[:400], "weeks": float(x["weeks"])} for x in s[:8]]
             d["by"] = self.m
             print(f"  drafted by {self.m}: {d['title']}")
             return d

@@ -62,11 +62,14 @@ def proposals(w, rnd):
     if rnd[w][1] < .6: add("Theme switcher", "Pendo: dashboard sessions up 4%")
     return list(P.values())
 
-def cost(p):
-    """Code's job: cost and payback, never the model's."""
+def pl(n, word): return f"{n:g} {word}" + ("" if n == 1 else "s")
+
+def cost(p, weeks=None):
+    """Code's job: cost and payback, never the model's. weeks overrides the rule estimate."""
     b, path, ew, up, hum, role = CAT[p["title"]]
+    ew = weeks or ew
     if b == "Metric only" and p["usd"] > 0: b = "New revenue"
-    build = ew * RATE; upkeep = round(build * up) + hum; value = p["usd"] * WIN
+    build = int(round(ew * RATE)); upkeep = int(round(build * up)) + hum; value = p["usd"] * WIN
     return dict(bucket=b, path=path, weeks=ew, build=build, upkeep=upkeep, human=role, value=value,
                 payback_months=round((build + upkeep) / value * 12, 1) if value else None)
 
@@ -89,10 +92,15 @@ def check(p, R):
     if last["status"] == "rejected": return "resurfaced" if p["usd"] >= 1.5 * last["usd"] + 50000 or grew else "suppressed"
     return "merged" if p["usd"] > last["usd"] * 1.2 or grew else "suppressed"
 
+def severe(p):
+    """A usage signal bad enough that no lead would reject it outright: completion under 40%."""
+    return any(re.search(r"completes (\d+)%", x) and int(re.search(r"completes (\d+)%", x)[1]) < 40 for x in p["evidence"])
+
 def simulated_approver(p):
     """Stands in for a person in the benchmark only."""
     if p["bucket"] == "Metric only": return "rejected"
     n = p.get("n_accounts", 0)
+    if p["usd"] == 0 and severe(p): return "parked"          # a serious usage problem waits for revenue evidence
     if p["usd"] >= 250000 or (n >= 4 and p["usd"] >= 100000): return "approved"
     if n >= 3 and p["bucket"] != "Tech debt": return "parked"   # broad support is never rejected outright
     if p["bucket"] == "Tech debt": return "parked"
@@ -100,6 +108,7 @@ def simulated_approver(p):
 
 from jira import MockJira, when
 EPIC_WEEKS = 4      # work this size or larger is an epic with stories, not one story
+SETTLE = 6          # weeks a release runs before its outcome is judged; no new proposals on that code meanwhile
 from model import get_model, guard
 from arch import platform_proposals, design_doc, engineering_lead
 
@@ -109,10 +118,10 @@ ASSUME = (f"*Assumptions*: ${RATE:,} per engineer-week, loaded. {WIN:.0%} of los
 def stories_block(p):
     s = p.get("stories") or []
     if not s: return ""
-    total = sum(x["weeks"] for x in s); est = p.get("weeks", 0)
-    lines = "\n".join(f"- {x['title']} ({x['weeks']:g} wks)" for x in s)
+    total = sum(x["weeks"] for x in s); est = p.get("weeks_rules") or p.get("weeks", 0)
+    lines = "\n".join(f"- {x['title']} ({pl(x['weeks'], 'wk')})" for x in s)
     check = (f"*Estimate check*: the stories add to {total:g} weeks against the {est:g}-week estimate. "
-             + ("Re-estimate before approving." if est and abs(total - est) / est > .25 else "Within 25%."))
+             + ("Over 25% apart, so cost and payback use the larger figure." if est and abs(total - est) / est > .25 else "Within 25%."))
     return f"\n\n*Planned stories*\n{lines}\n{check}"
 
 def describe(p):
@@ -120,9 +129,18 @@ def describe(p):
     pb = f"{p['payback_months']} months" if p["payback_months"] else "no revenue case"
     n = p.get("n_accounts", 0)
     return (f"{p.get('spec', '')}\n\n*Why*\n{ev}\n\n*Bucket*: {p['bucket']}\n*Code*: {p['path']}\n"
-            f"*Build*: ${p['build']:,} ({p.get('weeks', 0):g} engineer-weeks)  *Upkeep*: ${p['upkeep']:,}/yr  *Human role*: {p['human']}\n"
-            f"*Customers behind it*: {n} {'account' if n == 1 else 'accounts'}  *At stake*: ${p['usd']:,}  *Win-back*: ${p['value']:,.0f}  *Payback*: {pb}"
-            + stories_block(p) + f"\n{ASSUME}\n*Written by*: {p.get('drafted_by') or 'unknown'}. Numbers, bucket and decision are set by code, never the model.\n\n*Draft change*\n{{code}}\n{p.get('diff', '') or 'No code change drafted.'}\n{{code}}")
+            f"*Build*: ${p['build']:,} ({pl(p.get('weeks', 0), 'engineer-week')}"
+            + (f", raised from the rule estimate of {pl(p['weeks_rules'], 'week')} to match the story breakdown" if p.get("weeks_rules") else "") + ")"
+            + f"  *Upkeep*: ${p['upkeep']:,}/yr  *Human role*: {p['human']}\n"
+            f"*Customers behind it*: {pl(n, 'account')}  *At stake*: ${p['usd']:,}  *Win-back*: ${p['value']:,.0f}  *Payback*: {pb}"
+            + stories_block(p) + (f"\n*Draft check*: {p['diff_note']}" if p.get("diff_note") else "") + f"\n{ASSUME}\n*Written by*: {p.get('drafted_by') or 'unknown'}. Numbers, bucket and decision are set by code, never the model.\n\n*Draft change*\n{{code}}\n{p.get('diff', '') or 'No code change drafted.'}\n{{code}}")
+
+def diff_check(path, diff):
+    """Code's sanity check on the model's draft change."""
+    if not diff.strip(): return "No code change drafted."
+    if re.search(r"^--- a/", diff, re.M) and re.search(r"^@@ -0,0 ", diff, re.M):
+        return "Inconsistent: the header edits an existing file but the change starts from an empty one. Treat as a sketch."
+    return ""
 
 def priority(p):
     if p.get("lane") == "Platform": return "High" if p.get("risk", 0) >= 6 else "Medium"
@@ -133,17 +151,22 @@ def reason(p, d):
     """The decision note written on the ticket: who decided, what, and on which numbers."""
     n, usd = p.get("n_accounts", 0), p["usd"]
     pb = f"payback {p['payback_months']} months" if p["payback_months"] else "no revenue case"
-    if d == "approved": return f"Approved by product lead: ${usd:,} at stake across {n} accounts, {pb}."
+    est = f" Costed at {pl(p['weeks'], 'week')}, the larger of the rule estimate and the story breakdown." if p.get("weeks_rules") else ""
+    if d == "approved": return f"Approved by product lead: ${usd:,} at stake across {pl(n, 'account')}, {pb}.{est}"
+    if d == "parked" and usd == 0 and severe(p):
+        sig = next(x for x in p["evidence"] if "completes" in x)
+        return (f"Parked by product lead: serious usage problem ({sig.split(': ', 1)[1]}) but no revenue evidence yet. "
+                "Returns as soon as a deal or renewal is tied to it.")
     if p["bucket"] == "Metric only": return "Rejected by product lead: metric only, no customer or revenue case."
     if p["bucket"] == "Tech debt": return "Parked by product lead: tech debt with no customer case yet; waits for capacity or platform review."
-    if d == "parked": return (f"Parked by product lead: {n} accounts and ${usd:,} at stake, below the approval bar "
+    if d == "parked": return (f"Parked by product lead: {pl(n, 'account')} and ${usd:,} at stake, below the approval bar "
                               "($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join.")
-    return f"Rejected by product lead: ${usd:,} across {n} accounts is below the bar. Returns only if the evidence grows materially."
+    return f"Rejected by product lead: ${usd:,} across {pl(n, 'account')} is below the bar. Returns only if the evidence grows materially."
 
 def delta(p, last):
     new = [x for x in dict.fromkeys(p["evidence"]) if x not in set(last.get("ev", []))]
     head = (f"Evidence grew since {when(last['week'])}: ${last['usd']:,} to ${p['usd']:,} at stake, "
-            f"{last['accts']} to {p.get('n_accounts', 0)} accounts.") if last.get("week") else f"Evidence now ${p['usd']:,} at stake."
+            f"{pl(last['accts'], 'account')} to {pl(p.get('n_accounts', 0), 'account')}.") if last.get("week") else f"Evidence now ${p['usd']:,} at stake."
     return head + ("\nNew evidence:\n" + "\n".join(f"- {x}" for x in new) if new else "")
 
 def spawn_stories(J, key, p, wk, by):
@@ -151,7 +174,7 @@ def spawn_stories(J, key, p, wk, by):
     if J.get_fields(key).get("type") != "Epic" or J.get_fields(key).get("children"): return
     kids = []
     for i, s in enumerate(p.get("stories") or []):
-        c = J.create(s["title"], f"Part of {key}: {p['title']}.\n\n*Estimate*: {s['weeks']:g} engineer-weeks",
+        c = J.create(s["title"], f"Part of {key}: {p['title']}.\n\n{s.get('detail', '')}\n\n*Estimate*: {pl(s['weeks'], 'engineer-week')}",
                      ["ai-proposed-child", p["bucket"].lower().replace(" ", "-")],
                      {"code_path": f"{p['path']}#story-{i + 1}", "usd_at_decision": 0, "weeks": s["weeks"], "epic": key},
                      wk, issuetype="Story", parent=key, priority=priority(p))
@@ -159,18 +182,24 @@ def spawn_stories(J, key, p, wk, by):
     J.set_fields(key, children=kids)
     if kids: J.comment(key, f"{len(kids)} stories created: " + ", ".join(kids), wk)
 
+PARALLEL = 2   # stories a team works on at once inside one epic
+
 def move(J, key, to, wk, by, note=""):
-    """Move a ticket and, if it is an epic, its stories with it."""
+    """Move a ticket and its stories. Stories start a couple at a time, not all at once."""
     J.transition(key, to, wk, by=by, note=note)
-    for c in J.get_fields(key).get("children", []):
-        if J.status(c) != to and to in ("In Progress", "In Review", "Done"):
-            try: J.transition(c, to, wk, by=by)
+    kids = J.get_fields(key).get("children", [])
+    path = {"In Progress": ["In Progress"], "In Review": ["In Progress", "In Review"], "Done": ["In Progress", "In Review", "Done"]}.get(to, [])
+    targets = kids[:PARALLEL] if to == "In Progress" else kids
+    for c in targets:
+        for step in path:
+            if J.status(c) in (step, "Done"): continue
+            try: J.transition(c, step, wk, by=by)
             except ValueError: pass
 
 def register(J):
     """The register is Jira: every ai-proposed ticket, its last decision and the money at that decision."""
     return [dict(title=i["summary"], path=i["fields"]["code_path"], usd=i["fields"]["usd_at_decision"], accts=i["fields"].get("accounts_at_decision", 0), lane=i["fields"].get("lane", "Product"),
-                 ev=i["fields"].get("evidence_at_decision", []), week=i["fields"].get("week_at_decision"),
+                 ev=i["fields"].get("evidence_at_decision", []), week=i["fields"].get("week_at_decision"), done_week=i["fields"].get("done_week"),
                  status={"Done": "shipped", "In Progress": "approved", "In Review": "approved"}.get(i["status"], i["status"].lower()),
                  key=i["key"]) for i in J.search()]
 
@@ -183,9 +212,10 @@ def run(use_register, seed=7, jira=None):
             st = J.status(key)
             nxt = {"Approved": "In Progress", "In Progress": "In Review", "In Review": "Done"}[st]
             note = {"In Progress": "Build started by product engineering.", "In Review": "Code complete; pull request opened for review.",
-                    "Done": f"Deployed to production in release 2026.{wk}. Revenue is measured from here."}[nxt]
+                    "Done": (f"Deployed to production in release 2026.{wk}, behind a feature flag. Settling until {when(wk + SETTLE)}: "
+                             "no new proposals on this code, and the outcome review then compares revenue, renewals and usage with the forecast.")}[nxt]
             move(J, key, nxt, wk, by="dev-team", note=note)
-            if nxt == "Done": build_queue.remove(key)
+            if nxt == "Done": build_queue.remove(key); J.set_fields(key, done_week=wk)
         R = register(J); wl = {"week": wk, "shown": [], "filtered": [], "blocked": []}; log.append(wl)
         for p in proposals(w, rnd):
             p.update(cost(p))
@@ -195,10 +225,16 @@ def run(use_register, seed=7, jira=None):
             if g != "ok": blocked += 1; wl["blocked"].append({"path": p["path"], "why": g}); continue
             p["title"], p["spec"], p["diff"], p["stories"] = d["title"], d["spec"], d["diff"], d.get("stories", [])
             p["drafted_by"] = d.get("by", "")
+            total = sum(x["weeks"] for x in p["stories"])
+            if total > p["weeks"] * 1.25:                         # trust the fuller breakdown, not the rule of thumb
+                rules = p["weeks"]; p.update(cost(p | {"title": next(t for t, c in CAT.items() if c[1] == p["path"])}, weeks=total)); p["weeks_rules"] = rules
+            p["diff_note"] = diff_check(p["path"], p["diff"])
             v = check(p, R) if use_register else "new"
             if v == "suppressed":
                 last = [r for r in R if r["path"] == p["path"] or same_title(r["title"], p["title"])][-1]
-                wl["filtered"].append({"title": p["title"], "why": f"matches {last['key']} ({last['status']} at ${last['usd']:,}); evidence now ${p['usd']:,}"})
+                why = (f"settling: {last['key']} shipped in week {last['done_week']}; outcome review at {when(last['done_week'] + SETTLE)}"
+                       if last.get("done_week") else f"matches {last['key']} ({last['status']} at ${last['usd']:,}); evidence now ${p['usd']:,}")
+                wl["filtered"].append({"title": p["title"], "why": why})
                 continue
             shown += 1; rep += p["title"] in seen; seen.add(p["title"])
             prior = [r for r in R if r["path"] == p["path"] or same_title(r["title"], p["title"])] if use_register else []

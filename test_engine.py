@@ -47,3 +47,22 @@ def test_one_big_deal_alone_not_enough():
 def test_rejected_returns_on_breadth():
     R2 = [dict(title="Supplier reminder automation", path="src/suppliers/requests.py", usd=60000, accts=1, status="rejected", key="SW-1")]
     assert check(dict(title="x", path="src/suppliers/requests.py", usd=70000, n_accounts=3), R2) == "resurfaced"
+
+import engine as E
+def _p(**k):
+    p = dict(title="Automated supplier chase emails", evidence=["Salesforce: lost X"], usd=360150, n_accounts=6)
+    p.update(k); p.update(E.cost(p)); return p
+def test_cost_uses_story_total_when_far_above_estimate():
+    p = _p(); assert p["weeks"] == 4
+    p.update(E.cost(p, weeks=8.5)); assert p["build"] == 34000 and p["payback_months"] > 5
+def test_severe_usage_only_is_parked_not_rejected():
+    p = dict(bucket="Reduced churn", usd=0, n_accounts=0, evidence=["Pendo: bulk_export completes 30% for Enterprise"])
+    assert E.simulated_approver(p) == "parked"
+def test_mild_usage_only_is_still_rejected():
+    p = dict(bucket="New revenue", usd=0, n_accounts=0, evidence=["Pendo: x completes 55% for Enterprise"])
+    assert E.simulated_approver(p) == "rejected"
+def test_diff_check_flags_inconsistent_header():
+    assert E.diff_check("a.py", "--- a/a.py\n+++ b/a.py\n@@ -0,0 +1,3 @@\n+x").startswith("Inconsistent")
+    assert E.diff_check("a.py", "--- /dev/null\n+++ b/a.py\n@@ -0,0 +1,3 @@\n+x") == ""
+def test_plural():
+    assert E.pl(1, "account") == "1 account" and E.pl(6, "account") == "6 accounts" and E.pl(1.5, "wk") == "1.5 wks"

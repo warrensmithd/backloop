@@ -41,6 +41,17 @@ Both lanes share one register in Jira. When a platform design touches code that 
 - Every decision is written on the ticket with who made it and the numbers it rested on; re-opened ideas get a comment showing only what changed.
 - Every dollar at stake has its own evidence line (deal or renewal, account, amount). Each ticket states its assumptions and a simulated date for each week.
 - Priority comes from payback (High under 3 months) or platform risk; metric-only ideas are Low.
+- When the stories add to more than 25% over the rule estimate, cost and payback use the larger figure, and the ticket shows both.
+- A severe usage problem with no revenue evidence yet is parked, not rejected.
+
+## Cadence
+
+| Clock | Cadence | Why |
+| --- | --- | --- |
+| Assessment | Weekly | Signals are cheap to read; the register stops repeats |
+| Decisions | Weekly in the simulation; fortnightly in practice | Leads batch approvals in a review |
+| Release | When ready, behind a feature flag | Shipping and judging are separate |
+| Measurement | 6 weeks after release (SETTLE) | Deals and renewals lag; no new proposals on that code meanwhile |
 
 ## The split
 
