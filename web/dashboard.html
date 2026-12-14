@@ -38,6 +38,7 @@ tbody tr:last-child>*{border-bottom:none}tbody tr:hover{background:#FAFBFD}
 .info{width:26px;height:26px;border-radius:999px;border:1px solid #C9CED8;background:#fff;color:var(--blue);font:700 13px Inter,sans-serif;cursor:pointer;margin-left:6px}
 .gantt{display:grid;grid-template-columns:150px repeat(13,minmax(48px,1fr));gap:4px;min-width:900px;align-items:stretch}
 .gb{border-radius:8px;padding:8px 10px;min-height:44px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;grid-row:1}
+.gb.nb{padding:8px 6px}.gb.nb b{font-size:12px;text-overflow:clip}
 .gb b,.gb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.gb span{font-size:12px}
 .ov{position:fixed;inset:0;background:rgba(20,23,31,.45);display:none;align-items:flex-start;justify-content:center;padding:48px 16px;overflow-y:auto;z-index:10}
 .ov.open{display:flex}.dlg{background:#fff;border-radius:14px;width:100%;max-width:760px;padding:28px;display:flex;flex-direction:column;gap:18px;box-shadow:0 20px 60px rgba(20,23,31,.25)}
@@ -230,7 +231,8 @@ function plan() {
   const gap = S.tgt - total;
   $('pres').innerHTML = `Lands <span style="color:var(--blue)">${usd(total)}</span> · ${gap > 0 ? `<span style="color:var(--org)">${usd(gap)} short</span>` : `<span style="color:var(--grn)">target met</span>`}`;
   $('ps').innerHTML = [['rec', 'Recommended order'], ['fifo', 'Order approved']].map(([id, l]) => `<button class="pill sq${S.plan === id ? ' on' : ''}" data-p="${id}">${l}</button>`).join('');
-  const bar = b => `<div class="gb" style="grid-column:${b.a + 1} / ${b.b + 2};background:${b.kind === 'p' ? '#FCEBDD' : b.kind === 'x' ? '#EEF0F4' : '#1F4FD1'};color:${b.kind === 'p' ? '#8A3B0A' : b.kind === 'x' ? '#3A4150' : '#fff'}"><b>${esc(b.label)}</b><span class="num">${b.sub}</span></div>`;
+  const bar = b => { const narrow = b.b - b.a < 1, key = String(b.label).split(' ')[0], ship = (String(b.sub).match(/ships W\d+/) || [''])[0];
+    return `<div class="gb${narrow ? ' nb' : ''}" title="${esc(b.label)}" style="grid-column:${b.a + 1} / ${b.b + 2};background:${b.kind === 'p' ? '#FCEBDD' : b.kind === 'x' ? '#EEF0F4' : '#1F4FD1'};color:${b.kind === 'p' ? '#8A3B0A' : b.kind === 'x' ? '#3A4150' : '#fff'}"><b>${esc(narrow ? key : b.label)}</b><span class="num">${narrow ? ship : b.sub}</span></div>`; };
   $('tracks').innerHTML = `<div class="gantt"><span style="grid-column:1;grid-row:1;font-size:13px;font-weight:600;align-self:center">Engineering, ${TEAM} people</span>${bars.map(bar).join('') || '<span class="note" style="grid-column:2/15;grid-row:1">Nothing open</span>'}</div>`
     + cto.map(b => `<div class="gantt"><span style="grid-column:1;grid-row:1;font-size:13px;font-weight:600;align-self:center">Escalated</span>${bar(b)}</div>`).join('');
   // the cost of the other order, for the explanation
