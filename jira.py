@@ -94,6 +94,7 @@ class RealJira:
             if issuetype == "Epic" and not getattr(self, "_epic_ok", True): f["issuetype"] = {"name": "Story"}
             key = self._r("POST", "issue", json={"fields": f})["key"]
         self._r("PUT", f"issue/{key}/properties/backloop", json={**fields, "created_week": week, "type": issuetype, "stage": "Proposed"})
+        self._mine = getattr(self, "_mine", {}); self._mine[key] = list(labels)   # read-your-own-writes for search
         return key
     def set_priority(self, key, name):
         try: self._r("PUT", f"issue/{key}", json={"fields": {"priority": {"name": name}}})
@@ -137,14 +138,22 @@ class RealJira:
         cur = self._r("GET", f"issue/{key}/properties/backloop")["value"]; cur.update(fields)
         self._r("PUT", f"issue/{key}/properties/backloop", json=cur)
     def search(self, label="ai-proposed"):
-        out, start = [], 0
+        """JQL search is eventually consistent in Jira Cloud: a ticket created seconds ago may be missing.
+        So results are merged with every ticket this run created itself (read-your-own-writes)."""
+        out, start, inv = [], 0, {v: k for k, v in self.MAP.items()}
+        def row(key, summary, labels, status):
+            p = self.get_fields(key)
+            return dict(key=key, summary=summary, labels=labels, status=p.get("stage") or inv.get(status, status), fields=p)
         while True:
             r = self._r("POST", "search/jql", json={"jql": f'project = "{self.project}" AND labels = "{label}" ORDER BY created',
                         "fields": ["summary", "status", "labels"], "maxResults": 100, **({"nextPageToken": start} if start else {})})
             for i in r["issues"]:
-                p = self._r("GET", f"issue/{i['key']}/properties/backloop")["value"]
-                inv = {v: k for k, v in self.MAP.items()}
-                out.append(dict(key=i["key"], summary=i["fields"]["summary"], labels=i["fields"]["labels"],
-                                status=p.get("stage") or inv.get(i["fields"]["status"]["name"], i["fields"]["status"]["name"]), fields=p))
+                out.append(row(i["key"], i["fields"]["summary"], i["fields"]["labels"], i["fields"]["status"]["name"]))
             start = r.get("nextPageToken")
-            if not start: return out
+            if not start: break
+        seen = {o["key"] for o in out}
+        for key, labels in getattr(self, "_mine", {}).items():
+            if label in labels and key not in seen:
+                f = self._r("GET", f"issue/{key}?fields=summary,status,labels")["fields"]
+                out.append(row(key, f["summary"], f["labels"], f["status"]["name"]))
+        return sorted(out, key=lambda o: int(o["key"].split("-")[1]))
