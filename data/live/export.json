@@ -5,848 +5,299 @@
  "win": 0.3,
  "weeks": 14,
  "summary": {
-  "filtered": 36,
-  "settling": 0,
-  "repeats_stopped": 36,
-  "shown": 15,
-  "platform": 22
+  "filtered": 57,
+  "settling": 1,
+  "repeats_stopped": 56,
+  "shown": 7,
+  "platform": 6
  },
  "tickets": [
   {
-   "key": "KAN-390",
-   "title": "Phase 1: partition the primary database by tenant (read replicas)",
-   "status": "In Progress",
-   "type": "Story",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "db/primary#phase1",
-    "usd_at_decision": 69828,
-    "build": 16000,
-    "upkeep": 1600,
-    "lane": "Platform",
-    "weeks": 4,
-    "risk": 12,
-    "parent": "KAN-382",
-    "first_week": 11,
-    "week_at_decision": 11,
-    "bucket": "Platform risk",
-    "evidence_at_decision": [
-     "Incidents: 4 sev-2 outages on the primary database; billing: $2,235 per Enterprise tenant per month and rising"
-    ],
-    "human": "Platform team + DBA",
-    "title": "Phase 1 of KAN-382",
-    "spec": "Read replicas to take load off the primary database while the CTO decides on the full partition.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "created_week": 11,
-    "type": "Story",
-    "stage": "In Progress"
-   },
-   "children": [],
-   "comments": [
-    "Week 11 (16 Nov 2026): Approved by engineering lead: phase 1 of KAN-382, 4 weeks.",
-    "Week 12 (23 Nov 2026): Build started by the platform team."
-   ]
-  },
-  {
-   "key": "KAN-389",
-   "title": "Phase 1: partition the primary database by tenant (read replicas)",
-   "status": "Approved",
-   "type": "Story",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "db/primary#phase1",
-    "usd_at_decision": 52371,
-    "build": 16000,
-    "upkeep": 1600,
-    "lane": "Platform",
-    "weeks": 4,
-    "risk": 9,
-    "parent": "KAN-388",
-    "first_week": 10,
-    "week_at_decision": 10,
-    "bucket": "Platform risk",
-    "evidence_at_decision": [
-     "Incidents: 3 sev-2 outages on the primary database; billing: $2,200 per Enterprise tenant per month and rising"
-    ],
-    "human": "Platform team + DBA",
-    "title": "Phase 1 of KAN-388",
-    "spec": "Read replicas to take load off the primary database while the CTO decides on the full partition.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "created_week": 10,
-    "type": "Story",
-    "stage": "Approved"
-   },
-   "children": [],
-   "comments": [
-    "Week 10 (9 Nov 2026): Approved by engineering lead: phase 1 of KAN-388, 4 weeks."
-   ]
-  },
-  {
-   "key": "KAN-388",
-   "title": "Partition the primary database by tenant",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "db/primary",
-    "usd_at_decision": 52371,
-    "build": 64000,
-    "upkeep": 9600,
-    "lane": "Platform",
-    "weeks": 16,
-    "risk": 9,
-    "created_week": 10,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 10,
-    "week_at_decision": 10,
-    "evidence_at_decision": [
-     "Incidents: 3 sev-2 outages on the primary database; billing: $2,200 per Enterprise tenant per month and rising"
-    ],
-    "human": "Platform team + DBA",
-    "decision": "parked",
-    "title": "Partition the primary database by tenant",
-    "spec": "Options: A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost). Migration: Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "stories_total": 16,
-    "escalated": true
-   },
-   "children": [],
-   "comments": [
-    "Week 10 (9 Nov 2026): Parked by engineering lead: risk 9, but 16 weeks does not fit the reserved platform budget (32 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
-    "Week 10 (9 Nov 2026): Escalated to CTO: risk 9 is too high to wait, and the full fix does not fit this quarter's platform budget. Phase 1 (read replicas, 4 weeks) filed as a story under this epic to cut outage risk now."
-   ]
-  },
-  {
-   "key": "KAN-387",
-   "title": "Phase 1: partition the primary database by tenant (read replicas)",
-   "status": "Approved",
-   "type": "Story",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "db/primary#phase1",
-    "usd_at_decision": 52371,
-    "build": 16000,
-    "upkeep": 1600,
-    "lane": "Platform",
-    "weeks": 4,
-    "risk": 9,
-    "parent": "KAN-386",
-    "first_week": 9,
-    "week_at_decision": 9,
-    "bucket": "Platform risk",
-    "evidence_at_decision": [
-     "Incidents: 3 sev-2 outages on the primary database; billing: $2,165 per Enterprise tenant per month and rising"
-    ],
-    "human": "Platform team + DBA",
-    "title": "Phase 1 of KAN-386",
-    "spec": "Read replicas to take load off the primary database while the CTO decides on the full partition.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "created_week": 9,
-    "type": "Story",
-    "stage": "Approved"
-   },
-   "children": [],
-   "comments": [
-    "Week 9 (2 Nov 2026): Approved by engineering lead: phase 1 of KAN-386, 4 weeks."
-   ]
-  },
-  {
-   "key": "KAN-386",
-   "title": "Partition the primary database by tenant",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "db/primary",
-    "usd_at_decision": 52371,
-    "build": 64000,
-    "upkeep": 9600,
-    "lane": "Platform",
-    "weeks": 16,
-    "risk": 9,
-    "created_week": 9,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 9,
-    "week_at_decision": 9,
-    "evidence_at_decision": [
-     "Incidents: 3 sev-2 outages on the primary database; billing: $2,165 per Enterprise tenant per month and rising"
-    ],
-    "human": "Platform team + DBA",
-    "decision": "parked",
-    "title": "Partition the primary database by tenant",
-    "spec": "Options: A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost). Migration: Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "stories_total": 16,
-    "escalated": true
-   },
-   "children": [],
-   "comments": [
-    "Week 9 (2 Nov 2026): Parked by engineering lead: risk 9, but 16 weeks does not fit the reserved platform budget (28 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
-    "Week 9 (2 Nov 2026): Escalated to CTO: risk 9 is too high to wait, and the full fix does not fit this quarter's platform budget. Phase 1 (read replicas, 4 weeks) filed as a story under this epic to cut outage risk now."
-   ]
-  },
-  {
-   "key": "KAN-385",
-   "title": "Phase 1: partition the primary database by tenant (read replicas)",
-   "status": "Approved",
-   "type": "Story",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "db/primary#phase1",
-    "usd_at_decision": 52371,
-    "build": 16000,
-    "upkeep": 1600,
-    "lane": "Platform",
-    "weeks": 4,
-    "risk": 9,
-    "parent": "KAN-384",
-    "first_week": 8,
-    "week_at_decision": 8,
-    "bucket": "Platform risk",
-    "evidence_at_decision": [
-     "Incidents: 3 sev-2 outages on the primary database; billing: $2,130 per Enterprise tenant per month and rising"
-    ],
-    "human": "Platform team + DBA",
-    "title": "Phase 1 of KAN-384",
-    "spec": "Read replicas to take load off the primary database while the CTO decides on the full partition.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "created_week": 8,
-    "type": "Story",
-    "stage": "Approved"
-   },
-   "children": [],
-   "comments": [
-    "Week 8 (26 Oct 2026): Approved by engineering lead: phase 1 of KAN-384, 4 weeks."
-   ]
-  },
-  {
-   "key": "KAN-384",
-   "title": "Partition the primary database by tenant",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "db/primary",
-    "usd_at_decision": 52371,
-    "build": 64000,
-    "upkeep": 9600,
-    "lane": "Platform",
-    "weeks": 16,
-    "risk": 9,
-    "created_week": 8,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 8,
-    "week_at_decision": 8,
-    "evidence_at_decision": [
-     "Incidents: 3 sev-2 outages on the primary database; billing: $2,130 per Enterprise tenant per month and rising"
-    ],
-    "human": "Platform team + DBA",
-    "decision": "parked",
-    "title": "Partition the primary database by tenant",
-    "spec": "Options: A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost). Migration: Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "stories_total": 16,
-    "escalated": true
-   },
-   "children": [],
-   "comments": [
-    "Week 8 (26 Oct 2026): Parked by engineering lead: risk 9, but 16 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
-    "Week 8 (26 Oct 2026): Escalated to CTO: risk 9 is too high to wait, and the full fix does not fit this quarter's platform budget. Phase 1 (read replicas, 4 weeks) filed as a story under this epic to cut outage risk now."
-   ]
-  },
-  {
-   "key": "KAN-383",
-   "title": "Upgrade from Python 3.8, past end of life",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "runtime/python3.8",
-    "usd_at_decision": 8728,
-    "build": 20000,
-    "upkeep": 0,
-    "lane": "Platform",
-    "weeks": 5,
-    "risk": 3,
-    "created_week": 7,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 7,
-    "week_at_decision": 7,
-    "evidence_at_decision": [
-     "Dependencies: Python 3.8 has been out of support for 14 months"
-    ],
-    "human": "Platform team",
-    "decision": "parked",
-    "title": "Upgrade from Python 3.8, past end of life",
-    "spec": "Options: A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk). Migration: Upgrade CI first, then services one at a time, oldest dependencies last.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "Medium",
-    "stories_total": 5
-   },
-   "children": [],
-   "comments": [
-    "Week 7 (19 Oct 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
-   ]
-  },
-  {
-   "key": "KAN-382",
-   "title": "Partition the primary database by tenant",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "db/primary",
-    "usd_at_decision": 34914,
-    "build": 64000,
-    "upkeep": 9600,
-    "lane": "Platform",
-    "weeks": 16,
-    "risk": 12,
-    "created_week": 7,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 7,
-    "week_at_decision": 11,
-    "evidence_at_decision": [
-     "Incidents: 4 sev-2 outages on the primary database; billing: $2,235 per Enterprise tenant per month and rising"
-    ],
-    "human": "Platform team + DBA",
-    "decision": "parked",
-    "title": "Partition the primary database by tenant",
-    "spec": "Options: A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost). Migration: Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "stories_total": 16,
-    "escalated": true
-   },
-   "children": [],
-   "comments": [
-    "Week 7 (19 Oct 2026): Parked by engineering lead: risk 6, but 16 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
-    "Week 11 (16 Nov 2026): Risk grew to 12; returned for a new decision.",
-    "Week 11 (16 Nov 2026): Parked by engineering lead: risk 12, but 16 weeks does not fit the reserved platform budget (36 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
-    "Week 11 (16 Nov 2026): Escalated to CTO: risk 12 is too high to wait, and the full fix does not fit this quarter's platform budget. Phase 1 (read replicas, 4 weeks) filed as a story under this epic to cut outage risk now."
-   ]
-  },
-  {
-   "key": "KAN-381",
-   "title": "Upgrade from Python 3.8, past end of life",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "runtime/python3.8",
-    "usd_at_decision": 8728,
-    "build": 20000,
-    "upkeep": 0,
-    "lane": "Platform",
-    "weeks": 5,
-    "risk": 3,
-    "created_week": 6,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 6,
-    "week_at_decision": 6,
-    "evidence_at_decision": [
-     "Dependencies: Python 3.8 has been out of support for 14 months"
-    ],
-    "human": "Platform team",
-    "decision": "parked",
-    "title": "Upgrade from Python 3.8, past end of life",
-    "spec": "Options: A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk). Migration: Upgrade CI first, then services one at a time, oldest dependencies last.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "Medium",
-    "stories_total": 5
-   },
-   "children": [],
-   "comments": [
-    "Week 6 (12 Oct 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
-   ]
-  },
-  {
-   "key": "KAN-380",
-   "title": "Replace the SDS PDF parser and its vulnerable library",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "src/parsing/sds_pdf.py",
-    "usd_at_decision": 8728,
-    "build": 32000,
-    "upkeep": 3200,
-    "lane": "Platform",
-    "weeks": 8,
-    "risk": 6,
-    "created_week": 6,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 6,
-    "week_at_decision": 6,
-    "evidence_at_decision": [
-     "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.56%; git: most-changed file"
-    ],
-    "human": "Platform team",
-    "decision": "parked",
-    "title": "Replace the SDS PDF parser and its vulnerable library",
-    "spec": "Options: A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost). Migration: Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "stories_total": 8
-   },
-   "children": [],
-   "comments": [
-    "Week 6 (12 Oct 2026): Parked by engineering lead: risk 6, but 8 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
-   ]
-  },
-  {
-   "key": "KAN-379",
-   "title": "Upgrade from Python 3.8, past end of life",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "runtime/python3.8",
-    "usd_at_decision": 8728,
-    "build": 20000,
-    "upkeep": 0,
-    "lane": "Platform",
-    "weeks": 5,
-    "risk": 3,
-    "created_week": 5,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 5,
-    "week_at_decision": 5,
-    "evidence_at_decision": [
-     "Dependencies: Python 3.8 has been out of support for 14 months"
-    ],
-    "human": "Platform team",
-    "decision": "parked",
-    "title": "Upgrade from Python 3.8, past end of life",
-    "spec": "Options: A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk). Migration: Upgrade CI first, then services one at a time, oldest dependencies last.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "Medium",
-    "stories_total": 5
-   },
-   "children": [],
-   "comments": [
-    "Week 5 (5 Oct 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
-   ]
-  },
-  {
-   "key": "KAN-378",
-   "title": "Replace the SDS PDF parser and its vulnerable library",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "src/parsing/sds_pdf.py",
-    "usd_at_decision": 8728,
-    "build": 32000,
-    "upkeep": 3200,
-    "lane": "Platform",
-    "weeks": 8,
-    "risk": 6,
-    "created_week": 5,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 5,
-    "week_at_decision": 5,
-    "evidence_at_decision": [
-     "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.59%; git: most-changed file"
-    ],
-    "human": "Platform team",
-    "decision": "parked",
-    "title": "Replace the SDS PDF parser and its vulnerable library",
-    "spec": "Options: A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost). Migration: Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "stories_total": 8
-   },
-   "children": [],
-   "comments": [
-    "Week 5 (5 Oct 2026): Parked by engineering lead: risk 6, but 8 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
-   ]
-  },
-  {
-   "key": "KAN-377",
-   "title": "Upgrade from Python 3.8, past end of life",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "runtime/python3.8",
-    "usd_at_decision": 8728,
-    "build": 20000,
-    "upkeep": 0,
-    "lane": "Platform",
-    "weeks": 5,
-    "risk": 3,
-    "created_week": 4,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 4,
-    "week_at_decision": 4,
-    "evidence_at_decision": [
-     "Dependencies: Python 3.8 has been out of support for 14 months"
-    ],
-    "human": "Platform team",
-    "decision": "parked",
-    "title": "Upgrade from Python 3.8, past end of life",
-    "spec": "Options: A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk). Migration: Upgrade CI first, then services one at a time, oldest dependencies last.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "Medium",
-    "stories_total": 5
-   },
-   "children": [],
-   "comments": [
-    "Week 4 (28 Sep 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
-   ]
-  },
-  {
-   "key": "KAN-376",
-   "title": "Replace the SDS PDF parser and its vulnerable library",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "src/parsing/sds_pdf.py",
-    "usd_at_decision": 8728,
-    "build": 32000,
-    "upkeep": 3200,
-    "lane": "Platform",
-    "weeks": 8,
-    "risk": 6,
-    "created_week": 4,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 4,
-    "week_at_decision": 4,
-    "evidence_at_decision": [
-     "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.66%; git: most-changed file"
-    ],
-    "human": "Platform team",
-    "decision": "parked",
-    "title": "Replace the SDS PDF parser and its vulnerable library",
-    "spec": "Options: A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost). Migration: Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "stories_total": 8
-   },
-   "children": [],
-   "comments": [
-    "Week 4 (28 Sep 2026): Parked by engineering lead: risk 6, but 8 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
-   ]
-  },
-  {
-   "key": "KAN-375",
-   "title": "Upgrade from Python 3.8, past end of life",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "runtime/python3.8",
-    "usd_at_decision": 8728,
-    "build": 20000,
-    "upkeep": 0,
-    "lane": "Platform",
-    "weeks": 5,
-    "risk": 3,
-    "created_week": 3,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 3,
-    "week_at_decision": 3,
-    "evidence_at_decision": [
-     "Dependencies: Python 3.8 has been out of support for 14 months"
-    ],
-    "human": "Platform team",
-    "decision": "parked",
-    "title": "Upgrade from Python 3.8, past end of life",
-    "spec": "Options: A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk). Migration: Upgrade CI first, then services one at a time, oldest dependencies last.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "Medium",
-    "stories_total": 5
-   },
-   "children": [],
-   "comments": [
-    "Week 3 (21 Sep 2026): Parked by engineering lead: risk 3, but 5 weeks does not fit the reserved platform budget (24 of 28.8 weeks committed) and nothing lower-risk can be bumped."
-   ]
-  },
-  {
-   "key": "KAN-371",
-   "title": "Replace the SDS PDF parser and its vulnerable library",
-   "status": "Approved",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "src/parsing/sds_pdf.py",
-    "usd_at_decision": 8728,
-    "build": 32000,
-    "upkeep": 3200,
-    "lane": "Platform",
-    "weeks": 8,
-    "risk": 6,
-    "created_week": 3,
-    "type": "Epic",
-    "stage": "Approved",
-    "bucket": "Platform risk",
-    "first_week": 3,
-    "week_at_decision": 3,
-    "evidence_at_decision": [
-     "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.2%; git: most-changed file"
-    ],
-    "human": "Platform team",
-    "decision": "approved",
-    "title": "Replace the SDS PDF parser and its vulnerable library",
-    "spec": "Options: A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost). Migration: Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "stories_total": 8,
-    "children": [
-     "KAN-372",
-     "KAN-373",
-     "KAN-374"
-    ]
-   },
-   "children": [
-    {
-     "key": "KAN-372",
-     "title": "Parser interface and new library behind a flag",
-     "status": "Approved",
-     "weeks": 3
-    },
-    {
-     "key": "KAN-373",
-     "title": "Side-by-side comparison on every upload for a month",
-     "status": "Approved",
-     "weeks": 3
-    },
-    {
-     "key": "KAN-374",
-     "title": "Cut over and retire pdfminer-2019",
-     "status": "Approved",
-     "weeks": 2
-    }
-   ],
-   "comments": [
-    "Week 3 (21 Sep 2026): Approved by engineering lead: risk 6; 8 weeks fits the reserved platform budget (24 of 28.8 weeks committed).",
-    "Week 3 (21 Sep 2026): 3 stories created: KAN-372, KAN-373, KAN-374"
-   ]
-  },
-  {
-   "key": "KAN-367",
-   "title": "Upgrade from Python 3.8, past end of life",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Platform",
-   "fields": {
-    "code_path": "runtime/python3.8",
-    "usd_at_decision": 8728,
-    "build": 20000,
-    "upkeep": 0,
-    "lane": "Platform",
-    "weeks": 5,
-    "risk": 3,
-    "created_week": 2,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 2,
-    "week_at_decision": 2,
-    "evidence_at_decision": [
-     "Dependencies: Python 3.8 has been out of support for 14 months"
-    ],
-    "human": "Platform team",
-    "decision": "approved",
-    "title": "Upgrade from Python 3.8, past end of life",
-    "spec": "Options: A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk). Migration: Upgrade CI first, then services one at a time, oldest dependencies last.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "Medium",
-    "stories_total": 5,
-    "children": [
-     "KAN-368",
-     "KAN-369",
-     "KAN-370"
-    ]
-   },
-   "children": [
-    {
-     "key": "KAN-368",
-     "title": "CI and test suite on Python 3.12",
-     "status": "Approved",
-     "weeks": 1
-    },
-    {
-     "key": "KAN-369",
-     "title": "Upgrade blocked dependencies",
-     "status": "Approved",
-     "weeks": 2
-    },
-    {
-     "key": "KAN-370",
-     "title": "Roll out service by service",
-     "status": "Approved",
-     "weeks": 2
-    }
-   ],
-   "comments": [
-    "Week 2 (14 Sep 2026): Approved by engineering lead: risk 3; 5 weeks fits the reserved platform budget (26 of 28.8 weeks committed).",
-    "Week 2 (14 Sep 2026): 3 stories created: KAN-368, KAN-369, KAN-370",
-    "Week 3 (21 Sep 2026): Parked by engineering lead: bumped for KAN-371, which carries more risk (6 against 3)."
-   ]
-  },
-  {
-   "key": "KAN-363",
-   "title": "Replace the SDS PDF parser and its vulnerable library",
+   "key": "KAN-404",
+   "title": "Reliable bulk export for large Enterprise libraries",
    "status": "Done",
    "type": "Epic",
-   "lane": "Platform",
+   "lane": "Product",
    "fields": {
-    "code_path": "src/parsing/sds_pdf.py",
-    "usd_at_decision": 8728,
-    "build": 32000,
-    "upkeep": 3200,
-    "lane": "Platform",
-    "weeks": 8,
-    "risk": 6,
-    "created_week": 2,
+    "code_path": "src/export/bulk.py",
+    "usd_at_decision": 366894,
+    "build": 24000,
+    "upkeep": 3600,
+    "weeks": 6,
+    "created_week": 1,
     "type": "Epic",
     "stage": "Done",
-    "bucket": "Platform risk",
-    "first_week": 2,
-    "week_at_decision": 2,
+    "accounts_at_decision": 2,
     "evidence_at_decision": [
-     "Dependencies: 3 known CVEs in pdfminer-2019; monitoring: parser error rate 2.33%; git: most-changed file"
+     "Pendo: bulk_export completes 30% for Enterprise",
+     "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
+     "Salesforce: renewal at risk OPP006, Greystone Adhesives, $173,736"
     ],
-    "human": "Platform team",
+    "week_at_decision": 6,
+    "first_week": 1,
+    "bucket": "Reduced churn",
+    "human": "None",
+    "value": 110068,
+    "payback": 3.0,
+    "weeks_rules": null,
+    "stories_total": 6.5,
+    "spec": "Pendo shows only about 30% of Enterprise bulk exports complete, and some customers with renewals at risk are affected. This may be hurting confidence in Sheetwise as their system of record, though the evidence doesn't prove it. The code for src/export/bulk.py wasn't available, so the root cause is unconfirmed. The approach is to find where exports fail, then run them in resumable batches so one bad sheet or a timeout no longer kills the whole job. Users get a clear status and a list of anything skipped. The diff is a sketch to be rebased onto the real code.",
+    "drafted_by": "claude-sonnet-5-5",
+    "title": "Bulk export that finishes for large Enterprise libraries",
+    "priority": "Medium",
     "decision": "approved",
-    "title": "Replace the SDS PDF parser and its vulnerable library",
-    "spec": "Options: A: patch in place (1 wk, CVEs only). B: swap library behind an interface (8 wks). C: managed document AI service (6 wks, adds per-page cost). Migration: Run old and new parsers side by side on every upload for a month and compare outputs before cutting over.",
-    "drafted_by": "design template (platform lane)",
-    "priority": "High",
-    "stories_total": 8,
+    "discovery_plan": {
+     "hypothesis": "Enterprise admins abandon bulk export because it fails on large libraries, and a background export with an emailed result would meet their need. It is also possible they need a different format or an API instead.",
+     "test": "Hand-run exports for a few Enterprise customers, including the renewal-at-risk accounts, and deliver the files by email. Alongside, have a designer show a clickable mock of the progress and completion-email flow and ask each customer to walk through how they would use the result.",
+     "success": "Most of the customers tested say the delivered export is usable as-is and that the background-plus-email flow fits their workflow, with no repeated request for a different format or API."
+    },
+    "discovery_result": "Passed",
+    "discovery_finding": "Pass mark met. What the designer also learned: both admins said a partial export with a failure report would unblock their audits; one asked to be emailed when it finishes, which is already in scope.",
+    "discovery_week": 8,
+    "discovery_pass_mark": "Most of the customers tested say the delivered export is usable as-is and that the background-plus-email flow fits their workflow, with no repeated request for a different format or API.",
     "children": [
-     "KAN-364",
-     "KAN-365",
-     "KAN-366"
+     "KAN-407",
+     "KAN-408",
+     "KAN-409",
+     "KAN-410",
+     "KAN-411"
     ],
     "done_week": 12
    },
    "children": [
     {
-     "key": "KAN-364",
-     "title": "Parser interface and new library behind a flag",
+     "key": "KAN-407",
+     "title": "Instrument bulk export failures by stage and size",
      "status": "Done",
-     "weeks": 3
+     "weeks": 1.0
     },
     {
-     "key": "KAN-365",
-     "title": "Side-by-side comparison on every upload for a month",
+     "key": "KAN-408",
+     "title": "Run bulk export in resumable batches",
      "status": "Done",
-     "weeks": 3
+     "weeks": 2.0
     },
     {
-     "key": "KAN-366",
-     "title": "Cut over and retire pdfminer-2019",
+     "key": "KAN-409",
+     "title": "Export status and completion email",
      "status": "Done",
-     "weeks": 2
+     "weeks": 1.5
+    },
+    {
+     "key": "KAN-410",
+     "title": "Skipped-sheet report for partial exports",
+     "status": "Done",
+     "weeks": 1.0
+    },
+    {
+     "key": "KAN-411",
+     "title": "Edge cases: duplicates, expiry, very large libraries",
+     "status": "Done",
+     "weeks": 1.0
     }
    ],
    "comments": [
-    "Week 2 (14 Sep 2026): Approved by engineering lead: risk 6; 8 weeks fits the reserved platform budget (21 of 28.8 weeks committed).",
-    "Week 2 (14 Sep 2026): 3 stories created: KAN-364, KAN-365, KAN-366",
-    "Week 7 (19 Oct 2026): Build started by the platform team.",
-    "Week 11 (16 Nov 2026): Design implemented; pull request opened for review.",
-    "Week 12 (23 Nov 2026): Deployed to production in release 2026.12. Settling until Week 18 (4 Jan 2027); the outcome review then checks the risk it was meant to remove."
+    "Week 1 (7 Sep 2026): Parked by product lead: serious usage problem (bulk_export completes 30% for Enterprise) but no revenue evidence yet. Returns as soon as a deal or renewal is tied to it.",
+    "Week 4 (28 Sep 2026): Re-opened with more evidence. Evidence grew since Week 1 (7 Sep 2026): $0 to $193,158 at stake, 0 accounts to 1 account.\nNew evidence:\nPendo: bulk_export completes 27% for Enterprise\nSalesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
+    "Week 4 (28 Sep 2026): Parked by product lead: 1 account and $193,158 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join.",
+    "Week 6 (12 Oct 2026): Re-opened with more evidence. Evidence grew since Week 4 (28 Sep 2026): $193,158 to $366,894 at stake, 1 account to 2 accounts.\nNew evidence:\nPendo: bulk_export completes 30% for Enterprise\nSalesforce: renewal at risk OPP006, Greystone Adhesives, $173,736",
+    "Week 6 (12 Oct 2026): Approved by product lead: $366,894 at stake across 2 accounts, payback 3.0 months.",
+    "Week 6 (12 Oct 2026): Discovery started: a designer tests the riskiest assumption with the customers behind it for 2 weeks. Nothing is built and no stories are created until it passes. Assumption: Enterprise admins abandon bulk export because it fails on large libraries, and a background export with an emailed result would meet their need. It is also possible they need a different format or an API instead.",
+    "Week 8 (26 Oct 2026): Discovery passed (designer, simulated in this prototype): tested with Fairhaven Paints, Greystone Adhesives. Pass mark set in advance: \"Most of the customers tested say the delivered export is usable as-is and that the background-plus-email flow fits their workflow, with no repeated request for a different format or API.\" Pass mark met. What the designer also learned: both admins said a partial export with a failure report would unblock their audits; one asked to be emailed when it finishes, which is already in scope.",
+    "Week 8 (26 Oct 2026): 5 stories created: KAN-407, KAN-408, KAN-409, KAN-410, KAN-411",
+    "Week 8 (26 Oct 2026): Build started by product engineering: 6 engineer-weeks of stories, two engineers.",
+    "Week 11 (16 Nov 2026): Code complete; pull request opened for review.",
+    "Week 12 (23 Nov 2026): Deployed to production in release 2026.12, behind a feature flag. Settling until Week 18 (4 Jan 2027): no new proposals on this code, and the outcome review then compares revenue, renewals and usage with the forecast."
    ]
   },
   {
-   "key": "KAN-359",
-   "title": "Upgrade from Python 3.8, past end of life",
-   "status": "Parked",
-   "type": "Epic",
+   "key": "KAN-405",
+   "title": "Chunked processing in the export queue for large sheet selections",
+   "status": "Approved",
+   "type": "Story",
    "lane": "Platform",
    "fields": {
-    "code_path": "runtime/python3.8",
-    "usd_at_decision": 8728,
-    "build": 20000,
-    "upkeep": 0,
-    "lane": "Platform",
-    "weeks": 5,
-    "risk": 3,
+    "code_path": "src/export/queue.py",
+    "usd_at_decision": 0,
+    "build": 12000,
+    "upkeep": 600,
+    "weeks": 10,
     "created_week": 1,
-    "type": "Epic",
-    "stage": "Parked",
-    "bucket": "Platform risk",
-    "first_week": 1,
-    "week_at_decision": 1,
+    "type": "Story",
+    "stage": "Approved",
+    "accounts_at_decision": 0,
     "evidence_at_decision": [
-     "Dependencies: Python 3.8 has been out of support for 14 months"
+     "Monitoring: export p95 latency 6,421 ms and rising every week"
     ],
+    "week_at_decision": 7,
+    "first_week": 1,
+    "bucket": "Platform risk",
     "human": "Platform team",
-    "decision": "approved",
-    "title": "Upgrade from Python 3.8, past end of life",
-    "spec": "Options: A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk). Migration: Upgrade CI first, then services one at a time, oldest dependencies last.",
+    "value": 0,
+    "payback": null,
+    "weeks_rules": null,
+    "stories_total": 10,
+    "spec": "Options: A: bigger thread pool (2 wks, buys a quarter). B: worker queue + S3 (10 wks). C: rewrite export as a separate service (20 wks). Migration: Dual-write for two weeks behind a flag, move Enterprise tenants first, retire the old path.",
     "drafted_by": "design template (platform lane)",
+    "title": "Move bulk export to an async worker and object storage",
     "priority": "Medium",
-    "stories_total": 5,
+    "decision": "approved",
+    "discovery_plan": null,
+    "lane": "Platform",
+    "risk": 4
+   },
+   "children": [],
+   "comments": [
+    "Week 1 (7 Sep 2026): Parked by product lead: tech debt with no customer case yet; waits for capacity or platform review.",
+    "Week 7 (19 Oct 2026): Upgraded by the platform lane: the same code needs an architectural fix (risk 4). The description now holds the design proposal.",
+    "Week 7 (19 Oct 2026): Approved by engineering lead: risk 4; 10 weeks fits the reserved platform budget (23 of 28.8 weeks committed)."
+   ]
+  },
+  {
+   "key": "KAN-406",
+   "title": "Dashboard theme polish",
+   "status": "Rejected",
+   "type": "Story",
+   "lane": "Product",
+   "fields": {
+    "code_path": "src/ui/theme.ts",
+    "usd_at_decision": 0,
+    "build": 8000,
+    "upkeep": 800,
+    "weeks": 2,
+    "created_week": 1,
+    "type": "Story",
+    "stage": "Rejected",
+    "accounts_at_decision": 0,
+    "evidence_at_decision": [
+     "Pendo: dashboard sessions up 4%"
+    ],
+    "week_at_decision": 1,
+    "first_week": 1,
+    "bucket": "Metric only",
+    "human": "None",
+    "value": 0,
+    "payback": null,
+    "weeks_rules": null,
+    "stories_total": 0,
+    "spec": "Dashboard sessions rose slightly, and there is no user feedback or other evidence explaining why, so this is a small visual tweak to the dashboard theme tokens with no expected behavior change. The approach is to add a dashboard-specific spacing and radius token in theme.ts so the dashboard look can be adjusted in one place, then watch the same session metric afterward without assuming the tweak caused any change. The current contents of theme.ts were not provided, so the diff is a sketch and its context lines must be rebased onto the real file.",
+    "drafted_by": "claude-sonnet-5-5",
+    "title": "Dashboard theme polish",
+    "priority": "Low",
+    "decision": "rejected",
+    "discovery_plan": null
+   },
+   "children": [],
+   "comments": [
+    "Week 1 (7 Sep 2026): Rejected by product lead: metric only, no customer or revenue case."
+   ]
+  },
+  {
+   "key": "KAN-412",
+   "title": "Automated supplier SDS requests",
+   "status": "In Progress",
+   "type": "Epic",
+   "lane": "Product",
+   "fields": {
+    "code_path": "src/suppliers/requests.py",
+    "usd_at_decision": 360150,
+    "build": 38000,
+    "upkeep": 20080,
+    "weeks": 9.5,
+    "created_week": 8,
+    "type": "Epic",
+    "stage": "In Progress",
+    "accounts_at_decision": 6,
+    "evidence_at_decision": [
+     "Salesforce: lost OPP008, Ironside Sealants, $54,807 (No supplier automation)",
+     "Salesforce: lost OPP011, Greywell Cleaning Products, $12,216 (No supplier automation)",
+     "Salesforce: lost OPP015, Wexcombe Industrial Finishes, $57,696 (No supplier automation)",
+     "Salesforce: lost OPP023, Greystone Adhesives, $173,736 (No supplier automation)",
+     "Salesforce: lost OPP029, Alder Resins, $49,213 (No supplier automation)",
+     "Salesforce: lost OPP035, Lowther Chemical Supply, $12,482 (No supplier automation)"
+    ],
+    "week_at_decision": 11,
+    "first_week": 8,
+    "bucket": "New revenue",
+    "human": "Compliance ops reviews flagged emails, ~4 hrs/week",
+    "value": 108045,
+    "payback": 5.9,
+    "weeks_rules": 4,
+    "stories_total": 9.5,
+    "spec": "Prospects have told us they chose elsewhere because Sheetwise cannot chase suppliers for missing or outdated safety data sheets, so customers do it by hand. We would let a customer queue an SDS request to a supplier contact, send it with automatic reminders, and route any returned document through review before it enters the library. The current contents of src/suppliers/requests.py were not provided, so the diff is a sketch of the request and reminder logic and needs rebasing onto the real file.",
+    "drafted_by": "claude-sonnet-5-5",
+    "title": "Automated supplier SDS requests",
+    "priority": "Medium",
+    "decision": "approved",
+    "discovery_plan": {
+     "hypothesis": "Customers will trust an automated email to their suppliers, and suppliers will reply to it with a usable SDS often enough that customers stop chasing by hand.",
+     "test": "Run a concierge test: with the prospects who cited this gap and willing current customers, show a clickable mock of the request flow, then have the team send the real request emails from a templated mailbox for 10 to 20 of their products. Track how many suppliers reply, how long they take, and whether the returned files are usable.",
+     "success": "Most of the prospects and customers confirm they would use the flow for their real supplier list, and a clear share of suppliers return a usable SDS within about two weeks without a phone call. The exact thresholds should be agreed before the test starts."
+    },
+    "payback_now": 6.5,
+    "discovery_result": "Passed with changes",
+    "discovery_finding": "Pass mark met. What the designer also learned: two of three compliance managers wanted suppliers to upload returned sheets through a secure link rather than reply by email, and found 7-day reminders pushy; the default is now 10 days.",
+    "discovery_week": 13,
+    "discovery_pass_mark": "Most of the prospects and customers confirm they would use the flow for their real supplier list, and a clear share of suppliers return a usable SDS within about two weeks without a phone call. The exact thresholds should be agreed before the test starts.",
     "children": [
-     "KAN-360",
-     "KAN-361",
-     "KAN-362"
+     "KAN-413",
+     "KAN-414",
+     "KAN-415",
+     "KAN-416",
+     "KAN-417",
+     "KAN-418"
     ]
    },
    "children": [
     {
-     "key": "KAN-360",
-     "title": "CI and test suite on Python 3.12",
-     "status": "Approved",
-     "weeks": 1
+     "key": "KAN-413",
+     "title": "Supplier contact and request data model",
+     "status": "Done",
+     "weeks": 1.5
     },
     {
-     "key": "KAN-361",
-     "title": "Upgrade blocked dependencies",
-     "status": "Approved",
-     "weeks": 2
+     "key": "KAN-414",
+     "title": "Request creation and send workflow",
+     "status": "In Progress",
+     "weeks": 2.0
     },
     {
-     "key": "KAN-362",
-     "title": "Roll out service by service",
+     "key": "KAN-415",
+     "title": "Reminder schedule and status notifications",
+     "status": "In Progress",
+     "weeks": 1.5
+    },
+    {
+     "key": "KAN-416",
+     "title": "Review queue for returned documents",
      "status": "Approved",
-     "weeks": 2
+     "weeks": 2.0
+    },
+    {
+     "key": "KAN-417",
+     "title": "Edge cases: bounces, duplicates, no response",
+     "status": "Approved",
+     "weeks": 1.5
+    },
+    {
+     "key": "KAN-418",
+     "title": "Supplier upload link for returned sheets",
+     "status": "Approved",
+     "weeks": 1.0
     }
    ],
    "comments": [
-    "Week 1 (7 Sep 2026): Approved by engineering lead: risk 3; 5 weeks fits the reserved platform budget (13 of 28.8 weeks committed).",
-    "Week 1 (7 Sep 2026): 3 stories created: KAN-360, KAN-361, KAN-362",
-    "Week 3 (21 Sep 2026): Parked by engineering lead: bumped for KAN-371, which carries more risk (6 against 3)."
+    "Week 8 (26 Oct 2026): Parked by product lead: 3 accounts and $161,716 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join.",
+    "Week 11 (16 Nov 2026): Re-opened with more evidence. Evidence grew since Week 8 (26 Oct 2026): $161,716 to $360,150 at stake, 3 accounts to 6 accounts.\nNew evidence:\nSalesforce: lost OPP011, Greywell Cleaning Products, $12,216 (No supplier automation)\nSalesforce: lost OPP023, Greystone Adhesives, $173,736 (No supplier automation)\nSalesforce: lost OPP035, Lowther Chemical Supply, $12,482 (No supplier automation)",
+    "Week 11 (16 Nov 2026): Approved by product lead: $360,150 at stake across 6 accounts, payback 5.9 months. Costed at 8.5 weeks, the larger of the rule estimate and the story breakdown.",
+    "Week 11 (16 Nov 2026): Discovery started: a designer tests the riskiest assumption with the customers behind it for 2 weeks. Nothing is built and no stories are created until it passes. Assumption: Customers will trust an automated email to their suppliers, and suppliers will reply to it with a usable SDS often enough that customers stop chasing by hand.",
+    "Week 13 (30 Nov 2026): Discovery passed with changes (designer, simulated in this prototype): tested with Alder Resins, Greystone Adhesives, Greywell Cleaning Products. Pass mark set in advance: \"Most of the prospects and customers confirm they would use the flow for their real supplier list, and a clear share of suppliers return a usable SDS within about two weeks without a phone call. The exact thresholds should be agreed before the test starts.\" Pass mark met. What the designer also learned: two of three compliance managers wanted suppliers to upload returned sheets through a secure link rather than reply by email, and found 7-day reminders pushy; the default is now 10 days. Scope change: 1 story added, +1 engineer-week. Re-costed at 9.5 weeks: $38,000 to build, payback now 6.5 months.",
+    "Week 13 (30 Nov 2026): 6 stories created: KAN-413, KAN-414, KAN-415, KAN-416, KAN-417, KAN-418",
+    "Week 13 (30 Nov 2026): Build started by product engineering: 9.5 engineer-weeks of stories, two engineers."
    ]
   },
   {
-   "key": "KAN-355",
+   "key": "KAN-419",
    "title": "Replace the SDS PDF parser and its vulnerable library",
    "status": "Done",
    "type": "Epic",
@@ -876,27 +327,27 @@
     "priority": "High",
     "stories_total": 8,
     "children": [
-     "KAN-356",
-     "KAN-357",
-     "KAN-358"
+     "KAN-420",
+     "KAN-421",
+     "KAN-422"
     ],
     "done_week": 7
    },
    "children": [
     {
-     "key": "KAN-356",
+     "key": "KAN-420",
      "title": "Parser interface and new library behind a flag",
      "status": "Done",
      "weeks": 3
     },
     {
-     "key": "KAN-357",
+     "key": "KAN-421",
      "title": "Side-by-side comparison on every upload for a month",
      "status": "Done",
      "weeks": 3
     },
     {
-     "key": "KAN-358",
+     "key": "KAN-422",
      "title": "Cut over and retire pdfminer-2019",
      "status": "Done",
      "weeks": 2
@@ -904,678 +355,151 @@
    ],
    "comments": [
     "Week 1 (7 Sep 2026): Approved by engineering lead: risk 6; 8 weeks fits the reserved platform budget (8 of 28.8 weeks committed).",
-    "Week 1 (7 Sep 2026): 3 stories created: KAN-356, KAN-357, KAN-358",
+    "Week 1 (7 Sep 2026): 3 stories created: KAN-420, KAN-421, KAN-422",
     "Week 2 (14 Sep 2026): Build started by the platform team.",
     "Week 6 (12 Oct 2026): Design implemented; pull request opened for review.",
     "Week 7 (19 Oct 2026): Deployed to production in release 2026.7. Settling until Week 13 (30 Nov 2026); the outcome review then checks the risk it was meant to remove."
    ]
   },
   {
-   "key": "KAN-342",
-   "title": "Automated supplier SDS requests",
-   "status": "In Progress",
-   "type": "Epic",
-   "lane": "Product",
-   "fields": {
-    "code_path": "src/suppliers/requests.py",
-    "usd_at_decision": 360150,
-    "build": 42000,
-    "upkeep": 20880,
-    "weeks": 10.5,
-    "created_week": 11,
-    "type": "Epic",
-    "stage": "In Progress",
-    "accounts_at_decision": 6,
-    "evidence_at_decision": [
-     "Salesforce: lost OPP008, Ironside Sealants, $54,807 (No supplier automation)",
-     "Salesforce: lost OPP011, Greywell Cleaning Products, $12,216 (No supplier automation)",
-     "Salesforce: lost OPP015, Wexcombe Industrial Finishes, $57,696 (No supplier automation)",
-     "Salesforce: lost OPP023, Greystone Adhesives, $173,736 (No supplier automation)",
-     "Salesforce: lost OPP029, Alder Resins, $49,213 (No supplier automation)",
-     "Salesforce: lost OPP035, Lowther Chemical Supply, $12,482 (No supplier automation)"
-    ],
-    "week_at_decision": 11,
-    "first_week": 11,
-    "bucket": "New revenue",
-    "human": "Compliance ops reviews flagged emails, ~4 hrs/week",
-    "value": 108045,
-    "payback": 6.5,
-    "weeks_rules": 4,
-    "stories_total": 10.5,
-    "spec": "Prospects have been lost with 'no supplier automation' recorded as the reason, so customers currently have to chase suppliers for safety data sheets themselves. The approach is to let a customer request an SDS from a supplier inside Sheetwise, send the request and follow-up reminders automatically, and track each request until the sheet arrives. The existing code for this file was not provided, so the diff is a minimal skeleton of the request record, and the exact scope of 'supplier automation' should be confirmed with the lost prospects before the build is sized.",
-    "drafted_by": "claude-sonnet-5-5",
-    "title": "Automated supplier SDS requests",
-    "priority": "Medium",
-    "decision": "approved",
-    "discovery_plan": {
-     "hypothesis": "Customers will use automated requests to get SDSs from their suppliers, and suppliers will respond to an emailed request with an upload link without needing an account or manual follow-up from us.",
-     "test": "Run a concierge prototype with the prospects behind the lost deals: a designer mocks the request screen, and we send real SDS requests by hand from a templated email with reminders on a fixed schedule for a short list of each prospect's products. Track supplier response rate, time to response and whether the returned sheets are usable, and walk each prospect through the mock to see if it covers th",
-     "success": "A majority of requested sheets come back usable within the two-week window with only the scheduled reminders as follow-up, and most of the prospects confirm this would resolve what they meant by 'supplier automation'."
-    },
-    "payback_now": 7.0,
-    "discovery_result": "Passed with changes",
-    "discovery_finding": "Pass mark met. What the designer also learned: two of three compliance managers wanted suppliers to upload returned sheets through a secure link rather than reply by email, and found 7-day reminders pushy; the default is now 10 days.",
-    "discovery_week": 13,
-    "discovery_pass_mark": "A majority of requested sheets come back usable within the two-week window with only the scheduled reminders as follow-up, and most of the prospects confirm this would resolve what they meant by 'supplier automation'.",
-    "children": [
-     "KAN-343",
-     "KAN-344",
-     "KAN-345",
-     "KAN-346",
-     "KAN-347",
-     "KAN-348"
-    ]
-   },
-   "children": [
-    {
-     "key": "KAN-343",
-     "title": "Supplier request data model and status tracking",
-     "status": "Done",
-     "weeks": 1.5
-    },
-    {
-     "key": "KAN-344",
-     "title": "Send requests and automated reminders",
-     "status": "In Progress",
-     "weeks": 2.5
-    },
-    {
-     "key": "KAN-345",
-     "title": "Customer notifications and request dashboard",
-     "status": "In Progress",
-     "weeks": 2.0
-    },
-    {
-     "key": "KAN-346",
-     "title": "Review received sheets before publishing",
-     "status": "Approved",
-     "weeks": 2.0
-    },
-    {
-     "key": "KAN-347",
-     "title": "Edge cases: bounces, duplicates, no response",
-     "status": "Approved",
-     "weeks": 1.5
-    },
-    {
-     "key": "KAN-348",
-     "title": "Supplier upload link for returned sheets",
-     "status": "Approved",
-     "weeks": 1.0
-    }
-   ],
-   "comments": [
-    "Week 11 (16 Nov 2026): Approved by product lead: $360,150 at stake across 6 accounts, payback 6.5 months. Costed at 9.5 weeks, the larger of the rule estimate and the story breakdown.",
-    "Week 11 (16 Nov 2026): Discovery started: a designer tests the riskiest assumption with the customers behind it for 2 weeks. Nothing is built and no stories are created until it passes. Assumption: Customers will use automated requests to get SDSs from their suppliers, and suppliers will respond to an emailed request with an upload link without needing an account or manual follow-up from us.",
-    "Week 13 (30 Nov 2026): Discovery passed with changes (designer, simulated in this prototype): tested with Alder Resins, Greystone Adhesives, Greywell Cleaning Products. Pass mark set in advance: \"A majority of requested sheets come back usable within the two-week window with only the scheduled reminders as follow-up, and most of the prospects confirm this would resolve what they meant by 'supplier automation'.\" Pass mark met. What the designer also learned: two of three compliance managers wanted suppliers to upload returned sheets through a secure link rather than reply by email, and found 7-day reminders pushy; the default is now 10 days. Scope change: 1 story added, +1 engineer-week. Re-costed at 10.5 weeks: $42,000 to build, payback now 7.0 months.",
-    "Week 13 (30 Nov 2026): 6 stories created: KAN-343, KAN-344, KAN-345, KAN-346, KAN-347, KAN-348",
-    "Week 13 (30 Nov 2026): Build started by product engineering: 10.5 engineer-weeks of stories, two engineers."
-   ]
-  },
-  {
-   "key": "KAN-341",
-   "title": "Automated supplier SDS requests and follow-up",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Product",
-   "fields": {
-    "code_path": "src/suppliers/requests.py",
-    "usd_at_decision": 161716,
-    "build": 34000,
-    "upkeep": 19280,
-    "weeks": 8.5,
-    "created_week": 10,
-    "type": "Epic",
-    "stage": "Parked",
-    "accounts_at_decision": 3,
-    "evidence_at_decision": [
-     "Salesforce: lost OPP008, Ironside Sealants, $54,807 (No supplier automation)",
-     "Salesforce: lost OPP015, Wexcombe Industrial Finishes, $57,696 (No supplier automation)",
-     "Salesforce: lost OPP029, Alder Resins, $49,213 (No supplier automation)"
-    ],
-    "week_at_decision": 10,
-    "first_week": 10,
-    "bucket": "New revenue",
-    "human": "Compliance ops reviews flagged emails, ~4 hrs/week",
-    "value": 48515,
-    "payback": 13.2,
-    "weeks_rules": 4,
-    "stories_total": 8.5,
-    "spec": "Prospects have been lost with 'no supplier automation' given as the reason, and today requesting a missing or updated safety data sheet from a supplier is a manual task. The approach is to let a customer request an SDS from a supplier inside Sheetwise, send a reminder automatically if the supplier hasn't responded, and track each request's status until the sheet arrives. The current contents of src/suppliers/requests.py were not available, so the diff is a sketch of the request record and reminder rule and its placement needs adjusting. The loss reason is a label, so what buyers mean by 'supplier automation' still needs confirming.",
-    "drafted_by": "claude-sonnet-5-5",
-    "title": "Automated supplier SDS requests and follow-up",
-    "priority": "Medium",
-    "decision": "parked",
-    "discovery_plan": {
-     "hypothesis": "Buyers who cited missing supplier automation want Sheetwise to chase suppliers for SDS documents on their behalf, and they would trust and use the sheets that come back, rather than needing something else such as a supplier portal or bulk import.",
-     "test": "Run a two-week concierge test with a few current customers and prospects who raised this gap. Have them request SDS documents from suppliers through a clickable mockup of the request and status screens, while the team sends the emails and reminders by hand behind the scenes. Then interview each participant about what they expected to happen and what they would still have to do themselves.",
-     "success": "Most participants complete a request without help and say the flow matches what they meant by supplier automation. Suppliers return sheets at a rate that makes the follow-up worthwhile, and at least some participants ask to keep using it after the test."
-    }
-   },
-   "children": [],
-   "comments": [
-    "Week 10 (9 Nov 2026): Parked by product lead: 3 accounts and $161,716 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join."
-   ]
-  },
-  {
-   "key": "KAN-340",
-   "title": "Automated supplier SDS requests and follow-up",
-   "status": "Parked",
-   "type": "Epic",
-   "lane": "Product",
-   "fields": {
-    "code_path": "src/suppliers/requests.py",
-    "usd_at_decision": 161716,
-    "build": 34000,
-    "upkeep": 19280,
-    "weeks": 8.5,
-    "created_week": 9,
-    "type": "Epic",
-    "stage": "Parked",
-    "accounts_at_decision": 3,
-    "evidence_at_decision": [
-     "Salesforce: lost OPP008, Ironside Sealants, $54,807 (No supplier automation)",
-     "Salesforce: lost OPP015, Wexcombe Industrial Finishes, $57,696 (No supplier automation)",
-     "Salesforce: lost OPP029, Alder Resins, $49,213 (No supplier automation)"
-    ],
-    "week_at_decision": 9,
-    "first_week": 9,
-    "bucket": "New revenue",
-    "human": "Compliance ops reviews flagged emails, ~4 hrs/week",
-    "value": 48515,
-    "payback": 13.2,
-    "weeks_rules": 4,
-    "stories_total": 8.5,
-    "spec": "Prospects have been lost with 'no supplier automation' given as the reason, and today requesting a missing or updated safety data sheet from a supplier is a manual task. The approach is to let a customer request an SDS from a supplier inside Sheetwise, send a reminder automatically if the supplier hasn't responded, and track each request's status until the sheet arrives. The current contents of src/suppliers/requests.py were not available, so the diff is a sketch of the request record and reminder rule and its placement needs adjusting. The loss reason is a label, so what buyers mean by 'supplier automation' still needs confirming.",
-    "drafted_by": "claude-sonnet-5-5",
-    "title": "Automated supplier SDS requests and follow-up",
-    "priority": "Medium",
-    "decision": "parked",
-    "discovery_plan": {
-     "hypothesis": "Buyers who cited missing supplier automation want Sheetwise to chase suppliers for SDS documents on their behalf, and they would trust and use the sheets that come back, rather than needing something else such as a supplier portal or bulk import.",
-     "test": "Run a two-week concierge test with a few current customers and prospects who raised this gap. Have them request SDS documents from suppliers through a clickable mockup of the request and status screens, while the team sends the emails and reminders by hand behind the scenes. Then interview each participant about what they expected to happen and what they would still have to do themselves.",
-     "success": "Most participants complete a request without help and say the flow matches what they meant by supplier automation. Suppliers return sheets at a rate that makes the follow-up worthwhile, and at least some participants ask to keep using it after the test."
-    }
-   },
-   "children": [],
-   "comments": [
-    "Week 9 (2 Nov 2026): Parked by product lead: 3 accounts and $161,716 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join."
-   ]
-  },
-  {
-   "key": "KAN-339",
-   "title": "Automated supplier SDS requests and follow-up",
-   "status": "In Progress",
-   "type": "Epic",
-   "lane": "Product",
-   "fields": {
-    "code_path": "src/suppliers/requests.py",
-    "usd_at_decision": 373667,
-    "build": 42000,
-    "upkeep": 20880,
-    "weeks": 10.5,
-    "created_week": 8,
-    "type": "Epic",
-    "stage": "In Progress",
-    "accounts_at_decision": 7,
-    "evidence_at_decision": [
-     "Salesforce: lost OPP008, Ironside Sealants, $54,807 (No supplier automation)",
-     "Salesforce: lost OPP011, Greywell Cleaning Products, $12,216 (No supplier automation)",
-     "Salesforce: lost OPP015, Wexcombe Industrial Finishes, $57,696 (No supplier automation)",
-     "Salesforce: lost OPP023, Greystone Adhesives, $173,736 (No supplier automation)",
-     "Salesforce: lost OPP029, Alder Resins, $49,213 (No supplier automation)",
-     "Salesforce: lost OPP035, Lowther Chemical Supply, $12,482 (No supplier automation)",
-     "Salesforce: lost OPP036, Penhale Coatings, $13,517 (No supplier automation)"
-    ],
-    "week_at_decision": 12,
-    "first_week": 8,
-    "bucket": "New revenue",
-    "human": "Compliance ops reviews flagged emails, ~4 hrs/week",
-    "value": 112100,
-    "payback": 6.2,
-    "weeks_rules": 4,
-    "stories_total": 10.5,
-    "spec": "Prospects have been lost with 'no supplier automation' recorded as the reason, so customers currently have to chase suppliers for safety data sheets themselves. The approach is to let a customer request an SDS from a supplier inside Sheetwise, send the request and follow-up reminders automatically, and track each request until the sheet arrives. The existing code for this file was not provided, so the diff is a minimal skeleton of the request record, and the exact scope of 'supplier automation' should be confirmed with the lost prospects before the build is sized.",
-    "drafted_by": "claude-sonnet-5-5",
-    "title": "Automated supplier SDS requests",
-    "priority": "Medium",
-    "decision": "approved",
-    "discovery_plan": {
-     "hypothesis": "Customers will use automated requests to get SDSs from their suppliers, and suppliers will respond to an emailed request with an upload link without needing an account or manual follow-up from us.",
-     "test": "Run a concierge prototype with the prospects behind the lost deals: a designer mocks the request screen, and we send real SDS requests by hand from a templated email with reminders on a fixed schedule for a short list of each prospect's products. Track supplier response rate, time to response and whether the returned sheets are usable, and walk each prospect through the mock to see if it covers th",
-     "success": "A majority of requested sheets come back usable within the two-week window with only the scheduled reminders as follow-up, and most of the prospects confirm this would resolve what they meant by 'supplier automation'."
-    },
-    "payback_now": 6.7,
-    "discovery_result": "Passed with changes",
-    "discovery_finding": "Pass mark met. What the designer also learned: two of three compliance managers wanted suppliers to upload returned sheets through a secure link rather than reply by email, and found 7-day reminders pushy; the default is now 10 days.",
-    "discovery_week": 14,
-    "discovery_pass_mark": "A majority of requested sheets come back usable within the two-week window with only the scheduled reminders as follow-up, and most of the prospects confirm this would resolve what they meant by 'supplier automation'.",
-    "children": [
-     "KAN-349",
-     "KAN-350",
-     "KAN-351",
-     "KAN-352",
-     "KAN-353",
-     "KAN-354"
-    ]
-   },
-   "children": [
-    {
-     "key": "KAN-349",
-     "title": "Supplier request data model and status tracking",
-     "status": "In Progress",
-     "weeks": 1.5
-    },
-    {
-     "key": "KAN-350",
-     "title": "Send requests and automated reminders",
-     "status": "In Progress",
-     "weeks": 2.5
-    },
-    {
-     "key": "KAN-351",
-     "title": "Customer notifications and request dashboard",
-     "status": "Approved",
-     "weeks": 2.0
-    },
-    {
-     "key": "KAN-352",
-     "title": "Review received sheets before publishing",
-     "status": "Approved",
-     "weeks": 2.0
-    },
-    {
-     "key": "KAN-353",
-     "title": "Edge cases: bounces, duplicates, no response",
-     "status": "Approved",
-     "weeks": 1.5
-    },
-    {
-     "key": "KAN-354",
-     "title": "Supplier upload link for returned sheets",
-     "status": "Approved",
-     "weeks": 1.0
-    }
-   ],
-   "comments": [
-    "Week 8 (26 Oct 2026): Parked by product lead: 3 accounts and $161,716 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join.",
-    "Week 12 (23 Nov 2026): Re-opened with more evidence. Evidence grew since Week 8 (26 Oct 2026): $161,716 to $373,667 at stake, 3 accounts to 7 accounts.\nNew evidence:\nSalesforce: lost OPP011, Greywell Cleaning Products, $12,216 (No supplier automation)\nSalesforce: lost OPP023, Greystone Adhesives, $173,736 (No supplier automation)\nSalesforce: lost OPP035, Lowther Chemical Supply, $12,482 (No supplier automation)\nSalesforce: lost OPP036, Penhale Coatings, $13,517 (No supplier automation)",
-    "Week 12 (23 Nov 2026): Approved by product lead: $373,667 at stake across 7 accounts, payback 6.2 months. Costed at 9.5 weeks, the larger of the rule estimate and the story breakdown.",
-    "Week 12 (23 Nov 2026): Discovery started: a designer tests the riskiest assumption with the customers behind it for 2 weeks. Nothing is built and no stories are created until it passes. Assumption: Customers will use automated requests to get SDSs from their suppliers, and suppliers will respond to an emailed request with an upload link without needing an account or manual follow-up from us.",
-    "Week 14 (7 Dec 2026): Discovery passed with changes (designer, simulated in this prototype): tested with Alder Resins, Greystone Adhesives, Greywell Cleaning Products. Pass mark set in advance: \"A majority of requested sheets come back usable within the two-week window with only the scheduled reminders as follow-up, and most of the prospects confirm this would resolve what they meant by 'supplier automation'.\" Pass mark met. What the designer also learned: two of three compliance managers wanted suppliers to upload returned sheets through a secure link rather than reply by email, and found 7-day reminders pushy; the default is now 10 days. Scope change: 1 story added, +1 engineer-week. Re-costed at 10.5 weeks: $42,000 to build, payback now 6.7 months.",
-    "Week 14 (7 Dec 2026): 6 stories created: KAN-349, KAN-350, KAN-351, KAN-352, KAN-353, KAN-354",
-    "Week 14 (7 Dec 2026): Build started by product engineering: 10.5 engineer-weeks of stories, two engineers."
-   ]
-  },
-  {
-   "key": "KAN-333",
-   "title": "Dashboard color and spacing tweak",
-   "status": "Rejected",
-   "type": "Story",
-   "lane": "Product",
-   "fields": {
-    "code_path": "src/ui/theme.ts",
-    "usd_at_decision": 0,
-    "build": 8000,
-    "upkeep": 800,
-    "weeks": 2,
-    "created_week": 6,
-    "type": "Story",
-    "stage": "Rejected",
-    "accounts_at_decision": 0,
-    "evidence_at_decision": [
-     "Pendo: dashboard sessions up 4%"
-    ],
-    "week_at_decision": 6,
-    "first_week": 6,
-    "bucket": "Metric only",
-    "human": "None",
-    "value": 0,
-    "payback": null,
-    "weeks_rules": null,
-    "stories_total": 0,
-    "spec": "Dashboard sessions are up slightly, which is a small signal and not a reason for a redesign. The approach is a cosmetic adjustment to the dashboard's theme values in src/ui/theme.ts (an accent color and a spacing token), with no change to layout or behavior. The current contents of theme.ts were not provided, so the diff is a sketch and the token names need matching to what the file already defines.",
-    "drafted_by": "claude-sonnet-5-5",
-    "title": "Dashboard color and spacing tweak",
-    "priority": "Low",
-    "decision": "rejected",
-    "discovery_plan": null
-   },
-   "children": [],
-   "comments": [
-    "Week 6 (12 Oct 2026): Rejected by product lead: metric only, no customer or revenue case."
-   ]
-  },
-  {
-   "key": "KAN-332",
-   "title": "Dashboard color and spacing tweak",
-   "status": "Rejected",
-   "type": "Story",
-   "lane": "Product",
-   "fields": {
-    "code_path": "src/ui/theme.ts",
-    "usd_at_decision": 0,
-    "build": 8000,
-    "upkeep": 800,
-    "weeks": 2,
-    "created_week": 5,
-    "type": "Story",
-    "stage": "Rejected",
-    "accounts_at_decision": 0,
-    "evidence_at_decision": [
-     "Pendo: dashboard sessions up 4%"
-    ],
-    "week_at_decision": 5,
-    "first_week": 5,
-    "bucket": "Metric only",
-    "human": "None",
-    "value": 0,
-    "payback": null,
-    "weeks_rules": null,
-    "stories_total": 0,
-    "spec": "Dashboard sessions are up slightly, which is a small signal and not a reason for a redesign. The approach is a cosmetic adjustment to the dashboard's theme values in src/ui/theme.ts (an accent color and a spacing token), with no change to layout or behavior. The current contents of theme.ts were not provided, so the diff is a sketch and the token names need matching to what the file already defines.",
-    "drafted_by": "claude-sonnet-5-5",
-    "title": "Dashboard color and spacing tweak",
-    "priority": "Low",
-    "decision": "rejected",
-    "discovery_plan": null
-   },
-   "children": [],
-   "comments": [
-    "Week 5 (5 Oct 2026): Rejected by product lead: metric only, no customer or revenue case."
-   ]
-  },
-  {
-   "key": "KAN-331",
-   "title": "Dashboard color and spacing tweak",
-   "status": "Rejected",
-   "type": "Story",
-   "lane": "Product",
-   "fields": {
-    "code_path": "src/ui/theme.ts",
-    "usd_at_decision": 0,
-    "build": 8000,
-    "upkeep": 800,
-    "weeks": 2,
-    "created_week": 4,
-    "type": "Story",
-    "stage": "Rejected",
-    "accounts_at_decision": 0,
-    "evidence_at_decision": [
-     "Pendo: dashboard sessions up 4%"
-    ],
-    "week_at_decision": 4,
-    "first_week": 4,
-    "bucket": "Metric only",
-    "human": "None",
-    "value": 0,
-    "payback": null,
-    "weeks_rules": null,
-    "stories_total": 0,
-    "spec": "Dashboard sessions are up slightly, which is a small signal and not a reason for a redesign. The approach is a cosmetic adjustment to the dashboard's theme values in src/ui/theme.ts (an accent color and a spacing token), with no change to layout or behavior. The current contents of theme.ts were not provided, so the diff is a sketch and the token names need matching to what the file already defines.",
-    "drafted_by": "claude-sonnet-5-5",
-    "title": "Dashboard color and spacing tweak",
-    "priority": "Low",
-    "decision": "rejected",
-    "discovery_plan": null
-   },
-   "children": [],
-   "comments": [
-    "Week 4 (28 Sep 2026): Rejected by product lead: metric only, no customer or revenue case."
-   ]
-  },
-  {
-   "key": "KAN-330",
-   "title": "Dashboard color and spacing tweak",
-   "status": "Rejected",
-   "type": "Story",
-   "lane": "Product",
-   "fields": {
-    "code_path": "src/ui/theme.ts",
-    "usd_at_decision": 0,
-    "build": 8000,
-    "upkeep": 800,
-    "weeks": 2,
-    "created_week": 3,
-    "type": "Story",
-    "stage": "Rejected",
-    "accounts_at_decision": 0,
-    "evidence_at_decision": [
-     "Pendo: dashboard sessions up 4%"
-    ],
-    "week_at_decision": 3,
-    "first_week": 3,
-    "bucket": "Metric only",
-    "human": "None",
-    "value": 0,
-    "payback": null,
-    "weeks_rules": null,
-    "stories_total": 0,
-    "spec": "Dashboard sessions are up slightly, which is a small signal and not a reason for a redesign. The approach is a cosmetic adjustment to the dashboard's theme values in src/ui/theme.ts (an accent color and a spacing token), with no change to layout or behavior. The current contents of theme.ts were not provided, so the diff is a sketch and the token names need matching to what the file already defines.",
-    "drafted_by": "claude-sonnet-5-5",
-    "title": "Dashboard color and spacing tweak",
-    "priority": "Low",
-    "decision": "rejected",
-    "discovery_plan": null
-   },
-   "children": [],
-   "comments": [
-    "Week 3 (21 Sep 2026): Rejected by product lead: metric only, no customer or revenue case."
-   ]
-  },
-  {
-   "key": "KAN-329",
-   "title": "Dashboard color and spacing tweak",
-   "status": "Rejected",
-   "type": "Story",
-   "lane": "Product",
-   "fields": {
-    "code_path": "src/ui/theme.ts",
-    "usd_at_decision": 0,
-    "build": 8000,
-    "upkeep": 800,
-    "weeks": 2,
-    "created_week": 2,
-    "type": "Story",
-    "stage": "Rejected",
-    "accounts_at_decision": 0,
-    "evidence_at_decision": [
-     "Pendo: dashboard sessions up 4%"
-    ],
-    "week_at_decision": 2,
-    "first_week": 2,
-    "bucket": "Metric only",
-    "human": "None",
-    "value": 0,
-    "payback": null,
-    "weeks_rules": null,
-    "stories_total": 0,
-    "spec": "Dashboard sessions are up slightly, which is a small signal and not a reason for a redesign. The approach is a cosmetic adjustment to the dashboard's theme values in src/ui/theme.ts (an accent color and a spacing token), with no change to layout or behavior. The current contents of theme.ts were not provided, so the diff is a sketch and the token names need matching to what the file already defines.",
-    "drafted_by": "claude-sonnet-5-5",
-    "title": "Dashboard color and spacing tweak",
-    "priority": "Low",
-    "decision": "rejected",
-    "discovery_plan": null
-   },
-   "children": [],
-   "comments": [
-    "Week 2 (14 Sep 2026): Rejected by product lead: metric only, no customer or revenue case."
-   ]
-  },
-  {
-   "key": "KAN-328",
-   "title": "Dashboard color and spacing tweak",
-   "status": "Rejected",
-   "type": "Story",
-   "lane": "Product",
-   "fields": {
-    "code_path": "src/ui/theme.ts",
-    "usd_at_decision": 0,
-    "build": 8000,
-    "upkeep": 800,
-    "weeks": 2,
-    "created_week": 1,
-    "type": "Story",
-    "stage": "Rejected",
-    "accounts_at_decision": 0,
-    "evidence_at_decision": [
-     "Pendo: dashboard sessions up 4%"
-    ],
-    "week_at_decision": 1,
-    "first_week": 1,
-    "bucket": "Metric only",
-    "human": "None",
-    "value": 0,
-    "payback": null,
-    "weeks_rules": null,
-    "stories_total": 0,
-    "spec": "Dashboard sessions are up slightly, which is a small signal and not a reason for a redesign. The approach is a cosmetic adjustment to the dashboard's theme values in src/ui/theme.ts (an accent color and a spacing token), with no change to layout or behavior. The current contents of theme.ts were not provided, so the diff is a sketch and the token names need matching to what the file already defines.",
-    "drafted_by": "claude-sonnet-5-5",
-    "title": "Dashboard color and spacing tweak",
-    "priority": "Low",
-    "decision": "rejected",
-    "discovery_plan": null
-   },
-   "children": [],
-   "comments": [
-    "Week 1 (7 Sep 2026): Rejected by product lead: metric only, no customer or revenue case."
-   ]
-  },
-  {
-   "key": "KAN-327",
-   "title": "Batched sheet processing in the export queue",
-   "status": "Parked",
-   "type": "Story",
-   "lane": "Product",
-   "fields": {
-    "code_path": "src/export/queue.py",
-    "usd_at_decision": 0,
-    "build": 12000,
-    "upkeep": 600,
-    "weeks": 3,
-    "created_week": 1,
-    "type": "Story",
-    "stage": "Parked",
-    "accounts_at_decision": 0,
-    "evidence_at_decision": [
-     "Jira: export times out over 2,000 sheets"
-    ],
-    "week_at_decision": 1,
-    "first_week": 1,
-    "bucket": "Tech debt",
-    "human": "None",
-    "value": 0,
-    "payback": null,
-    "weeks_rules": null,
-    "stories_total": 0,
-    "spec": "Export jobs time out once a request covers more than about 2,000 sheets, which points to the queue handling the whole selection as one unit of work. The approach is to split the sheet IDs into fixed-size batches and enqueue each batch as its own task, so no single task has to finish the full export within the timeout. The current code was not provided, so the diff is only a sketch of the batching helper; wiring it into the existing enqueue path and the final merge of batch results still has to be confirmed against the real file.",
-    "drafted_by": "claude-sonnet-5-5",
-    "title": "Batched sheet processing in the export queue",
-    "priority": "Medium",
-    "decision": "parked",
-    "discovery_plan": null
-   },
-   "children": [],
-   "comments": [
-    "Week 1 (7 Sep 2026): Parked by product lead: tech debt with no customer case yet; waits for capacity or platform review."
-   ]
-  },
-  {
-   "key": "KAN-326",
-   "title": "Reliable bulk export for Enterprise libraries",
+   "key": "KAN-423",
+   "title": "Upgrade from Python 3.8, past end of life",
    "status": "Done",
    "type": "Epic",
-   "lane": "Product",
+   "lane": "Platform",
    "fields": {
-    "code_path": "src/export/bulk.py",
-    "usd_at_decision": 366894,
-    "build": 32000,
-    "upkeep": 4800,
-    "weeks": 8.0,
+    "code_path": "runtime/python3.8",
+    "usd_at_decision": 8728,
+    "build": 20000,
+    "upkeep": 0,
+    "lane": "Platform",
+    "weeks": 5,
+    "risk": 3,
     "created_week": 1,
     "type": "Epic",
     "stage": "Done",
-    "accounts_at_decision": 2,
-    "evidence_at_decision": [
-     "Pendo: bulk_export completes 30% for Enterprise",
-     "Salesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
-     "Salesforce: renewal at risk OPP006, Greystone Adhesives, $173,736"
-    ],
-    "week_at_decision": 6,
+    "bucket": "Platform risk",
     "first_week": 1,
-    "bucket": "Reduced churn",
-    "human": "None",
-    "value": 110068,
-    "payback": 4.0,
-    "weeks_rules": 6,
-    "stories_total": 8.0,
-    "spec": "Bulk export completes in only about 30% of Enterprise runs, and the accounts affected have renewals flagged at risk. The code for this file was not provided, so the cause is unconfirmed. The approach is to first record why runs fail, then make export run in resumable chunks with retries and tell the requester when it finishes or fails, so a large library no longer has to succeed in one pass.",
-    "drafted_by": "claude-sonnet-5-5",
-    "title": "Reliable bulk export for Enterprise libraries",
-    "priority": "Medium",
-    "decision": "approved",
-    "discovery_plan": {
-     "hypothesis": "Enterprise admins fail to get the full export they need because runs break partway, and a resumable export with clear status would let them finish without support help. We have not confirmed that failed exports are what puts these renewals at risk.",
-     "test": "A designer interviews admins at the at-risk Enterprise accounts, asks what they export and why, then walks them through a clickable prototype of the status and retry view and the completion email. Support runs their real export by hand behind the prototype, and the designer compares the outcome with their current experience. This fits in two weeks.",
-     "success": "Most participating admins get the export they need through the prototype flow, say they would use it instead of their current workaround, and name export reliability as a real factor in their renewal conversation. If failed exports turn out not to be a renewal factor, do not build."
-    },
-    "discovery_result": "Passed",
-    "discovery_finding": "Pass mark met. What the designer also learned: both admins said a partial export with a failure report would unblock their audits; one asked to be emailed when it finishes, which is already in scope.",
-    "discovery_week": 8,
-    "discovery_pass_mark": "Most participating admins get the export they need through the prototype flow, say they would use it instead of their current workaround, and name export reliability as a real factor in their renewal conversation. If failed exports turn out not to be a renewal factor, do not build.",
-    "children": [
-     "KAN-334",
-     "KAN-335",
-     "KAN-336",
-     "KAN-337",
-     "KAN-338"
+    "week_at_decision": 1,
+    "evidence_at_decision": [
+     "Dependencies: Python 3.8 has been out of support for 14 months"
     ],
-    "done_week": 13
+    "human": "Platform team",
+    "decision": "approved",
+    "title": "Upgrade from Python 3.8, past end of life",
+    "spec": "Options: A: 3.12 in one step (5 wks). B: 3.10 then 3.12 (7 wks, lower risk). Migration: Upgrade CI first, then services one at a time, oldest dependencies last.",
+    "drafted_by": "design template (platform lane)",
+    "priority": "Medium",
+    "stories_total": 5,
+    "children": [
+     "KAN-424",
+     "KAN-425",
+     "KAN-426"
+    ],
+    "done_week": 11
    },
    "children": [
     {
-     "key": "KAN-334",
-     "title": "Record why bulk exports fail",
+     "key": "KAN-424",
+     "title": "CI and test suite on Python 3.12",
      "status": "Done",
-     "weeks": 1.0
+     "weeks": 1
     },
     {
-     "key": "KAN-335",
-     "title": "Chunked, resumable export job",
+     "key": "KAN-425",
+     "title": "Upgrade blocked dependencies",
      "status": "Done",
-     "weeks": 2.5
+     "weeks": 2
     },
     {
-     "key": "KAN-336",
-     "title": "Export finished/failed notifications",
+     "key": "KAN-426",
+     "title": "Roll out service by service",
      "status": "Done",
-     "weeks": 1.5
-    },
-    {
-     "key": "KAN-337",
-     "title": "Admin export status and retry view",
-     "status": "Done",
-     "weeks": 1.5
-    },
-    {
-     "key": "KAN-338",
-     "title": "Export edge cases for large libraries",
-     "status": "Done",
-     "weeks": 1.5
+     "weeks": 2
     }
    ],
    "comments": [
-    "Week 1 (7 Sep 2026): Parked by product lead: serious usage problem (bulk_export completes 30% for Enterprise) but no revenue evidence yet. Returns as soon as a deal or renewal is tied to it.",
-    "Week 4 (28 Sep 2026): Re-opened with more evidence. Evidence grew since Week 1 (7 Sep 2026): $0 to $193,158 at stake, 0 accounts to 1 account.\nNew evidence:\nPendo: bulk_export completes 27% for Enterprise\nSalesforce: renewal at risk OPP004, Fairhaven Paints, $193,158",
-    "Week 4 (28 Sep 2026): Parked by product lead: 1 account and $193,158 at stake, below the approval bar ($250,000, or 4+ accounts with $100,000+). Returns when more customers or money join.",
-    "Week 6 (12 Oct 2026): Re-opened with more evidence. Evidence grew since Week 4 (28 Sep 2026): $193,158 to $366,894 at stake, 1 account to 2 accounts.\nNew evidence:\nPendo: bulk_export completes 30% for Enterprise\nSalesforce: renewal at risk OPP006, Greystone Adhesives, $173,736",
-    "Week 6 (12 Oct 2026): Approved by product lead: $366,894 at stake across 2 accounts, payback 4.0 months. Costed at 8 weeks, the larger of the rule estimate and the story breakdown.",
-    "Week 6 (12 Oct 2026): Discovery started: a designer tests the riskiest assumption with the customers behind it for 2 weeks. Nothing is built and no stories are created until it passes. Assumption: Enterprise admins fail to get the full export they need because runs break partway, and a resumable export with clear status would let them finish without support help. We have not confirmed that failed exports are what puts these renewals at risk.",
-    "Week 8 (26 Oct 2026): Discovery passed (designer, simulated in this prototype): tested with Fairhaven Paints, Greystone Adhesives. Pass mark set in advance: \"Most participating admins get the export they need through the prototype flow, say they would use it instead of their current workaround, and name export reliability as a real factor in their renewal conversation. If failed exports turn out not to be a renewal factor, do not build.\" Pass mark met. What the designer also learned: both admins said a partial export with a failure report would unblock their audits; one asked to be emailed when it finishes, which is already in scope.",
-    "Week 8 (26 Oct 2026): 5 stories created: KAN-334, KAN-335, KAN-336, KAN-337, KAN-338",
-    "Week 8 (26 Oct 2026): Build started by product engineering: 8 engineer-weeks of stories, two engineers.",
-    "Week 12 (23 Nov 2026): Code complete; pull request opened for review.",
-    "Week 13 (30 Nov 2026): Deployed to production in release 2026.13, behind a feature flag. Settling until Week 19 (11 Jan 2027): no new proposals on this code, and the outcome review then compares revenue, renewals and usage with the forecast."
+    "Week 1 (7 Sep 2026): Approved by engineering lead: risk 3; 5 weeks fits the reserved platform budget (13 of 28.8 weeks committed).",
+    "Week 1 (7 Sep 2026): 3 stories created: KAN-424, KAN-425, KAN-426",
+    "Week 7 (19 Oct 2026): Build started by the platform team.",
+    "Week 10 (9 Nov 2026): Design implemented; pull request opened for review.",
+    "Week 11 (16 Nov 2026): Deployed to production in release 2026.11. Settling until Week 17 (28 Dec 2026); the outcome review then checks the risk it was meant to remove."
+   ]
+  },
+  {
+   "key": "KAN-427",
+   "title": "Partition the primary database by tenant",
+   "status": "Parked",
+   "type": "Epic",
+   "lane": "Platform",
+   "fields": {
+    "code_path": "db/primary",
+    "usd_at_decision": 34914,
+    "build": 64000,
+    "upkeep": 9600,
+    "lane": "Platform",
+    "weeks": 16,
+    "risk": 9,
+    "created_week": 7,
+    "type": "Epic",
+    "stage": "Parked",
+    "bucket": "Platform risk",
+    "first_week": 7,
+    "week_at_decision": 8,
+    "evidence_at_decision": [
+     "Incidents: 3 sev-2 outages on the primary database; billing: $2,130 per Enterprise tenant per month and rising"
+    ],
+    "human": "Platform team + DBA",
+    "decision": "parked",
+    "title": "Partition the primary database by tenant",
+    "spec": "Options: A: read replicas (4 wks, eases load only). B: partition by tenant (16 wks). C: database per Enterprise tenant (24 wks, highest cost). Migration: Partition the largest tables first; move Enterprise tenants in waves with rollback at each wave.",
+    "drafted_by": "design template (platform lane)",
+    "priority": "High",
+    "stories_total": 16,
+    "escalated": true
+   },
+   "children": [],
+   "comments": [
+    "Week 7 (19 Oct 2026): Parked by engineering lead: risk 6, but 16 weeks does not fit the reserved platform budget (13 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
+    "Week 8 (26 Oct 2026): Risk grew to 9; returned for a new decision.",
+    "Week 8 (26 Oct 2026): Parked by engineering lead: risk 9, but 16 weeks does not fit the reserved platform budget (23 of 28.8 weeks committed) and nothing lower-risk can be bumped.",
+    "Week 8 (26 Oct 2026): Escalated to CTO: risk 9 is too high to wait, and the full fix does not fit this quarter's platform budget. Phase 1 (read replicas, 4 weeks) filed as a story under this epic to cut outage risk now."
+   ]
+  },
+  {
+   "key": "KAN-428",
+   "title": "Phase 1: partition the primary database by tenant (read replicas)",
+   "status": "In Progress",
+   "type": "Story",
+   "lane": "Platform",
+   "fields": {
+    "code_path": "db/primary#phase1",
+    "usd_at_decision": 52371,
+    "build": 16000,
+    "upkeep": 1600,
+    "lane": "Platform",
+    "weeks": 4,
+    "risk": 9,
+    "parent": "KAN-427",
+    "first_week": 8,
+    "week_at_decision": 8,
+    "bucket": "Platform risk",
+    "evidence_at_decision": [
+     "Incidents: 3 sev-2 outages on the primary database; billing: $2,130 per Enterprise tenant per month and rising"
+    ],
+    "human": "Platform team + DBA",
+    "title": "Phase 1 of KAN-427",
+    "spec": "Read replicas to take load off the primary database while the CTO decides on the full partition.",
+    "drafted_by": "design template (platform lane)",
+    "priority": "High",
+    "created_week": 8,
+    "type": "Story",
+    "stage": "In Progress"
+   },
+   "children": [],
+   "comments": [
+    "Week 8 (26 Oct 2026): Approved by engineering lead: phase 1 of KAN-427, 4 weeks.",
+    "Week 11 (16 Nov 2026): Build started by the platform team."
    ]
   }
  ]

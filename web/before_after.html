@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What broke, and what fixed it</title>
-<meta name="claude:search" content="Before and after exhibits from live runs of an AI roadmap loop in Jira: six failures quoted from real tickets, such as a model inflating a cosmetic idea, a decision with no reason, a stale $0 ticket and an ignored estimate warning, each with the quoted fix and the rule that made it. White cards with red before and green after panels, like a post-incident review.">
+<meta name="claude:search" content="Before and after exhibits from live runs of an AI roadmap loop in Jira: seven failures quoted from real tickets, such as a model inflating a cosmetic idea, a decision with no reason, a stale $0 ticket and an ignored estimate warning, each with the quoted fix and the rule that made it. White cards with red before and green after panels, like a post-incident review.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -28,6 +28,8 @@ h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
 .pane.b em{color:var(--bad)}.pane.a em{color:var(--good)}
 .pane q{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;quotes:"“" "”"}
 .pane cite{font-style:normal;font-size:12px;color:var(--mut)}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.3fr;gap:12px;align-items:stretch}.wide h2{grid-column:1/-1}
+@media(max-width:1100px){.wide{grid-template-columns:1fr}}
 .fix{font-size:14px;border-top:1px solid #E9EBF0;padding-top:8px}.fix b{color:var(--ink)}
 .note{font-size:13px;color:var(--mut);margin:0}
 @media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}}
@@ -38,13 +40,13 @@ h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
 <div class="wrap" id="cap">
 <header>
 <h1>What broke, and what fixed it</h1>
-<p class="lede">Six failures from live runs of the loop in Jira, quoted from the tickets, each with the rule that now prevents it. Most were not the model getting facts wrong. They were the system around it hiding, inflating or ignoring what the model said.</p>
+<p class="lede">Seven failures from live runs of the loop in Jira, quoted from the tickets, each with the rule that now prevents it. Most were not the model getting facts wrong. They were the system around it hiding, inflating or ignoring what the model said.</p>
 </header>
 
 <section class="band">
 <div><div class="n"><s>33</s> → <b>7</b></div><p>proposals reaching an approver in 12 weeks, without and with the register</p></div>
 <div><div class="n"><s>88%</s> → <b>43%</b></div><p>of them repeats; with the register, every repeat came back because its evidence grew</p></div>
-<div><div class="n"><b>57</b></div><p>times in one live run the loop re-found an idea already decided, and stayed quiet</p></div>
+<div><div class="n"><b>56</b></div><p>times in one live run the loop re-found an idea already decided, and stayed quiet</p></div>
 </section>
 
 <section class="grid">
@@ -77,8 +79,13 @@ h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
 <div class="pane b"><em>Before</em><q>Draft change: + @weekly / + def chase_overdue(): …</q><cite>KAN-110: written by a fallback script after the API ran out of credit, with nothing to say so</cite></div>
 <div class="pane a"><em>After</em><q>Written by: offline script, because the model account is out of credit.</q><cite>KAN-147: and the run stops calling the model after the first failure</cite></div>
 <div class="fix"><b>Fix:</b> every ticket says who wrote it: the model, the script, or the design template. Numbers, bucket and decision are always code and people.</div></div>
+<div class="case wide"><h2>The register trusted a search that lags <span>7</span></h2>
+<div class="pane b"><em>Before</em><q>Upgrade from Python 3.8, past end of life</q><cite>Filed 7 times in one run, with the database partition 5 times and the theme tweak 6: 33 tickets where there should have been 8</cite></div>
+<div class="pane b"><em>Why</em><q>JQL search is eventually consistent</q><cite>Jira Cloud's search can miss a ticket created seconds earlier, so the register asked "filed before?", got "no", and filed again</cite></div>
+<div class="pane a"><em>After</em><q>Exported 8 tickets</q><cite>KAN-404 to KAN-428: no duplicates, and 56 re-detections kept quiet</cite></div>
+<div class="fix" style="border-top:0;padding-top:0"><b>Fix:</b> the Jira adapter remembers every ticket it creates and merges them into each search: read-your-own-writes. A stand-in Jira that lags like the real one now tests it. The model was never the problem here; the plumbing was.</div></div>
 </section>
-<p class="note">Ticket keys are from successive live runs against one Jira board, with the board reset between runs. Kestrel Compliance and its accounts are fictional. The benchmark band is from the offline 12-week run; the 57 is from the final live run.</p>
+<p class="note">Ticket keys are from successive live runs against one Jira board, with the board reset between runs. Kestrel Compliance and its accounts are fictional. The benchmark band is from the offline 12-week run; the 56 is from the final live run.</p>
 </div>
 </body>
 </html>
