@@ -117,11 +117,12 @@ DISCOVERY_WEEKS = 2 # a designer tests the riskiest assumption before an approve
 # What the designer found. A person's job: simulated here, and labelled so on the ticket.
 FINDINGS = {
  "src/suppliers/requests.py": ("Passed with changes",
-    "Two of three compliance managers wanted suppliers to upload returned sheets through a secure link rather than reply by email, "
-    "and found 7-day reminders pushy; the default is now 10 days.",
+    "Pass mark met. What the designer also learned: two of three compliance managers wanted suppliers to upload returned sheets "
+    "through a secure link rather than reply by email, and found 7-day reminders pushy; the default is now 10 days.",
     [{"title": "Supplier upload link for returned sheets", "weeks": 1.0, "detail": "A secure link where the supplier uploads the sheet, replacing email attachments."}]),
  "src/export/bulk.py": ("Passed",
-    "Both admins said a partial export with a failure report would unblock their audits; one asked to be emailed when it finishes, which is already in scope.", []),
+    "Pass mark met. What the designer also learned: both admins said a partial export with a failure report would unblock their audits; "
+    "one asked to be emailed when it finishes, which is already in scope.", []),
 }
 from model import get_model, guard
 from arch import platform_proposals, design_doc, engineering_lead
@@ -249,11 +250,13 @@ def run(use_register, seed=7, jira=None):
         for item in list(discovery):            # designer testing before build
             if wk < item["until"]: continue
             key, p = item["key"], item["p"]; discovery.remove(item)
-            verdict, finding, extra = FINDINGS.get(p["path"], ("Passed", "Customers behind it confirmed the problem and the prototype; no scope change.", []))
+            verdict, finding, extra = FINDINGS.get(p["path"], ("Passed", "Pass mark met; no scope change.", []))
+            mark = (p.get("discovery") or {}).get("success", "")
             who = ", ".join(sorted(name[a] for a in p.get("accts", set()))[:3]) or "customers behind it"
             p["stories"] = list(p.get("stories") or []) + extra
             added = sum(x["weeks"] for x in extra)
-            note = (f"Discovery {verdict.lower()} (designer, simulated in this prototype): prototype tested with {who}. {finding}"
+            note = (f"Discovery {verdict.lower()} (designer, simulated in this prototype): tested with {who}. "
+                    + (f"Pass mark set in advance: \"{mark}\" " if mark else "") + finding
                     + (f" Scope change: {len(extra)} {'story' if len(extra) == 1 else 'stories'} added, +{pl(added, 'engineer-week')}." if extra else ""))
             if added:                               # scope grew: re-cost on the new size, keep the approval-time payback on record
                 title = next(t for t, c in CAT.items() if c[1] == p["path"])
@@ -262,7 +265,7 @@ def run(use_register, seed=7, jira=None):
                              stories_total=sum(x["weeks"] for x in p["stories"]))
                 note += f" Re-costed at {pl(p['weeks'], 'week')}: {usd(p['build'])} to build, payback now {p['payback_months']} months."
             J.comment(key, note, wk)
-            J.set_fields(key, discovery_result=verdict, discovery_finding=finding, discovery_week=wk)
+            J.set_fields(key, discovery_result=verdict, discovery_finding=finding, discovery_week=wk, discovery_pass_mark=mark)
             spawn_stories(J, key, p, wk, by="designer"); build_queue.append(key)
         for key in list(build_queue):            # approved work moves through Jira to production
             st = J.status(key)
